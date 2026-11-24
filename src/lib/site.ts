@@ -44,7 +44,7 @@ export const FOUNDING_YEAR = 2024;
  * Name, address, and phone as published on `/contact`.
  *
  * `/contact` is authoritative: it renders the address as three lines
- * ("Ayodhya Nagar Colony, Mehdipatnam" / "Hyderabad, Telangana 500028" /
+ * ("1st Floor, Rethi Bowli Road, Near Pillar No 28, Ayodhya Nagar Colony, Mehdipatnam" / "Hyderabad, Telangana 500028" /
  * "India"), whereas `/privacy` and `/terms` fold the country onto the
  * locality line as "Hyderabad, Telangana 500028, India". Those two pages are
  * migrated to this shape in task 7.2.
@@ -56,7 +56,7 @@ export const FOUNDING_YEAR = 2024;
  */
 export const NAP = {
   legalName: "Blogspage",
-  streetAddress: "Ayodhya Nagar Colony, Mehdipatnam",
+  streetAddress: "1st Floor, Rethi Bowli Road, Near Pillar No 28, Ayodhya Nagar Colony, Mehdipatnam",
   locality: "Hyderabad",
   region: "Telangana",
   postalCode: "500028",
