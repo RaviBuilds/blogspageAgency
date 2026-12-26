@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Sparkles, TrendingDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Sparkles, TrendingDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeUp } from "@/components/solutions/fade-up";
 import { SolutionHero } from "@/components/solutions/solution-hero";
@@ -151,6 +152,18 @@ export function SolutionTemplate({
             <FadeUp>
               <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 lg:p-10">
                 <div className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-primary/15 blur-3xl" />
+                {niche.caseStudy.image ? (
+                  <div className="relative mb-10 overflow-hidden rounded-xl border border-border-subtle">
+                    <Image
+                      src={niche.caseStudy.image.src}
+                      alt={niche.caseStudy.image.alt}
+                      width={niche.caseStudy.image.width}
+                      height={niche.caseStudy.image.height}
+                      sizes="(min-width: 1152px) 1072px, 100vw"
+                      className="h-auto w-full"
+                    />
+                  </div>
+                ) : null}
                 <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
                   <div>
                     <p className="flex items-center gap-2 text-sm font-medium text-primary">
@@ -176,6 +189,18 @@ export function SolutionTemplate({
                         </span>
                       ))}
                     </div>
+                    {niche.caseStudy.liveUrl ? (
+                      <a
+                        href={niche.caseStudy.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                      >
+                        Visit live site: {new URL(niche.caseStudy.liveUrl).hostname}
+                        <ArrowUpRight aria-hidden className="size-4" />
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </a>
+                    ) : null}
                   </div>
                   <ul className="grid content-start gap-3">
                     {niche.caseStudy.outcomes.map((outcome) => (

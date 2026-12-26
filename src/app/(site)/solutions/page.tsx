@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/solutions",
   title: "Solutions Hub: ai business solutions by industry",
   description:
-    "Explore ten AI-powered business solution websites for delivery, hotels, pet care, consulting, education, fitness, and more, built for Hyderabad businesses.",
+    "Explore eleven AI-powered business solution websites for delivery, hotels, pet care, consulting, education, fitness, and more, built for Hyderabad businesses.",
   keywordPhrase: "ai business solutions by industry",
 });
 
@@ -67,7 +67,7 @@ export default function SolutionsPage() {
             AI-powered business solutions, by industry.
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Ten production-grade business solution websites, each engineered
+            Eleven production-grade business solution websites, each engineered
             around the specific problems that vertical faces: commission
             drain, booking friction, churn, or a fragmented pipeline. Pick
             your industry to see the full build.

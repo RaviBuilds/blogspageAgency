@@ -119,6 +119,18 @@ export const INDUSTRY_STORIES: Readonly<Record<string, IndustryStory>> = {
     story: ["Content", "Edge delivery", "Search"],
     visual: { kind: "concept" },
   },
+  "legal-services": {
+    story: ["Website", "Enquiry", "Delivery"],
+    visual: {
+      kind: "real",
+      image: "/TelanganaENotary.jpg",
+      alt: "Real work: Telangana eNotary -- legal paperwork enquiries with doorstep delivery across Telangana.",
+      width: 1264,
+      height: 768,
+    },
+    proofProjectId: "telangana-enotary",
+    accent: "15,118,110",
+  },
 };
 
 /**

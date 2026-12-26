@@ -132,6 +132,11 @@ const EXISTING_ROUTE_SEEDS: readonly KeywordSeed[] = [
     phrase: "seo blog website development hyderabad",
     serviceCatalogId: "seo-blogs",
   },
+  {
+    path: "/solutions/legal-consultation-business-solution-website-at-hyderabad",
+    phrase: "legal services website development hyderabad",
+    serviceCatalogId: "legal-services",
+  },
 ];
 
 /**

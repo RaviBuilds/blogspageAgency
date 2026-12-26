@@ -87,16 +87,30 @@ export function SupportingWork() {
           </div>
         </ProgressReveal>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-5">
+        <div
+          className={cn(
+            "mt-12 grid gap-4",
+            supporting.length === 2 ? "lg:grid-cols-5" : "lg:grid-cols-3",
+          )}
+        >
           {supporting.map((project, index) => (
             <ProgressReveal
               key={project.id}
-              className={index === 0 ? "lg:col-span-3" : "lg:col-span-2"}
+              className={
+                supporting.length === 2
+                  ? index === 0
+                    ? "lg:col-span-3"
+                    : "lg:col-span-2"
+                  : undefined
+              }
               enterAt={index * 0.12}
               completeBy={0.55 + index * 0.12}
               distance={RISE_TIGHT}
             >
-              <SupportingCard project={project} wide={index === 0} />
+              <SupportingCard
+                project={project}
+                wide={supporting.length === 2 && index === 0}
+              />
             </ProgressReveal>
           ))}
         </div>
@@ -174,8 +188,10 @@ function SupportingCard({
           ))}
         </ul>
 
-        {/* The card IS the link — this label tells the visitor where it goes. */}
-        {project.solutionCta ? (
+        {/* The card IS the link — this label tells the visitor where it goes.
+            Cards with a live site carry two explicit links instead (an anchor
+            cannot nest inside another anchor), rendered below. */}
+        {project.solutionCta && !project.liveUrl ? (
           <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-medium text-foreground/80 transition-colors group-hover:text-foreground">
             {project.solutionCta}
             <ArrowUpRight
@@ -185,11 +201,43 @@ function SupportingCard({
             />
           </span>
         ) : null}
+
+        {project.liveUrl ? (
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4">
+            {project.solutionHref && project.solutionCta ? (
+              <TrackedLink
+                href={project.solutionHref}
+                ctaLabel={project.id}
+                ctaLocation="supporting-work"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                {project.solutionCta}
+                <ArrowUpRight
+                  aria-hidden
+                  className="size-4"
+                  style={{ color: `rgba(${project.accent}, 0.9)` }}
+                />
+              </TrackedLink>
+            ) : null}
+            <TrackedLink
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              ctaLabel={`${project.id}-live-site`}
+              ctaLocation="supporting-work"
+              aria-label={`Visit the live ${project.headline} site (opens in a new tab)`}
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground/80 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            >
+              Visit live site
+              <ArrowUpRight aria-hidden className="size-4" />
+            </TrackedLink>
+          </div>
+        ) : null}
       </div>
     </>
   );
 
-  if (!project.solutionHref) {
+  if (!project.solutionHref || project.liveUrl) {
     return (
       <article
         className={cardClassName}

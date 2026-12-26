@@ -60,6 +60,12 @@ export type FeaturedProject = {
    */
   solutionHref?: string;
   solutionCta?: string;
+  /**
+   * Public URL of the live client site, rendered as an external
+   * "Visit live site" link. Optional: only projects whose owner approved a
+   * public link carry one.
+   */
+  liveUrl?: string;
 };
 
 export const projects: FeaturedProject[] = [
@@ -168,5 +174,38 @@ export const projects: FeaturedProject[] = [
     metrics: [],
     accent: "14,116,144",
     gradient: "from-cyan-500/20 via-teal-500/10 to-transparent",
+  },
+  {
+    /*
+     * Telangana eNotary. Owner-supplied hero screenshot and facts from the
+     * project fact sheet. The client's business and proprietor names are
+     * deliberately omitted (owner decision); only the public brand
+     * "Telangana eNotary" is shown. No metrics: the site has just launched
+     * and no measured outcomes exist yet.
+     */
+    id: "telangana-enotary",
+    image: "/TelanganaENotary.jpg",
+    tag: "Legal Services",
+    headline: "Telangana eNotary - Legal Paperwork Platform",
+    description:
+      "A legal paperwork website for people across Telangana and NRIs abroad. Visitors request stamp paper, affidavits, deeds, agreements, notary appointments and MeeSeva help through one enquiry flow covering nine services. Every enquiry reaches the owner by email and WhatsApp, the owner edits service details in a CMS, and compliance notices such as in-person notarisation are built into every page.",
+    storyFrame: "A legal-services business, brought online with one simple enquiry path.",
+    category: "Brand & Digital Presence",
+    solutionHref: "/solutions/legal-consultation-business-solution-website-at-hyderabad",
+    solutionCta: "See the Legal Services solution",
+    liveUrl: "https://telanganaenotary.com/",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind",
+      "Sanity CMS",
+      "Upstash Redis",
+      "Resend",
+      "WhatsApp Cloud API",
+      "Cloudflare Turnstile",
+    ],
+    metrics: [],
+    accent: "15,118,110",
+    gradient: "from-teal-500/20 via-emerald-500/10 to-transparent",
   },
 ];

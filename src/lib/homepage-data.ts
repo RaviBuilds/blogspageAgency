@@ -164,7 +164,11 @@ export const PRESENCE_STORY = {
 export const FLAGSHIP_PROJECT_IDS = ["arogyadiet", "phixl-ai", "neodent"] as const;
 
 /** Quieter supporting field (Blueprint §14). Same evidence gate applies. */
-export const SUPPORTING_PROJECT_IDS = ["nextinn", "best100movies"] as const;
+export const SUPPORTING_PROJECT_IDS = [
+  "telangana-enotary",
+  "nextinn",
+  "best100movies",
+] as const;
 
 export const PROOF = {
   eyebrow: "Real work",

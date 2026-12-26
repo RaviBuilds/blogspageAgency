@@ -25,6 +25,7 @@ const VERIFIED_PROOF: Record<string, string> = {
   "online-delivery": "arogyadiet",
   "hotel-booking": "nextinn",
   "dental-medical": "neodent",
+  "legal-services": "telangana-enotary",
 };
 
 describe("R7 industry discovery map coverage", () => {
@@ -72,12 +73,12 @@ describe("R7.1 visual mapping", () => {
     }
   });
 
-  it("uses verified real screenshots only for the three proof-backed industries", () => {
+  it("uses verified real screenshots only for the proof-backed industries", () => {
     const realIds = Object.entries(INDUSTRY_STORIES)
       .filter(([, story]) => story.visual.kind === "real")
       .map(([id]) => id)
       .sort();
-    expect(realIds).toEqual(["dental-medical", "hotel-booking", "online-delivery"]);
+    expect(realIds).toEqual(["dental-medical", "hotel-booking", "legal-services", "online-delivery"]);
   });
 
   it("binds each real visual to its own verified project asset", () => {
@@ -85,6 +86,7 @@ describe("R7.1 visual mapping", () => {
       "online-delivery": { image: "/ArogyaDiet.jpg", project: "arogyadiet" },
       "hotel-booking": { image: "/NextInn.jpg", project: "nextinn" },
       "dental-medical": { image: "/Neodent.jpg", project: "neodent" },
+      "legal-services": { image: "/TelanganaENotary.jpg", project: "telangana-enotary" },
     };
     for (const [id, expectedFor] of Object.entries(expected)) {
       const story = INDUSTRY_STORIES[id];

@@ -9,6 +9,7 @@ import {
   ShoppingCart,
   Layers,
   FileText,
+  Scale,
   type LucideIcon,
 } from "lucide-react";
 
@@ -56,6 +57,18 @@ export type CaseStudy = {
   narrative: string;
   /** Measurable outcomes. */
   outcomes: string[];
+  /**
+   * Optional owner-supplied screenshot of the delivered project. Rendered
+   * above the narrative when present; niches without a real screenshot omit it.
+   */
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  /** Optional public URL of the live client site ("Visit live site" link). */
+  liveUrl?: string;
 };
 
 export type Niche = {
@@ -816,6 +829,77 @@ const NICHE_SEEDS: NicheSeed[] = [
       },
     ],
   },
+  {
+    id: "legal-services",
+    title: "Legal Services",
+    focus: "Paperwork confusion and lost enquiries",
+    description:
+      "One clear enquiry path for stamp paper, affidavits, notary appointments and legal help, with compliance notices built into every page.",
+    icon: Scale,
+    slugTemplate: "legal-consultation-business-solution-website-at-[city]",
+    seoLabel:
+      "Compliance-aware websites for notaries, stamp vendors, advocates and legal-document services.",
+    className: "md:col-span-2",
+    hero: {
+      headline: "Turn legal paperwork questions into clear, qualified enquiries.",
+      subhead:
+        "A legal-services website that explains each document in plain language, collects the right details in one form, and alerts you on email and WhatsApp the moment a client asks.",
+    },
+    problem: {
+      heading: "Clients don't know which document they need, so they call, guess, or go elsewhere.",
+      lead: "Legal-document businesses lose time on repeated phone explanations and lose enquiries that arrive through scattered channels.",
+      points: [
+        "Clients can't tell an affidavit from a deed or know which proofs to bring, so every enquiry starts with a long explanation call.",
+        "Enquiries arrive across calls, walk-ins and chat apps with missing details, and some are never followed up.",
+        "Legal advertising rules, privacy law and the in-person notarisation requirement make careless website copy a real risk.",
+      ],
+    },
+    solution: {
+      heading: "A guided legal-services website with one enquiry flow.",
+      lead: "Each service gets its own plain-language page, a document library and checklists answer the common questions, and one validated form sends every request straight to you.",
+      capabilities: [
+        "Service pages with fee guidance, required proofs and FAQs that you edit yourself in a CMS.",
+        "A searchable document library and interactive checklists so clients arrive prepared.",
+        "One enquiry form per service, with instant email and WhatsApp alerts to the owner.",
+        "Compliance built in: in-person notarisation notices, advocate-rule acknowledgements and privacy consent.",
+        "Spam and abuse protection with bot checks, rate limits and duplicate filtering, without collecting ID documents.",
+      ],
+    },
+    dashboards: [
+      {
+        title: "Enquiry alerts",
+        description:
+          "Every request lands in your email and WhatsApp with the service, the client's details and a reference number.",
+      },
+      {
+        title: "Service content editor",
+        description:
+          "Update descriptions, fees, required proofs, FAQs and pause a service from a simple CMS, without a developer.",
+      },
+    ],
+    faq: [
+      {
+        question: "Can a legal-services website offer online notarisation in India?",
+        answer:
+          "No. Indian law has no framework for remote notarisation, so notarisation still happens in person before a Notary. The website handles everything around it: explaining the document, collecting the client's details, booking the appointment and arranging delivery. Every page that mentions notarisation states clearly that it is done in person, which keeps the site accurate and avoids misleading clients.",
+      },
+      {
+        question: "How does the website keep advocate services within Bar Council rules?",
+        answer:
+          "Bar Council of India rules restrict advocates from soliciting work, so the site avoids ratings, testimonials and superlatives on advocate content. Advocate services sit behind a short acknowledgement the visitor accepts before submitting, and the site's copy is checked automatically for banned promotional words before each release.",
+      },
+      {
+        question: "Do clients need to upload Aadhaar, PAN or other ID documents?",
+        answer:
+          "No. The enquiry form collects only what is needed to call the client back: name, phone, optional email and the request details, with consent recorded for each purpose. ID documents are checked later in person or over a call, which keeps sensitive personal data off the website entirely and reduces your privacy obligations.",
+      },
+      {
+        question: "Can the site serve NRIs who need documents from India?",
+        answer:
+          "Yes. The enquiry form accepts international phone numbers, NRI-specific document types can be listed in the library, and the delivery step supports courier and India Speed Post. Payment is handled with a secure payment link sent after the consultation, so clients abroad can pay without visiting the office.",
+      },
+    ],
+  },
 ];
 
 /**
@@ -972,6 +1056,20 @@ const NICHE_ENRICHMENT: Record<
       { window: "Days 13-14", title: "Launch", detail: "QA and go-live." },
     ],
   },
+  "legal-services": {
+    metrics: [
+      { value: "1", label: "Enquiry flow for every service" },
+      { value: "2", label: "Instant alert channels: email and WhatsApp" },
+      { value: "0", label: "ID documents uploaded or stored" },
+    ],
+    launchSchedule: [
+      { window: "Days 1-2", title: "Services & compliance mapping", detail: "List every service, fee, required proof and the legal notices each page must carry." },
+      { window: "Days 3-5", title: "Design & content", detail: "Brand, page layouts and plain-language copy for each service. You review once and approve." },
+      { window: "Days 6-9", title: "Enquiry flow & alerts", detail: "Per-service forms, validation, spam protection, and email and WhatsApp alerts." },
+      { window: "Days 10-12", title: "Library, CMS & SEO", detail: "Document library, checklists, owner-editable service content and search foundations." },
+      { window: "Days 13-15", title: "Launch & handover", detail: "Device testing, compliance review of all copy, go-live and owner walkthrough." },
+    ],
+  },
 };
 
 /**
@@ -979,6 +1077,43 @@ const NICHE_ENRICHMENT: Record<
  * one; the rest render without a case-study section.
  */
 const NICHE_CASE_STUDIES: Record<string, CaseStudy> = {
+  /*
+   * Real client record (owner-supplied screenshot and fact sheet). The
+   * client's business and proprietor names are deliberately omitted (owner
+   * decision); only the public brand is named. Outcomes describe what was
+   * delivered, not results: the site has just launched and no measured
+   * figures exist yet.
+   */
+  "legal-services": {
+    title: "Telangana eNotary: legal paperwork, arranged at the doorstep",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind",
+      "Sanity CMS",
+      "Upstash Redis",
+      "Resend",
+      "WhatsApp Cloud API",
+      "Cloudflare Turnstile",
+    ],
+    narrative:
+      "Telangana eNotary helps people across Telangana, and NRIs abroad, get stamp paper, affidavits, deeds, agreements, notary appointments and MeeSeva paperwork sorted without guessing which document they need. Visitors pick one of nine services, read plain-language guidance and required proofs, and send one short enquiry. The owner gets an instant email and WhatsApp alert, calls back to confirm scope and fee, sends a secure payment link, and delivers the finished documents by India Speed Post or courier. Notarisation always happens in person before a Notary, and the site says so on every page that mentions it.",
+    outcomes: [
+      "Nine services behind one validated enquiry flow.",
+      "Instant owner alerts on email and WhatsApp, with a copyable fallback if sending fails.",
+      "Searchable document library and interactive MeeSeva checklists.",
+      "Owner-editable service pages, fees and FAQs in Sanity CMS.",
+      "Built-in compliance: in-person notarisation notice, advocate-rule acknowledgement, privacy consent.",
+      "Spam protection with bot checks, rate limits and duplicate filtering, with no ID uploads.",
+    ],
+    image: {
+      src: "/TelanganaENotary.jpg",
+      alt: "Real work: Telangana eNotary home page, with the doorstep legal paperwork hero and four-step workflow.",
+      width: 1264,
+      height: 768,
+    },
+    liveUrl: "https://telanganaenotary.com/",
+  },
   /*
    * Real client record (owner-supplied facts only — see
    * docs/canonical/BLOGSPAGE_AI_DENTAL_SOLUTIONS_PAGES_REFINEMENT_BLUEPRINT_v1.0.md).
