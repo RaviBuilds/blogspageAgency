@@ -123,9 +123,9 @@ export interface FinalCtaContract {
 
 export const WEB_DESIGN_META: MetaDataContract = {
   path: "/services/web-design",
-  title: "Web Design Agency Hyderabad | Blogspage AI",
+  title: "Web Design Agency Hyderabad | Blogspage",
   description:
-    "Blogspage AI is a web design agency in Hyderabad designing high-converting, responsive websites, digital brand systems, and local launch foundations.",
+    "Blogspage is a web design agency in Hyderabad designing high-converting, responsive websites, digital brand systems, and local launch foundations.",
   keywordPhrase: "web design agency Hyderabad",
 };
 
@@ -600,7 +600,7 @@ export const WEB_DESIGN_PROCESS = {
 export const WEB_DESIGN_PROOF = {
   eyebrow: "DELIVERED WORK",
   h2: "Real Systems, Real Businesses, Real Design",
-  lead: "We build real commercial platforms and websites. Explore verified projects designed and engineered by Blogspage AI.",
+  lead: "We build real commercial platforms and websites. Explore verified projects designed and engineered by Blogspage.",
   boundaryNote:
     "Every case study represents authentic project architecture built by our team. We do not publish fabricated awards or invented client reviews.",
   projects: [
@@ -664,7 +664,7 @@ export const WEB_DESIGN_FAQS: FaqPair[] = [
   },
   {
     question:
-      "What is the difference between Web Design and Web Development at Blogspage AI?",
+      "What is the difference between Web Design and Web Development at Blogspage?",
     answer:
       "Web Design owns user experience (UX), custom visual interfaces (UI), information architecture, mobile responsiveness, and conversion pathways. Web Development encompasses complex backend engineering, custom databases, user authentication, APIs, third-party payment gateways, and custom SaaS application software.",
   },

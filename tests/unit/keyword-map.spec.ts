@@ -83,7 +83,7 @@ describe("KEYWORD_MAP Service_Catalog coverage (Requirement 12.2)", () => {
 describe("findKeywordPhrase", () => {
   it("resolves a mapped route through canonicalisation", () => {
     expect(findKeywordPhrase("/")).toBe(
-      "digital build partner for growing businesses",
+      "Web Design and Development Company in Hyderabad",
     );
     expect(findKeywordPhrase("/blogs")).toBe("websites, software, and ai");
     expect(findKeywordPhrase("/Blogs/")).toBe("websites, software, and ai");

@@ -14,9 +14,9 @@ const OPENING_HOURS_COPY = "Mon-Sun, 10:00 AM - 7:00 PM IST";
 
 export const metadata: Metadata = buildMetadata({
   path: "/contact",
-  title: "Contact Blogspage AI: hire a digital agency",
+  title: "Contact Blogspage: hire a digital agency",
   description:
-    "Contact Blogspage AI, the digital agency in Hyderabad, India building websites, brand identity, business software, and AI automation, to discuss your project and timeline.",
+    "Contact Blogspage, the branding and web development company in Hyderabad, India, to discuss your website or web application project and timeline.",
   keywordPhrase: "hire a digital agency",
 });
 

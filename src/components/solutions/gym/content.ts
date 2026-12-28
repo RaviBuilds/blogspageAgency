@@ -18,11 +18,11 @@
 
 /** Pre-filled message for the "Show me what this could look like" CTAs. */
 export const GYM_ENQUIRY_MESSAGE =
-  "Hi BLOGSPAGE AI, I saw your gym website page and I'd like to see what this could look like for my gym.";
+  "Hi Blogspage, I saw your gym website page and I'd like to see what this could look like for my gym.";
 
 /** Pre-filled message for the "Get a quote" CTAs. */
 export const GYM_QUOTE_MESSAGE =
-  "Hi BLOGSPAGE AI, I'd like a quote for my gym's website and digital foundation. Can we talk about what my gym needs?";
+  "Hi Blogspage, I'd like a quote for my gym's website and digital foundation. Can we talk about what my gym needs?";
 
 /** Anchor the hero's planner link points at; the demo listens for it. */
 export const PLANNER_ANCHOR = "plan-your-first-30-days";

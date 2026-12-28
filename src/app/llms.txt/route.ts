@@ -26,10 +26,10 @@ export const revalidate = false;
 
 /**
  * A single-sentence, 15-30 word description of the agency (Requirement 9.2).
- * Word count (split on whitespace): 24 words, one sentence, one period.
+ * Word count (split on whitespace): 27 words, one sentence, one period.
  */
 const DESCRIPTION =
-  "Blogspage AI is a digital agency in Hyderabad, India that builds websites, brand identity, business software, and AI automation for growing businesses.";
+  "Blogspage, also known as Blogspage AI, is a branding, web design, and web development company in Hyderabad, India that builds websites and web applications for growing businesses.";
 
 /**
  * `STATIC_ROUTES` carries `/about` in addition to the six Routes this file

@@ -29,7 +29,7 @@
    ───────────────────────────────────────────────────────────────────────────── */
 
 export const HERO = {
-  eyebrow: "Digital build partner for growing businesses · Hyderabad",
+  eyebrow: "Branding, web design & development · Hyderabad",
   headlineLines: ["Build a business people", "can find, trust and use."],
   subcopy:
     "We build your brand, website, business software and AI automation around the way your business actually works. Start with what your business needs today — we'll help you figure out what comes next.",

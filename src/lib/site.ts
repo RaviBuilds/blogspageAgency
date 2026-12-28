@@ -13,14 +13,19 @@
 
 export const SITE_URL = "https://www.blogspage.com";
 /**
- * The public-facing brand name, rendered in the `<title>` template suffix,
- * Open Graph `siteName`, and the `Organization`/`WebSite` JSON-LD `name`
- * fields. "Blogspage" (see `NAP.legalName` below) remains the legal entity
- * name and is carried as `Organization.alternateName` and in the
- * `LocalBusiness` node, so a bare "Blogspage" search still resolves to the
- * same entity.
+ * The primary brand name, rendered in the `<title>` template suffix, Open
+ * Graph `siteName`, and the `Organization`/`WebSite`/`LocalBusiness` JSON-LD
+ * `name` fields. It matches `NAP.legalName`, so the entity has one name.
  */
-export const SITE_NAME = "Blogspage AI";
+export const SITE_NAME = "Blogspage";
+
+/**
+ * Other names the same entity is known by, emitted as JSON-LD
+ * `alternateName`. "Blogspage AI" was the public brand until the switch to
+ * "Blogspage"; keeping it here lets searches for either name resolve to the
+ * same entity. AI is a supplementary service, not part of the primary name.
+ */
+export const BRAND_ALTERNATE_NAMES = ["Blogspage AI"] as const;
 
 /**
  * Locale, in the two spellings the platform needs: the Open Graph
@@ -51,8 +56,7 @@ export const FOUNDING_YEAR = 2024;
  *
  * `legalName` is "Blogspage", the name `/privacy` and `/terms` both render
  * above their address blocks, and the name the footer's copyright line
- * uses. The public brand ({@link SITE_NAME}, "Blogspage AI") is a distinct,
- * broader-facing name for the same entity.
+ * uses. It is the same string as the public brand ({@link SITE_NAME}).
  */
 export const NAP = {
   legalName: "Blogspage",

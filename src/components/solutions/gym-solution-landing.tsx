@@ -75,7 +75,7 @@ export function GymSolutionLanding({ cityLabel, breadcrumb, faq = [], headingIds
 
             <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Potential members discover gyms through Google, Instagram and search, then look for answers before they contact
-              anyone. BLOGSPAGE AI builds the gym website and guidance tools that turn that research into a better-prepared
+              anyone. BLOGSPAGE builds the gym website and guidance tools that turn that research into a better-prepared
               conversation with your team.
             </p>
 
@@ -88,7 +88,7 @@ export function GymSolutionLanding({ cityLabel, breadcrumb, faq = [], headingIds
               </WhatsAppCta>
             </div>
             <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-              <span>Both buttons open a WhatsApp chat with BLOGSPAGE AI.</span>
+              <span>Both buttons open a WhatsApp chat with BLOGSPAGE.</span>
               <a
                 href={`#${PLANNER_ANCHOR}`}
                 className="inline-flex min-h-11 items-center gap-1 font-medium text-foreground/80 underline-offset-4 hover:text-foreground hover:underline"

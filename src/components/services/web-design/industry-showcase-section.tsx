@@ -48,7 +48,7 @@ import { SectionHeading } from "./visuals/section-shell";
 
    Ten screenshots would be ten images on one viewport, and they would either be
    other people's websites or invented ones. Drawing them costs nothing to load,
-   keeps every tile unmistakably part of the Blogspage AI visual language, and
+   keeps every tile unmistakably part of the Blogspage visual language, and
    makes no claim to be a delivered project — the delivered projects are in the
    proof section, with real screenshots, where evidence belongs.
 

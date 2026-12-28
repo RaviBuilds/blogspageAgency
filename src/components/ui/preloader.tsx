@@ -156,7 +156,7 @@ export function Preloader() {
             </p>
 
             <p className="font-mono text-xs tracking-[0.3em] text-text-subtle uppercase">
-              Initializing Blogspage AI Engine
+              Initializing Blogspage Engine
             </p>
 
             {/* Progress bar — width written by the RAF loop through `barRef` */}

@@ -32,6 +32,7 @@
 
 import { canonicalUrl } from "@/lib/seo";
 import {
+  BRAND_ALTERNATE_NAMES,
   LOCALE,
   NAP,
   OPENING_HOURS,
@@ -133,7 +134,7 @@ export const MIN_SOLUTION_FAQ_PAIRS = 3;
  * of shipping an invalid node.
  */
 export const ORGANIZATION_DESCRIPTION =
-  "Blogspage AI (Blogspage) builds websites, brand identity, business software, and AI automation for growing businesses, based in Hyderabad, India.";
+  "Blogspage, also known as Blogspage AI, is a branding, web design, and web development company in Hyderabad, India, building websites and web applications for growing businesses.";
 
 /** Absolute URL of the brand logo asset in `public/`. */
 export const ORGANIZATION_LOGO_URL = `${SITE_URL}/blogspage-logo.png`;
@@ -297,8 +298,8 @@ function reportBound(message: string): void {
 /**
  * The site-wide `Organization` node (Requirements 5.1, 5.2).
  *
- * `name` is {@link SITE_NAME} ("Blogspage AI"), the public brand; `alternateName`
- * carries `NAP.legalName` ("Blogspage") so the same entity resolves for either
+ * `name` is {@link SITE_NAME} ("Blogspage"), the primary brand; `alternateName`
+ * carries {@link BRAND_ALTERNATE_NAMES} ("Blogspage AI") so the same entity resolves for either
  * name. `sameAs` is exactly the three profile URLs the footer renders, both
  * read from `src/lib/site.ts`, so the identity claims in Requirements 5.2 and
  * 8.5 hold by construction.
@@ -313,7 +314,8 @@ export function organizationNode(): JsonLdNode {
     "@type": "Organization",
     "@id": organizationId(),
     name: SITE_NAME,
-    alternateName: NAP.legalName,
+    alternateName: [...BRAND_ALTERNATE_NAMES],
+    legalName: NAP.legalName,
     url: SITE_URL,
     logo: ORGANIZATION_LOGO_URL,
     description: ORGANIZATION_DESCRIPTION,
@@ -347,6 +349,7 @@ export function webSiteNode(): JsonLdNode {
     "@type": "WebSite",
     "@id": mintId("/", "website"),
     name: SITE_NAME,
+    alternateName: [...BRAND_ALTERNATE_NAMES],
     url: SITE_URL,
     description: ORGANIZATION_DESCRIPTION,
     inLanguage: LOCALE.html,
@@ -368,6 +371,7 @@ export function localBusinessNode(): JsonLdNode {
     "@type": "LocalBusiness",
     "@id": mintId("/contact", "localbusiness"),
     name: NAP.legalName,
+    alternateName: [...BRAND_ALTERNATE_NAMES],
     url: canonicalUrl("/contact"),
     image: ORGANIZATION_LOGO_URL,
     description: ORGANIZATION_DESCRIPTION,

@@ -6,7 +6,7 @@
  * Keep this in sync with the niche matrix when offerings change.
  */
 
-export const AGENCY_OVERVIEW = `Blogspage AI builds websites, brand identity, business software, and AI automation for growing businesses. We turn ideas into working systems: brand and web presence, custom software, and automation that scales with the business. Core stack: Next.js, Supabase, Stripe, Vercel, Capacitor (native iOS/Android from one codebase), and modern AI integrations.`;
+export const AGENCY_OVERVIEW = `Blogspage (also known as Blogspage AI) builds websites, brand identity, business software, and AI automation for growing businesses. We turn ideas into working systems: brand and web presence, custom software, and automation that scales with the business. Core stack: Next.js, Supabase, Stripe, Vercel, Capacitor (native iOS/Android from one codebase), and modern AI integrations.`;
 
 type CatalogEntry = {
   title: string;

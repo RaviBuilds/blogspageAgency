@@ -88,7 +88,7 @@ export function GrowSection({ hid }: { hid: HeadingId }) {
 
       <ScrollReveal className="mt-8">
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          These are concept previews of the broader BLOGSPAGE AI direction, shown to illustrate where a connected system can go.
+          These are concept previews of the broader BLOGSPAGE direction, shown to illustrate where a connected system can go.
           Each one is discussed and scoped separately from the starting website.
         </p>
       </ScrollReveal>

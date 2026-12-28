@@ -9,7 +9,7 @@
  *   logo-application  → `LogoUsage`         the mark on light and on dark
  *   brand-alignment   → `ConsistencyGrid`   components sharing one system
  *
- * ## Why the artwork uses Blogspage AI's own system
+ * ## Why the artwork uses Blogspage's own system
  *
  * A branding section illustrated with invented swatches for an invented client
  * is decoration. Showing the actual palette, the actual type scale and the actual

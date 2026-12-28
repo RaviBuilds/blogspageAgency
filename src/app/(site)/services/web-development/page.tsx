@@ -23,7 +23,7 @@ export const metadata: Metadata = buildMetadata({
   description: WEB_DEVELOPMENT_META.description,
   type: "website",
   keywordPhrase: WEB_DEVELOPMENT_META.keywordPhrase,
-  /* The approved title already carries the brand ("... | Blogspage AI"), so
+  /* The approved title already carries the brand ("... | Blogspage"), so
      the builder must not append TITLE_TEMPLATE_SUFFIX on top of it — the
      identical reason `/services/web-design` sets this flag. */
   titleAbsolute: true,

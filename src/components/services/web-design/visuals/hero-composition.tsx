@@ -14,7 +14,7 @@
  * A stock screenshot of someone else's website is the one thing a design agency
  * cannot put in its own hero. A real client screenshot belongs in the proof
  * gallery, where it is evidence rather than decoration. So the hero shows an
- * *intentionally designed Blogspage AI concept* — which also makes the 70/20/10
+ * *intentionally designed Blogspage concept* — which also makes the 70/20/10
  * argument visually: the desktop surface is the design (70%), the fragments are
  * the brand system (20%), the deploy rail under the phone is the launch layer
  * (10%).

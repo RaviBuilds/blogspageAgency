@@ -77,7 +77,7 @@ type KeywordSeed = Omit<KeywordAssignment, "absoluteUrl">;
  * Routes that exist at the audited commit, in the order the report lists them.
  */
 const EXISTING_ROUTE_SEEDS: readonly KeywordSeed[] = [
-  { path: "/", phrase: "digital build partner for growing businesses" },
+  { path: "/", phrase: "Web Design and Development Company in Hyderabad" },
   { path: "/blogs", phrase: "websites, software, and ai" },
   { path: "/contact", phrase: "hire a digital agency" },
   { path: "/privacy", phrase: "blogspage privacy policy" },

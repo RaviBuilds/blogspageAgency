@@ -29,10 +29,10 @@ export const metadata: Metadata = buildMetadata({
   type: "website",
   keywordPhrase: WEB_DESIGN_META.keywordPhrase,
   /* The blueprint's approved title already carries the brand
-     ("Web Design Agency Hyderabad | Blogspage AI"), so the builder must not
+     ("Web Design Agency Hyderabad | Blogspage"), so the builder must not
      append `TITLE_TEMPLATE_SUFFIX` on top of it. Without this flag the served
      HTML shipped `og:title` / `twitter:title` as
-     "... | Blogspage AI | Blogspage AI" while `<title>` was correct — a social
+     "... | Blogspage | Blogspage" while `<title>` was correct — a social
      preview defect invisible from the JSX and only visible in the response.
      `titleAbsolute` exists for exactly this case (see `seo.ts`): it is what the
      root layout uses for its own already-branded title. */

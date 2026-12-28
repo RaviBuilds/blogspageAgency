@@ -17,7 +17,7 @@ import ambient from "./testimonials-ambient.module.css";
    MOVEMENT 5 — Trust: the evidence shelf (Blueprint §16, §40)
 
    Re-art-directed social proof: genuine Google reviews presented as faithful
-   Google-native surfaces inside a Blogspage AI editorial environment — a left
+   Google-native surfaces inside a Blogspage editorial environment — a left
    provenance column (the argument) and a right evidence column (the reviews).
 
    The reviews are the hero: only the *customer's* published words render. The
@@ -278,7 +278,7 @@ export function Testimonials() {
                   <span style={BRAND_TEXT_GRADIENT}>remembered</span>.
                 </h2>
                 <p className={`mt-6 max-w-sm ${TYPE_LEAD}`}>
-                  Real words from the businesses that trusted Blogspage AI with
+                  Real words from the businesses that trusted Blogspage with
                   their work.
                 </p>
               </ScrollReveal>

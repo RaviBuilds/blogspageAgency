@@ -22,26 +22,25 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...buildMetadata({
     path: "/",
-    // The assigned phrase is carried verbatim, in the map's own lowercase, the
-    // way every other route's title carries its phrase (Requirement 12.5).
-    // `titleAbsolute` means no template suffix is appended, so these 45
-    // characters are the whole rendered title (Requirement 4.4).
-    title: "Blogspage AI: digital build partner for growing businesses",
+    // The assigned phrase is carried verbatim, matching the keyword map entry
+    // for "/" (Requirement 12.5). `titleAbsolute` means no template suffix is
+    // appended, so these 58 characters are the whole rendered title
+    // (Requirement 4.4). The brand leads so a "Blogspage" search matches it.
+    title: "Blogspage: Web Design and Development Company in Hyderabad",
     description:
-      "Blogspage AI builds websites, brand identity, business software, and AI automation for growing businesses that need a stronger digital presence.",
+      "Blogspage, also known as Blogspage AI, is a branding, web design, and web development company in Hyderabad building websites and web applications.",
     type: "website",
     titleAbsolute: true,
-    keywordPhrase: "digital build partner for growing businesses",
+    keywordPhrase: "Web Design and Development Company in Hyderabad",
     // `keywords` carries near-zero SEO weight with modern crawlers, but the
     // original list is preserved here via `extra` rather than dropped, since
     // `BuildMetadataInput` has no dedicated field for it.
     extra: {
       keywords: [
+        "web development company in Hyderabad",
         "website design",
         "branding",
-        "business software",
-        "AI automation",
-        "digital systems",
+        "web application development",
         "web development",
       ],
     },

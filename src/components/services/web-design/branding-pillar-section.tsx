@@ -18,7 +18,7 @@ import { ScopeNote, SectionHeading } from "./visuals/section-shell";
 
    It is now a brand board: one bordered sheet divided into four regions, each
    region pairing its element's copy with a real artefact — a live type specimen,
-   the actual token palette with its values, the Blogspage AI mark on paper and on
+   the actual token palette with its values, the Blogspage mark on paper and on
    ink, and four page fragments resolving to one component system. Same four
    titles, same four descriptions, same order.
 

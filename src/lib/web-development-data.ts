@@ -172,7 +172,7 @@ export interface FinalCtaContract {
 
 export const WEB_DEVELOPMENT_META: MetaDataContract = {
   path: "/services/web-development",
-  title: "Web Development Company in Hyderabad | Blogspage AI",
+  title: "Web Development Company in Hyderabad | Blogspage",
   /*
    * 154 characters, deliberately.
    *

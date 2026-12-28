@@ -161,7 +161,7 @@ export function FinalCtaSection({ hid }: { hid: HeadingId }) {
 
         <ScrollReveal delay={0.1}>
           <div aria-hidden className="mx-auto max-w-sm overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0b141a] shadow-[0_50px_120px_-40px_rgba(0,0,0,0.95)]">
-            <WhatsAppHeader title="BLOGSPAGE AI" subtitle="WhatsApp" />
+            <WhatsAppHeader title="BLOGSPAGE" subtitle="WhatsApp" />
             <div className="flex flex-col gap-2 p-4">
               <Bubble from="member">{GYM_QUOTE_MESSAGE}</Bubble>
             </div>

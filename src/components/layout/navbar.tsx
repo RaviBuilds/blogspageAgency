@@ -80,7 +80,7 @@ export function Navbar() {
         <Link
           href="/"
           className="flex items-center"
-          aria-label="Blogspage AI — home"
+          aria-label="Blogspage — home"
           onClick={() => setOpen(false)}
         >
           {/* `priority` is correct here: the navbar mark is above the fold on
@@ -90,7 +90,7 @@ export function Navbar() {
               the wordmark's fine strokes clean at DPR 3. */}
           <Image
             src="/blogspage-logo.png"
-            alt="Blogspage AI"
+            alt="Blogspage"
             width={320}
             height={96}
             priority

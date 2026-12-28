@@ -26,7 +26,7 @@
  *   already exists in the deck's own description of that concept.
  * - No claims. No metric, statistic, testimonial, award, client count, price,
  *   timeline or outcome promise. Nothing here can be read as a new commercial
- *   assertion, because nothing here asserts anything about Blogspage AI — it
+ *   assertion, because nothing here asserts anything about Blogspage — it
  *   asserts what a domain is.
  * - No scope changes. The chains describe the same work the deck describes.
  *
@@ -194,7 +194,7 @@ export const NAP_FAN = {
   /**
    * Why the shape matters, in ordinary words.
    *
-   * A definition of how verification works, not a claim about Blogspage AI and
+   * A definition of how verification works, not a claim about Blogspage and
    * not a promise about rankings — deliberately, because this section's scope
    * boundary is that we configure a launch foundation rather than run an ongoing
    * ranking retainer. Lives here rather than inline in the section so the one

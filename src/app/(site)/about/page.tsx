@@ -8,9 +8,9 @@ import { projects } from "@/lib/featured-work-data";
 
 export const metadata: Metadata = buildMetadata({
   path: "/about",
-  title: "About Blogspage AI: a digital partner for businesses",
+  title: "About Blogspage: a digital partner for businesses",
   description:
-    "Blogspage AI is a digital partner for growing businesses, building websites, brand identity, business software, and AI automation for founders who need working systems, not slide decks.",
+    "Blogspage, also known as Blogspage AI, is a Hyderabad company that designs brands and builds websites and web applications for growing businesses.",
   keywordPhrase: "a digital partner for businesses",
 });
 
@@ -30,12 +30,12 @@ export default function AboutPage() {
       {/* Hero / intro */}
       <p className="mt-6 text-sm font-medium text-primary">About</p>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-        Blogspage AI is a digital partner built to ship, not just advise.
+        Blogspage is a digital partner built to ship, not just advise.
       </h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        Blogspage AI designs and ships websites, brand identity, business
-        software, and AI automation for growing businesses that need working
-        systems, not slide decks.
+        Blogspage, also known as Blogspage AI, designs brands and builds
+        websites and web applications for growing businesses, with AI
+        automation available as an add-on.
       </p>
 
       {/* Service categories */}

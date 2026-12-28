@@ -30,7 +30,7 @@ export async function generateMetadata({
 
   if (!route) {
     return {
-      title: "Service Not Found | Blogspage AI",
+      title: "Service Not Found | Blogspage",
       robots: { index: false, follow: false },
     };
   }
