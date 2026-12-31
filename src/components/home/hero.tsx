@@ -6,6 +6,7 @@ import {
 } from "@/components/home/hero-ambient";
 import { HeroSystemVisual } from "@/components/home/hero-system";
 import { HERO } from "@/lib/homepage-data";
+import styles from "./hero-frame.module.css";
 
 const HEADLINE_LINES = HERO.headlineLines;
 
@@ -52,7 +53,7 @@ const BRAND_PHRASE_STOPS =
  */
 function brandPhraseWordStyle(
   index: number,
-  total: number
+  total: number,
 ): React.CSSProperties {
   return {
     backgroundImage: BRAND_PHRASE_STOPS,
@@ -78,9 +79,9 @@ const BRAND_PHRASE_FIRST_WORD = "find,";
  */
 const LCP_IMMEDIATE_WORDS = 3;
 
-const BRAND_PHRASE_FROM_WORD = HEADLINE_LINES
-  .flatMap((line) => line.split(" "))
-  .indexOf(BRAND_PHRASE_FIRST_WORD);
+const BRAND_PHRASE_FROM_WORD = HEADLINE_LINES.flatMap((line) =>
+  line.split(" "),
+).indexOf(BRAND_PHRASE_FIRST_WORD);
 
 /**
  * Words the supporting copy quietly emphasizes. Weight only — the emphasis
@@ -155,7 +156,7 @@ function KineticHeadline({
           word: string,
           index: number,
           i: number,
-          brandStyle?: React.CSSProperties
+          brandStyle?: React.CSSProperties,
         ) => (
           <span
             key={`${word}-${lineIdx}-${i}`}
@@ -164,7 +165,7 @@ function KineticHeadline({
           >
             <span
               className={`hero-word inline-block origin-bottom will-change-transform${
-                brandStyle ? " hero-brand-word" : ""
+                brandStyle ? " hero-brand-word font-normal italic" : ""
               }`}
               style={
                 {
@@ -202,16 +203,16 @@ function KineticHeadline({
 
         return (
           <span key={lineIdx} className={lineClass}>
-            {words.slice(0, brandAt).map((word, i) =>
-              renderWord(word, lineBase + i, i)
-            )}
+            {words
+              .slice(0, brandAt)
+              .map((word, i) => renderWord(word, lineBase + i, i))}
             {brandWords.map((word, i) =>
               renderWord(
                 word,
                 lineBase + brandAt + i,
                 brandAt + i,
-                brandPhraseWordStyle(i, brandWords.length)
-              )
+                brandPhraseWordStyle(i, brandWords.length),
+              ),
             )}
           </span>
         );
@@ -220,12 +221,48 @@ function KineticHeadline({
   );
 }
 
+/**
+ * Frames the operating-system illustration as a piece of digital craft.
+ * The browser-like chrome makes the agency output legible at first glance,
+ * while all wording is reused from the canonical hero copy deck.
+ */
+function HeroVisualFrame({ mobile = false }: { mobile?: boolean }) {
+  return (
+    <div
+      className={`${styles.visualFrame} ${mobile ? styles.visualFrameMobile : ""}`}
+    >
+      <div aria-hidden="true" className={styles.visualChrome}>
+        <span className={styles.chromeLights}>
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className={styles.chromeTitle}>{HERO.capabilityLine}</span>
+        <span className={styles.chromeSignal} />
+      </div>
+      <div aria-hidden="true" className={styles.frameCoordinates}>
+        <span>01</span>
+        <span>04</span>
+      </div>
+      <div className={styles.visualCanvas}>
+        <HeroSystemVisual variant={mobile ? "mobile" : "desktop"} />
+      </div>
+    </div>
+  );
+}
+
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-background">
+    <section
+      className={`${styles.hero} relative isolate overflow-hidden bg-background`}
+    >
       {/* Ambient gradient blobs — client-animated, purely decorative. */}
       <HeroGradients />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(9,9,11,0.15),#09090b_78%)]" />
+      <div aria-hidden="true" className={styles.heroGrid} />
+      <div aria-hidden="true" className={styles.heroNoise} />
+      <div aria-hidden="true" className={styles.heroBeam} />
+      <div aria-hidden="true" className={styles.heroOrbital} />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgba(9,9,11,0.05),#010102_88%)]" />
 
       {/*
         Hero V2 vertical budget.
@@ -251,7 +288,7 @@ export function Hero() {
         Automation) instead of a second competing element. Same vertical
         budget — the lighter content is what makes the hero breathe.
       */}
-      <div className="mx-auto max-w-7xl px-6 pb-16 pt-24 lg:px-8 lg:pb-24 lg:pt-32">
+      <div className="mx-auto flex min-h-[100svh] max-w-[90rem] flex-col px-6 pb-14 pt-28 sm:pt-32 lg:px-10 lg:pb-16 lg:pt-36 xl:px-12">
         {/*
           One grid row, two cells — not two rows.
 
@@ -268,9 +305,9 @@ export function Hero() {
           behind the copy either intercepts pointer events meant for the text or,
           if made inert, can never receive its own.
         */}
-        <div className="grid grid-cols-1 gap-y-14 lg:grid-cols-12 lg:gap-x-8">
+        <div className="grid flex-1 grid-cols-1 content-center gap-y-14 lg:grid-cols-12 lg:items-center lg:gap-x-10 xl:gap-x-14">
           {/* Message column. */}
-          <div className="lg:col-span-7 lg:col-start-1">
+          <div className="relative z-10 lg:col-span-7 lg:col-start-1">
             {/*
               Eyebrow — business-first, one quiet brand signal.
 
@@ -281,12 +318,14 @@ export function Hero() {
               border, flatter fill, no drop shadow — so it frames the line
               instead of competing with the headline beneath it.
             */}
-            <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.03] px-4 py-2 text-xs text-muted-foreground backdrop-blur lg:mb-8">
+            <div
+              className={`${styles.eyebrow} mb-7 inline-flex items-center gap-3 text-[0.6875rem] font-medium uppercase tracking-[0.19em] text-muted-foreground lg:mb-9`}
+            >
               <span
                 aria-hidden
-                className="size-2 shrink-0 rounded-full bg-[linear-gradient(135deg,#0891B2,#4353C9,#7C3AED)] shadow-[0_0_10px_rgba(130,143,255,0.55)]"
+                className="size-2 shrink-0 rounded-full bg-[linear-gradient(135deg,#67E8F9,#828FFF,#A78BFA)] shadow-[0_0_14px_rgba(103,232,249,0.65)]"
               />
-              {HERO.eyebrow}
+              <span>{HERO.eyebrow}</span>
             </div>
 
             {/*
@@ -312,7 +351,7 @@ export function Hero() {
               already proved over these nested word spans.
             */}
             <h1
-              className="text-[clamp(2.75rem,6.2vw,5.75rem)] font-semibold leading-[0.88] tracking-tighter text-balance"
+              className={`${styles.headline} max-w-[11.5ch] text-[clamp(3.25rem,6vw,6.25rem)] font-semibold leading-[0.86] tracking-[-0.055em] text-balance`}
               style={
                 { opacity: 1, "--word-step": "40ms" } as React.CSSProperties
               }
@@ -330,7 +369,7 @@ export function Hero() {
               so the phrase gradient in the H1 stays the composition's single
               typographic brand moment.
             */}
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-8 max-w-[39rem] text-[0.9375rem] leading-[1.75] text-muted-foreground sm:text-lg">
               {HERO.subcopy.split(SUBCOPY_SPLIT).map((part, i) =>
                 SUBCOPY_EMPHASIS.has(part) ? (
                   <strong
@@ -341,7 +380,7 @@ export function Hero() {
                   </strong>
                 ) : (
                   part
-                )
+                ),
               )}
             </p>
 
@@ -351,18 +390,17 @@ export function Hero() {
               a quiet index of what the business can ask for while picking up
               the same hue the system visual's business records speak.
             */}
-            <p className="mt-4 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground sm:text-sm">
-              {HERO.capabilityLine.split(" · ").map((capability, i, all) => (
-                <span key={capability}>
+            <div
+              className="mt-6 flex flex-wrap gap-2"
+              aria-label="Agency capabilities"
+            >
+              {HERO.capabilityLine.split(" · ").map((capability, i) => (
+                <span key={capability} className={styles.capabilityChip}>
+                  <span aria-hidden>{String(i + 1).padStart(2, "0")}</span>
                   {capability}
-                  {i < all.length - 1 ? (
-                    <span aria-hidden className="text-[#828FFF]/70">
-                      {" · "}
-                    </span>
-                  ) : null}
                 </span>
               ))}
-            </p>
+            </div>
 
             <HeroCtas />
 
@@ -380,7 +418,7 @@ export function Hero() {
               alignment comes for free instead of being traded against size.
             */}
             <div className="mx-auto mt-12 w-full lg:hidden">
-              <HeroSystemVisual variant="mobile" />
+              <HeroVisualFrame mobile />
             </div>
           </div>
 
@@ -394,8 +432,9 @@ export function Hero() {
             descendants — so nothing here is load-bearing for comprehension or
             for the keyboard.
           */}
-          <div className="hidden lg:col-span-5 lg:col-start-8 lg:block lg:self-center xl:-mr-6">
-            <HeroSystemVisual />
+          <div className="relative hidden lg:col-span-5 lg:col-start-8 lg:block lg:self-center">
+            <div aria-hidden="true" className={styles.visualHalo} />
+            <HeroVisualFrame />
           </div>
         </div>
 
@@ -407,7 +446,9 @@ export function Hero() {
           both the light website surface above and the website-first emphasis
           of the section the connector leads into.
         */}
-        <HeroJourneyProof />
+        <div className={styles.journeyRail}>
+          <HeroJourneyProof />
+        </div>
       </div>
 
       {/*
