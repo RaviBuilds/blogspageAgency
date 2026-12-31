@@ -373,9 +373,7 @@
     background-size: 100% 1px;
   }
 
-  /* Button label roll + arrow slide. Markup:
-     <button class="btn-roll"><span class="btn-roll-label" data-label="Text">
-     <span>Text</span></span><svg class="btn-roll-arrow"/></button> */
+  /* Button label roll + arrow slide. */
   .btn-roll {
     overflow: hidden;
   }
@@ -413,7 +411,7 @@
     transform: translateX(3px);
   }
 
-  /* Film grain: a static SVG noise overlay, 4% opacity, no animation. */
+  /* Film grain: static CSS texture, no image request or animation. */
   .film-grain {
     position: relative;
   }
@@ -423,9 +421,13 @@
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    opacity: 0.04;
+    opacity: 0.035;
     mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-image:
+      radial-gradient(circle at 18% 22%, currentColor 0 0.55px, transparent 0.7px),
+      radial-gradient(circle at 72% 64%, currentColor 0 0.45px, transparent 0.65px),
+      radial-gradient(circle at 44% 86%, currentColor 0 0.5px, transparent 0.7px);
+    background-size: 7px 9px, 11px 13px, 13px 8px;
   }
   .dark.film-grain::before,
   .dark .film-grain::before {
@@ -781,4 +783,30 @@ html[data-preloader="skip"] [data-preloader-overlay] {
   [data-gym-motion] * { animation: none !important; }
   .gym-typing span, .gym-flash { animation: none !important; }
   .gym-fade { transition: none !important; }
+}
+
+/* Living eight-cell hero: transform and opacity only for compositor-safe motion. */
+@keyframes hero-film-drift {
+  0%, 100% { transform: scale(1.08) translate3d(0, 0, 0); }
+  50% { transform: scale(1.14) translate3d(-1.8%, -1.2%, 0); }
+}
+@keyframes hero-cell-sweep {
+  0%, 34% { transform: translate3d(-130%, 0, 0); opacity: 0; }
+  45% { opacity: 0.75; }
+  62%, 100% { transform: translate3d(130%, 0, 0); opacity: 0; }
+}
+.hero-film-plane {
+  animation: hero-film-drift 14s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+.hero-cell-sweep {
+  animation: hero-cell-sweep 12s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
+}
+.editorial-media > img,
+.editorial-media > video { filter: sepia(.08) saturate(.82) contrast(1.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-film-plane,
+  .hero-cell-sweep { animation: none !important; }
 }
