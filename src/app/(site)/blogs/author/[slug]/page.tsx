@@ -12,7 +12,9 @@ import {
   type PostCard,
 } from "@/sanity/lib/queries";
 import { portableTextToPlain } from "@/lib/blog";
-import { DESCRIPTION_MIN, buildMetadata, clampDescription } from "@/lib/seo";
+import { buildAuthorDescription } from "@/lib/author-description";
+import { PAGE_SIZE } from "@/lib/blog-constants";
+import { buildMetadata } from "@/lib/seo";
 import { personNode } from "@/lib/structured-data";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -21,15 +23,6 @@ import { PostListing } from "@/components/blogs/post-listing";
 import { Pagination } from "@/components/blogs/pagination";
 
 export const revalidate = 300; // Index-like route; updates more often than individual posts.
-
-// Matches PostListing's "at most 12 entries per page" contract, which
-// Requirement 7.6 requires for the author archive specifically ("at most 12
-// post entries per page"). Requirement 8.1's "at minimum the 20 most recent"
-// floor is satisfied across the paginated route family rather than on this
-// page alone: an author with more than 12 live posts reaches their 13th
-// through 20th most recent by following the crawlable page-2 link
-// `Pagination` renders below, not by raising this constant past 12.
-export const PAGE_SIZE = 12;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -60,34 +53,6 @@ async function getAuthorPosts(
   end: number,
 ): Promise<PostCard[]> {
   return client.fetch<PostCard[]>(AUTHOR_POSTS_QUERY, { slug, start, end });
-}
-
-/**
- * A meta description inside the 120-160 character window (Requirement 4.5).
- *
- * Preference order mirrors `resolveDescription` in `src/lib/blog.ts`: use the
- * author's own bio text when it is already long enough, otherwise fall back
- * to a generic sentence naming the author, then extend that generic sentence
- * with further generic text until `clampDescription` has enough length to
- * land inside the window. Never truncates to a placeholder — a persistently
- * short bio still produces a description at least `DESCRIPTION_MIN` long
- * because the fallback sentences are fixed, non-empty text.
- */
-export function buildAuthorDescription(author: AuthorProfile): string {
-  const name = author.name ?? "This author";
-  const bioText = portableTextToPlain(author.bio);
-
-  if (bioText.length >= DESCRIPTION_MIN) {
-    return clampDescription(bioText);
-  }
-
-  const base = `${name}${author.jobTitle ? `, ${author.jobTitle},` : ""} writes on the Blogspage journal covering AI automation, engineering, and product delivery.`;
-  if (base.length >= DESCRIPTION_MIN) {
-    return clampDescription(base);
-  }
-
-  const extended = `${base} Explore their published articles on the Blogspage journal for practical, production-grade engineering and AI automation insights.`;
-  return clampDescription(extended);
 }
 
 export async function generateStaticParams() {

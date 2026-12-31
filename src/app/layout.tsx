@@ -77,7 +77,9 @@ export default function RootLayout({
         className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} font-sans antialiased`}
       >
         <MotionProvider>{children}</MotionProvider>
-        <Analytics />
+        {/* The insights script is served only by Vercel's edge; elsewhere
+            (local `next start`, other hosts) it 404s and logs a console error. */}
+        {process.env.VERCEL ? <Analytics /> : null}
         <GoogleAnalytics />
       </body>
     </html>

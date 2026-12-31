@@ -8,7 +8,7 @@ import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { BlogHeader } from "@/components/blogs/blog-header";
 import { PostListing } from "@/components/blogs/post-listing";
 import { Pagination } from "@/components/blogs/pagination";
-import { PAGE_SIZE } from "@/app/(site)/blogs/page";
+import { PAGE_SIZE } from "@/lib/blog-constants";
 
 export const revalidate = 300; // Index updates more often than individual posts.
 

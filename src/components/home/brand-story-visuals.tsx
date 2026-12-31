@@ -4,7 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion, type MotionValue } from "framer-motion";
 import { EditorialMedia } from "@/components/ui/editorial-media";
 import { BRAND_CHAPTER_ONE, BRAND_CHAPTER_TWO } from "@/lib/brand-story-data";
-import { OFFICE_MEDIA, TOUCHPOINT_MEDIA } from "@/lib/studio-media";
+import { OFFICE_MEDIA, TOUCHPOINT_MEDIA, type EditorialMediaAsset } from "@/lib/studio-media";
 import { cn } from "@/lib/utils";
 
 export function BrandPillars({ progress: _progress }: { progress: MotionValue<number> }) {
@@ -94,17 +94,19 @@ export function BrandPillars({ progress: _progress }: { progress: MotionValue<nu
   );
 }
 
+const OFFICE_DIPTYCH: readonly { label: string; asset: EditorialMediaAsset }[] = [
+  { label: "Physical architecture", asset: OFFICE_MEDIA.physical },
+  { label: "Digital flagship", asset: OFFICE_MEDIA.digital },
+];
+
 export function OfficeDiptych() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      {[
-        ["Physical architecture", OFFICE_MEDIA.physical],
-        ["Digital flagship", OFFICE_MEDIA.digital],
-      ].map(([label, asset]) => (
-        <figure key={String(label)} className="group relative overflow-hidden rounded-[4px] bg-stone">
+      {OFFICE_DIPTYCH.map(({ label, asset }) => (
+        <figure key={label} className="group relative overflow-hidden rounded-[4px] bg-stone">
           <EditorialMedia
-            asset={asset as (typeof OFFICE_MEDIA)["physical"]}
-            alt={String(label)}
+            asset={asset}
+            alt={label}
             className="aspect-[4/5] sm:aspect-[5/4]"
             mediaClassName="transition-transform duration-1000 group-hover:scale-[1.04] motion-reduce:transform-none"
           />

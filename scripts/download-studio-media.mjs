@@ -1,158 +1,137 @@
 #!/usr/bin/env node
-import { createWriteStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+/**
+ * Rebuilds every file in public/media/studio-redesign/ from its Pexels source.
+ * The list below matches ASSET_MANIFEST.md and src/lib/studio-media.ts 1:1.
+ *
+ *   node scripts/download-studio-media.mjs            # fetch missing/invalid files
+ *   node scripts/download-studio-media.mjs --force    # re-fetch everything
+ *   node scripts/download-studio-media.mjs --check    # validate only, no network
+ *
+ * Photos: JPEG, > 25 KB, from images.pexels.com at 1800 px wide.
+ * Hero videos: a Pexels rendition is trimmed to 6 s, played forward then in
+ * reverse for a seamless 12 s loop, scaled (portrait 540 px / landscape
+ * 960 px wide), encoded H.264 without audio, and its first frame is saved as
+ * the matching `.jpg` still. Encoding needs ffmpeg on PATH or FFMPEG_PATH.
+ */
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { deflateSync } from "node:zlib";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "public", "media", "studio-redesign");
 mkdirSync(out, { recursive: true });
 
-const videoRows = [
-  ["city-dusk", "modern-buildings-at-dusk", 4409],
-  ["minimal-room", "minimalist-room-with-wooden-furniture", 3091],
-  ["city-architecture", "modern-buildings-of-a-city", 4489],
-  ["warm-living", "modern-living-room-with-wooden-furniture", 3090],
-  ["boutique-room", "white-luxury-boutique-hotel-room", 4046],
-  ["hotel-minimal", "hotel-room-with-modern-minimalist-style", 4488],
-  ["beam-light", "beam-ceiling", 2945],
-  ["night-terrace", "terrace-of-a-building-at-night", 3114],
+const force = process.argv.includes("--force");
+const checkOnly = process.argv.includes("--check");
+const MIN_BYTES = 25 * 1024;
+const MAX_VIDEO_BYTES = 4 * 1024 * 1024;
+const UA = { "user-agent": "Mozilla/5.0 (compatible; blogspage-media-sync)" };
+
+// [local name, Pexels video id, source rendition, orientation]
+const heroVideos = [
+  ["hero-ribbed-arcade", 7076540, "7076540-hd_720_1280_24fps.mp4", "portrait"],
+  ["hero-amber-glass", 7066733, "7066733-hd_720_1280_24fps.mp4", "portrait"],
+  ["hero-stone-wall", 9245557, "9245557-sd_506_960_25fps.mp4", "portrait"],
+  ["hero-window-light", 5712539, "5712539-sd_540_960_25fps.mp4", "portrait"],
+  ["hero-brick-window", 4099278, "4099278-hd_1280_720_25fps.mp4", "landscape"],
+  ["hero-still-life-shadow", 6963729, "6963729-hd_1280_720_50fps.mp4", "landscape"],
+  ["hero-glass-tower", 7317314, "7317314-hd_1280_720_25fps.mp4", "landscape"],
+  ["hero-sunlit-wall", 5250811, "5250811-hd_1280_720_30fps.mp4", "landscape"],
 ];
+
 const photoIds = [
-  18260207, 6850606, 10761990, 7534220, 19439930, 34496701, 3747479,
-  6850547, 26834971, 6235120, 8015474, 31844508, 4269264, 6388373,
-  8926635, 4061560, 6389892, 9594426, 6077861,
-];
-const downloads = [
-  ...videoRows.map(([name, slug, id]) => ({
-    name: `${name}.mp4`,
-    url: `https://assets.mixkit.co/videos/preview/mixkit-${slug}-${id}-large.mp4`,
-    kind: "video",
-  })),
-  ...photoIds.map((id) => ({
-    name: `pexels-${id}.jpg`,
-    url: `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`,
-    kind: "image",
-  })),
+  // Pathways, starting from zero, brand touchpoints
+  28539226, 7534232, 10761990, 5849392, 5511103, 6235120, 6612654, 30059613, 8015474, 4884110,
+  // Digital office diptych and space cards
+  36631639, 3747070, 4269264, 6388373, 8926635, 33827310,
+  // Capabilities
+  4087402, 31771712, 16018144,
+  // Industries
+  4061560, 34496701, 34549311, 6389892, 9594426, 7988080, 3747479, 6077861,
+  // Process phases
+  34147402, 7046172, 7534220, 36286295,
 ];
 
-const crcTable = Array.from({ length: 256 }, (_, n) => {
-  let c = n;
-  for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-  return c >>> 0;
-});
-function crc32(buffer) {
-  let c = 0xffffffff;
-  for (const byte of buffer) c = crcTable[(c ^ byte) & 0xff] ^ (c >>> 8);
-  return (c ^ 0xffffffff) >>> 0;
+function isJpeg(path) {
+  if (!existsSync(path) || statSync(path).size <= MIN_BYTES) return false;
+  const head = readFileSync(path).subarray(0, 3);
+  return head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
 }
-function chunk(type, data) {
-  const typeBuffer = Buffer.from(type);
-  const length = Buffer.alloc(4);
-  length.writeUInt32BE(data.length);
-  const crc = Buffer.alloc(4);
-  crc.writeUInt32BE(crc32(Buffer.concat([typeBuffer, data])));
-  return Buffer.concat([length, typeBuffer, data, crc]);
-}
-function createFallback(path, seed) {
-  const width = 960;
-  const height = 1200;
-  const raw = Buffer.alloc((width * 3 + 1) * height);
-  const palettes = [
-    [[245, 242, 235], [201, 74, 41], [15, 16, 17]],
-    [[234, 229, 218], [111, 98, 82], [15, 16, 17]],
-    [[252, 251, 248], [164, 143, 112], [48, 47, 44]],
-    [[207, 190, 164], [201, 74, 41], [31, 33, 34]],
-  ];
-  const p = palettes[seed % palettes.length];
-  for (let y = 0; y < height; y += 1) {
-    const row = y * (width * 3 + 1);
-    raw[row] = 0;
-    for (let x = 0; x < width; x += 1) {
-      const wave = Math.sin((x + seed * 91) / 137) * 0.5 + Math.cos((y - seed * 57) / 173) * 0.5;
-      const shaft = Math.max(0, 1 - Math.abs(x - width * (0.18 + seed * 0.085)) / (width * 0.28));
-      const horizon = y / height;
-      const grain = ((Math.floor(x / 7) * 17 + Math.floor(y / 7) * 29 + seed * 71) % 37) / 37 - 0.5;
-      const mix = Math.min(1, Math.max(0, horizon * 0.64 + shaft * 0.2 + wave * 0.08));
-      const accent = Math.max(0, shaft - 0.72) * (1 - horizon) * 1.8;
-      const index = row + 1 + x * 3;
-      for (let c = 0; c < 3; c += 1) {
-        raw[index + c] = Math.max(0, Math.min(255, Math.round(
-          p[0][c] * (1 - mix) + p[2][c] * mix + (p[1][c] - p[2][c]) * accent + grain * 8,
-        )));
-      }
-    }
-  }
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(width, 0);
-  ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8;
-  ihdr[9] = 2;
-  const png = Buffer.concat([
-    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-    chunk("IHDR", ihdr),
-    chunk("IDAT", deflateSync(raw, { level: 7 })),
-    chunk("IEND", Buffer.alloc(0)),
-  ]);
-  writeFileSync(path, png);
+function isMp4(path) {
+  if (!existsSync(path)) return false;
+  const size = statSync(path).size;
+  if (size <= MIN_BYTES || size > MAX_VIDEO_BYTES) return false;
+  return readFileSync(path).subarray(4, 8).toString("latin1") === "ftyp";
 }
 
-function validFallback(path) {
-  if (!existsSync(path) || statSync(path).size <= 25 * 1024) return false;
-  const head = readFileSync(path).subarray(0, 24);
-  const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
-  return head.subarray(0, 8).equals(signature) && head.readUInt32BE(16) === 960 && head.readUInt32BE(20) === 1200;
+async function fetchTo(url, path) {
+  const response = await fetch(url, { headers: UA, redirect: "follow" });
+  if (!response.ok) throw new Error(`HTTP ${response.status} ${url}`);
+  writeFileSync(path, Buffer.from(await response.arrayBuffer()));
 }
 
-const fallbacksOnly = process.argv.includes("--fallbacks-only");
-for (let index = 0; index < 8; index += 1) {
-  const path = join(out, `fallback-${String(index + 1).padStart(2, "0")}.png`);
-  if (fallbacksOnly || !validFallback(path)) createFallback(path, index);
-  if (!validFallback(path)) throw new Error(`Invalid raster fallback: ${path}`);
-}
-console.log(`${fallbacksOnly ? "Regenerated" : "Verified"} eight local raster fallbacks.`);
-
-if (fallbacksOnly) process.exit(0);
-
-function valid(path, kind) {
-  if (!existsSync(path) || statSync(path).size <= 25 * 1024) return false;
-  const head = readFileSync(path).subarray(0, 32);
-  if (kind === "video") return head.includes(Buffer.from("ftyp"));
-  return head[0] === 0xff && head[1] === 0xd8;
-}
-async function download(asset) {
-  const path = join(out, asset.name);
-  if (valid(path, asset.kind)) return `ok      ${asset.name}`;
-  const temp = `${path}.part`;
-  let completed = false;
+function ffmpegBinary() {
+  const candidate = process.env.FFMPEG_PATH || "ffmpeg";
   try {
-    const response = await fetch(asset.url, { redirect: "follow" });
-    if (!response.ok || !response.body) throw new Error(`${response.status} ${asset.url}`);
-    await new Promise((resolve, reject) => {
-      const stream = createWriteStream(temp);
-      stream.on("finish", resolve);
-      stream.on("error", reject);
-      response.body.pipeTo(new WritableStream({
-        write(chunk) { return new Promise((resolveWrite, rejectWrite) => stream.write(Buffer.from(chunk), (error) => error ? rejectWrite(error) : resolveWrite())); },
-        close() { stream.end(); },
-        abort(error) { stream.destroy(error); },
-      })).catch(reject);
-    });
-    if (!valid(temp, asset.kind)) throw new Error(`Invalid or undersized ${asset.kind}: ${asset.name}`);
-    renameSync(temp, path);
-    completed = true;
-    return `saved   ${asset.name}`;
-  } finally {
-    if (!completed && existsSync(temp)) unlinkSync(temp);
+    execFileSync(candidate, ["-version"], { stdio: "ignore" });
+    return candidate;
+  } catch {
+    return null;
   }
 }
 
-let failures = 0;
-for (const asset of downloads) {
-  try { console.log(await download(asset)); }
-  catch (error) { failures += 1; console.error(`blocked ${asset.name}: ${error.message}`); }
+async function syncPhoto(id) {
+  const name = `pexels-${id}.jpg`;
+  const path = join(out, name);
+  if (!force && isJpeg(path)) return `ok      ${name}`;
+  if (checkOnly) throw new Error(`missing or invalid ${name}`);
+  const temp = `${path}.part`;
+  try {
+    await fetchTo(`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1800`, temp);
+    if (!isJpeg(temp)) throw new Error(`invalid or undersized JPEG ${name}`);
+    renameSync(temp, path);
+    return `saved   ${name}`;
+  } finally {
+    if (existsSync(temp)) unlinkSync(temp);
+  }
 }
+
+async function syncVideo([name, id, rendition, orientation], ffmpeg) {
+  const mp4 = join(out, `${name}.mp4`);
+  const jpg = join(out, `${name}.jpg`);
+  if (!force && isMp4(mp4) && isJpeg(jpg)) return `ok      ${name}.mp4 + .jpg`;
+  if (checkOnly) throw new Error(`missing or invalid ${name}.mp4/.jpg`);
+  if (!ffmpeg) throw new Error(`ffmpeg not found (set FFMPEG_PATH) to encode ${name}.mp4`);
+  const source = join(tmpdir(), `pexels-video-${rendition}`);
+  try {
+    await fetchTo(`https://videos.pexels.com/video-files/${id}/${rendition}`, source);
+    const scale = orientation === "portrait" ? "scale=540:-2" : "scale=960:-2";
+    const filter = `[0:v]trim=0:6,setpts=PTS-STARTPTS,fps=25,${scale},format=yuv420p,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1:a=0[v]`;
+    execFileSync(ffmpeg, ["-y", "-loglevel", "error", "-i", source, "-filter_complex", filter, "-map", "[v]", "-an",
+      "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-profile:v", "main", "-movflags", "+faststart", mp4]);
+    execFileSync(ffmpeg, ["-y", "-loglevel", "error", "-i", mp4, "-frames:v", "1", "-q:v", "1", "-qmin", "1", jpg]);
+    if (!isMp4(mp4)) throw new Error(`invalid or oversized MP4 ${name}.mp4`);
+    if (!isJpeg(jpg)) throw new Error(`invalid or undersized still ${name}.jpg`);
+    return `saved   ${name}.mp4 + .jpg`;
+  } finally {
+    if (existsSync(source)) unlinkSync(source);
+  }
+}
+
+const ffmpeg = checkOnly ? null : ffmpegBinary();
+let failures = 0;
+for (const task of [...heroVideos.map((row) => () => syncVideo(row, ffmpeg)), ...photoIds.map((id) => () => syncPhoto(id))]) {
+  try {
+    console.log(await task());
+  } catch (error) {
+    failures += 1;
+    console.error(`failed  ${error.message}`);
+  }
+}
+console.log(`\n${heroVideos.length} hero loops, ${photoIds.length} photographs.`);
 if (failures) {
-  console.error(`\n${failures} source files were blocked. Local raster fallbacks remain active; retry this script from a network that can reach Pexels and Mixkit.`);
+  console.error(`${failures} file(s) failed validation or download.`);
   process.exitCode = 1;
 }

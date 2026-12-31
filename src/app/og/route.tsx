@@ -24,7 +24,10 @@
  */
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
+// Node.js runtime: `ImageResponse` is supported there in Next.js 15, and the
+// edge runtime only produced a build warning without any benefit here (the
+// route is request-dependent and dynamic either way).
+export const runtime = "nodejs";
 
 const WIDTH = 1200;
 const HEIGHT = 630;

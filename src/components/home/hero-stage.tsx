@@ -9,9 +9,11 @@ import { cn } from "@/lib/utils";
 
 /**
  * Eight-cell living gallery. The top row holds four tall portrait windows and
- * the lower row four shorter landscape windows. A single active journey state
- * changes the light path across the whole installation without tying any cell
- * to client work.
+ * the lower row four shorter landscape windows. Every cell plays a local,
+ * muted, seamless-loop architectural film over its own first-frame still,
+ * with a slow drift and a staggered light sweep travelling across the grid.
+ * A single active journey state changes the light path across the whole
+ * installation without tying any cell to client work.
  */
 const ACTIVE_CELLS = [
   [0, 4],
@@ -51,7 +53,7 @@ export function HeroStageShell({ children }: { children: ReactNode }) {
             >
               <EditorialMedia
                 asset={asset}
-                video={highlighted && !reduce}
+                video={!reduce}
                 priority={index < 4}
                 overlay={false}
                 className="size-full"

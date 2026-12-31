@@ -18,10 +18,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { BlogHeader } from "@/components/blogs/blog-header";
 import { PostListing } from "@/components/blogs/post-listing";
 import { Pagination } from "@/components/blogs/pagination";
-import {
-  PAGE_SIZE,
-  buildAuthorDescription,
-} from "@/app/(site)/blogs/author/[slug]/page";
+import { buildAuthorDescription } from "@/lib/author-description";
+import { PAGE_SIZE } from "@/lib/blog-constants";
 
 export const revalidate = 300;
 

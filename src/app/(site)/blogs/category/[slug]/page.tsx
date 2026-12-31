@@ -15,11 +15,9 @@ import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { BlogHeader } from "@/components/blogs/blog-header";
 import { PostListing } from "@/components/blogs/post-listing";
 import { Pagination } from "@/components/blogs/pagination";
+import { PAGE_SIZE } from "@/lib/blog-constants";
 
 export const revalidate = 300; // Index updates more often than individual posts.
-
-// Matches PostListing's "at most 12 entries" contract.
-export const PAGE_SIZE = 12;
 
 type Props = {
   params: Promise<{ slug: string }>;
