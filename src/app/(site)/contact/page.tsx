@@ -6,6 +6,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { localBusinessNode } from "@/lib/structured-data";
 import { NAP } from "@/lib/site";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { ROUTE_MEDIA } from "@/lib/studio-media";
 
 // Must stay consistent with `OPENING_HOURS` ("Mo-Su 10:00-19:00") in
 // `src/lib/site.ts`, which drives the `LocalBusiness` `openingHours` value
@@ -57,8 +59,15 @@ export default function ContactPage() {
         </p>
       </div>
 
+      <EditorialMedia
+        asset={ROUTE_MEDIA.contact}
+        alt="Quiet executive design office"
+        priority
+        className="mt-10 aspect-[5/2] rounded-[4px] ring-1 ring-inset ring-foreground/10"
+      />
+
       {/* Business details */}
-      <dl className="grid divide-y divide-border border-b border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <dl className="mt-12 grid divide-y divide-border border-b border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {details.map((item) => (
           <div key={item.label} className="py-8 sm:px-6 sm:first:pl-0 sm:last:pr-0">
             <dt className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">

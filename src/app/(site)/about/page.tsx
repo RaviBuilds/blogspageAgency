@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 
 import { buildMetadata } from "@/lib/seo";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { ROUTE_MEDIA } from "@/lib/studio-media";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { NICHES } from "@/lib/niches";
 import { DELIVERY_MODELS } from "@/components/home/delivery-models";
@@ -40,20 +41,12 @@ export default function AboutPage() {
           automation available as an add-on.
         </p>
       </div>
-      <div
-        className="relative mt-12 overflow-hidden rounded-[4px] bg-stone ring-1 ring-inset ring-[#111110]/10"
-        style={{ aspectRatio: "1600 / 640" }}
-      >
-        <Image
-          src="/images/studio-redesign/header-about.svg"
-          alt=""
-          width={1600}
-          height={640}
-          priority
-          sizes="(min-width: 1152px) 1104px, 100vw"
-          className="block h-full w-full object-cover"
-        />
-      </div>
+      <EditorialMedia
+        asset={ROUTE_MEDIA.about}
+        alt="Warm creative studio in architectural daylight"
+        priority
+        className="mt-12 aspect-[5/2] rounded-[4px] ring-1 ring-inset ring-[#111110]/10"
+      />
 
       {/* Service categories */}
       <section className="mt-20 border-t border-border pt-10">

@@ -72,7 +72,7 @@ export function CapabilitiesSection() {
                         className="text-xs font-medium tabular-nums"
                         style={{ color: alpha(accent, 0.65) }}
                       >
-                        {String(i + 1).padStart(2, "0")}
+                        •
                       </span>
                       <span style={{ color: accent }}>{group.title}</span>
                     </h3>

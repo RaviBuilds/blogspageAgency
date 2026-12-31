@@ -134,7 +134,7 @@ export function BrandingPillarSection() {
                         aria-hidden
                         className="font-mono text-xs text-muted-foreground"
                       >
-                        {String(index + 1).padStart(2, "0")}
+                        •
                       </span>
                       <span
                         aria-hidden

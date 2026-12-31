@@ -243,8 +243,8 @@ export function DiscoveryJourney() {
                 </span>
                 <div className="flex min-w-0 flex-1 items-start justify-between gap-4">
                   <div className="pt-1.5 lg:pt-0">
-                    <span className="font-mono text-[0.6875rem] tabular-nums text-foreground/60">
-                      {String(i + 1).padStart(2, "0")}
+                    <span aria-hidden className="font-mono text-[0.6875rem] tabular-nums text-foreground/60">
+                      •
                     </span>
                     <h3
                       className={cn(
@@ -295,7 +295,6 @@ export function DiscoveryJourney() {
             </div>
           </PhoneShell>
           <p className="mt-5 text-center font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-foreground/60">
-            <span className="text-primary">{String(active + 1).padStart(2, "0")}</span> / {String(JOURNEY.length).padStart(2, "0")} ·{" "}
             {JOURNEY[active].name}
           </p>
         </div>

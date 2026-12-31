@@ -46,10 +46,7 @@ export function PostListing({ posts }: PostListingProps) {
               href={`/blogs/${post.slug}`}
               className="group grid items-start gap-x-8 gap-y-3 py-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:grid-cols-[9rem_minmax(0,1fr)_auto] md:py-10"
             >
-              <div className="flex items-baseline gap-4 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground md:flex-col md:gap-2">
-                <span className="tabular text-ink">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+              <div className="font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
                 {post.publishedAt ? (
                   <time dateTime={post.publishedAt}>
                     {formatDate(post.publishedAt)}

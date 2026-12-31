@@ -118,10 +118,9 @@ function Stars({ className }: { className?: string }) {
   );
 }
 
-function StepTag({ n, children }: { n: string; children: ReactNode }) {
+function StepTag({ children }: { n?: string; children: ReactNode }) {
   return (
-    <span className="mb-2 flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
-      <span className="text-primary">{n}</span>
+    <span className="mb-2 flex items-center font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
       {children}
     </span>
   );
@@ -267,24 +266,7 @@ export function HeroComposition({ enquiry }: { enquiry: string }) {
       {/* Desktop trail */}
       <InView aria-hidden className="relative hidden h-[620px] w-[540px] xl:block" threshold={0.1}>
 
-        <svg className="absolute inset-0 size-full overflow-visible" viewBox="0 0 540 620" fill="none">
-          <defs>
-            <linearGradient id="gym-hero-trail" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="rgb(255 255 255 / 0.18)" />
-              <stop offset="0.7" stopColor="rgb(201 74 41 / 0.7)" />
-              <stop offset="1" stopColor="rgb(37 211 102 / 0.8)" />
-            </linearGradient>
-          </defs>
-          <path
-            className="gym-draw"
-            pathLength={1}
-            style={{ ["--d" as string]: "250ms" }}
-            d="M40 78 C 40 100, 60 106, 60 124 M60 238 C 60 262, 30 268, 30 290 M200 380 C 240 380, 250 330, 290 320 M414 410 C 414 462, 350 470, 300 498"
-            stroke="url(#gym-hero-trail)"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-          />
-        </svg>
+        <div aria-hidden className="absolute bottom-[18%] left-[7%] top-[12%] w-px bg-gradient-to-b from-white/15 via-primary/70 to-[#25d366]/70" />
 
         <div className="gym-rise absolute left-0 top-6 w-[248px]" style={{ ["--d" as string]: "0ms" }}>
           <SearchFragment />
@@ -297,8 +279,8 @@ export function HeroComposition({ enquiry }: { enquiry: string }) {
         </div>
 
         <div className="gym-rise absolute right-0 top-0" style={{ ["--d" as string]: "420ms" }}>
-          <p className="mb-2 flex items-center gap-2 pl-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
-            <span className="text-primary">04</span>Your website
+          <p className="mb-2 pl-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
+            Your website
           </p>
           <PhoneShell className="w-[252px]">
             <SiteScreen />
@@ -306,8 +288,8 @@ export function HeroComposition({ enquiry }: { enquiry: string }) {
         </div>
 
         <div className="gym-pop absolute bottom-0 left-2 w-[300px]" style={{ ["--d" as string]: "700ms" }}>
-          <p className="mb-2 flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
-            <span className="text-[#25d366]">05</span>What your team receives
+          <p className="mb-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
+            What your team receives
           </p>
           <div className="flex flex-col rounded-md border border-white/10 bg-[#0b141a] p-3">
             <Bubble from="member" className="max-w-full">

@@ -152,12 +152,13 @@ function Callout({
   const item = ANATOMY[i];
   const pin = (
     <span
+      aria-hidden
       className={cn(
         "flex size-7 shrink-0 items-center justify-center rounded-full border font-mono text-[0.6875rem] tabular-nums transition-colors duration-300",
         active ? "border-primary bg-primary text-primary-foreground" : "border-white/20 bg-[#0F1011] text-foreground/60",
       )}
     >
-      {String(i + 1).padStart(2, "0")}
+      •
     </span>
   );
   const line = (
@@ -300,12 +301,13 @@ export function AnnotatedWebsite() {
                 className="flex min-h-16 w-full items-center gap-4 py-4 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 <span
+                  aria-hidden
                   className={cn(
                     "flex size-8 shrink-0 items-center justify-center rounded-full border font-mono text-[0.6875rem] tabular-nums",
                     isActive ? "border-primary bg-primary text-primary-foreground" : "border-white/20 text-foreground/60",
                   )}
                 >
-                  {String(i + 1).padStart(2, "0")}
+                  •
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-mono text-[0.625rem] uppercase tracking-[0.16em] text-foreground/60">{item.section}</span>

@@ -86,9 +86,7 @@ export function ProcessSection({ hid }: { hid: HeadingId }) {
           <ol className="relative grid gap-10 md:grid-cols-4 md:gap-8">
             {PROCESS_STEPS.map((step, i) => (
               <li key={step.index} className="gym-rise relative" style={d(i * 140)}>
-                <span className="relative inline-flex bg-[#F5F2EB] pr-4 font-mono text-[2.75rem] font-medium leading-none tabular-nums tracking-tight text-primary">
-                  {step.index}
-                </span>
+                <span aria-hidden className="relative inline-flex size-3 rounded-full bg-primary ring-8 ring-[#F5F2EB]" />
                 <h3 className="mt-5 text-xl font-semibold tracking-tight">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
                 {i === 0 ? (

@@ -90,7 +90,6 @@ export function ActLabel({ act, title, className }: { act: string; title: string
 }
 
 export function SectionHeader({
-  index,
   eyebrow,
   title,
   headingId,
@@ -101,7 +100,7 @@ export function SectionHeader({
   align = "stack",
   aside,
 }: {
-  index: string;
+  index?: string;
   eyebrow: string;
   title: string;
   headingId?: string;
@@ -133,8 +132,6 @@ export function SectionHeader({
     >
       <div>
         <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2", align === "center" && "justify-center")}>
-          <span className="font-mono text-xs tabular-nums text-primary">{index}</span>
-          <span aria-hidden className="h-px w-8 bg-current opacity-25" />
           <span className="text-xs font-medium uppercase tracking-[0.18em] text-foreground/70">{eyebrow}</span>
           {aside}
         </div>

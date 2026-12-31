@@ -1,5 +1,6 @@
-import Image from "next/image";
 import { Bell, CalendarDays, CreditCard, ShoppingBag } from "lucide-react";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { OFFICE_MEDIA } from "@/lib/studio-media";
 
 import { cn } from "@/lib/utils";
 
@@ -59,7 +60,7 @@ function ControlRoom() {
         <span className="ml-2 rounded-md border border-white/[0.06] bg-black/40 px-2 py-0.5 text-[0.625rem] text-white/65">team.yourgym.com</span>
       </div>
       <div className="relative aspect-[16/9] w-full overflow-hidden">
-        <Image src="/images/studio-redesign/digital-office-gym.svg" alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        <EditorialMedia asset={OFFICE_MEDIA.Gym} alt="Architectural training club" className="size-full" />
         <div className="absolute inset-x-3 bottom-3 flex flex-wrap gap-1.5">
           {["Check-ins", "Billing", "Packages", "Inventory", "Orders"].map((c, i) => (
             <span
@@ -75,13 +76,6 @@ function ControlRoom() {
     </div>
   );
 }
-
-const SPARKS = [
-  "M0 30 C 15 26, 25 28, 35 20 S 55 16, 65 12 S 85 8, 100 4",
-  "M0 22 C 12 18, 22 26, 34 20 S 56 24, 66 14 S 88 16, 100 10",
-  "M0 26 C 14 24, 24 14, 36 18 S 58 10, 70 14 S 86 6, 100 8",
-  "M0 18 C 16 20, 26 12, 38 16 S 60 20, 72 12 S 90 14, 100 10",
-];
 
 function CommandCentre() {
   return (
@@ -101,17 +95,15 @@ function CommandCentre() {
           <div key={label} className="rounded-md border border-white/[0.07] bg-white/[0.02] p-3">
             <p className="text-[0.6875rem] text-white/60">{label}</p>
             <span className="mt-2 block h-2 w-1/2 rounded-full bg-white/25" />
-            <svg viewBox="0 0 100 34" className="mt-3 h-9 w-full" fill="none" preserveAspectRatio="none">
-              <path
-                className="gym-draw"
-                pathLength={1}
-                d={SPARKS[i]}
-                stroke={i === 0 ? "#A39E93" : i === 2 ? "#A39E93" : "rgb(255 255 255 / 0.5)"}
-                strokeWidth="1.5"
-                vectorEffect="non-scaling-stroke"
-                style={d(200 + i * 150)}
-              />
-            </svg>
+            <div aria-hidden className="mt-3 flex h-9 items-end gap-1">
+              {[38, 58, 46, 74, 63, 88].map((height, bar) => (
+                <span
+                  key={bar}
+                  className="gym-grow-y flex-1 rounded-t-[2px] bg-white/25"
+                  style={{ height: `${Math.max(20, height - i * 4)}%`, ...d(200 + i * 150 + bar * 35) }}
+                />
+              ))}
+            </div>
           </div>
         ))}
       </div>

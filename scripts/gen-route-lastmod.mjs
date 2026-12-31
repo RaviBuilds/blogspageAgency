@@ -48,6 +48,8 @@ const ROUTE_FILE_MAP = {
   "/about": "src/app/(site)/about/page.tsx",
   "/blogs": "src/app/(site)/blogs/page.tsx",
   "/solutions": "src/app/(site)/solutions/page.tsx",
+  "/services": "src/app/(site)/services/page.tsx",
+  "/process": "src/app/(site)/process/page.tsx",
   "/contact": "src/app/(site)/contact/page.tsx",
   "/privacy": "src/app/(site)/privacy/page.tsx",
   "/terms": "src/app/(site)/terms/page.tsx",

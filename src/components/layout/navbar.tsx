@@ -20,9 +20,9 @@ const TWEEN = { duration: 0.5, ease: EASE_STUDIO } as const;
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/#services", label: "Services" },
+  { href: "/services", label: "Services" },
   { href: "/solutions", label: "Solutions" },
-  { href: "/#process", label: "Process" },
+  { href: "/process", label: "Process" },
   { href: "/blogs", label: "Blogs" },
 ];
 

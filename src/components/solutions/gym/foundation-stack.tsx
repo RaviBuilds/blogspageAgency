@@ -30,13 +30,6 @@ const BAND: Record<LayerId, string> = {
   growth: "border-dashed border-white/20 bg-transparent",
 };
 
-const INDEX_TINT: Record<LayerId, string> = {
-  foundation: "text-foreground",
-  discovery: "text-primary",
-  conversion: "text-[#7ee2a8]",
-  growth: "text-foreground/60",
-};
-
 const LAYER_NOTE: Partial<Record<LayerId, string>> = {
   foundation: "Without these, there is no website.",
   discovery: "Not technically required. Highly valuable for a local gym.",
@@ -61,8 +54,7 @@ export function FoundationStack() {
           >
             {/* layer label */}
             <div className="border-b border-white/[0.08] p-6 lg:border-b-0 lg:border-r lg:p-7">
-              <p className={cn("font-mono text-xs tabular-nums", INDEX_TINT[layer.id])}>Layer {layer.index}</p>
-              <h3 id={`gym-layer-${layer.id}`} className="mt-2 text-xl font-semibold tracking-tight">
+              <h3 id={`gym-layer-${layer.id}`} className="text-xl font-semibold tracking-tight">
                 {layer.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{layer.summary}</p>

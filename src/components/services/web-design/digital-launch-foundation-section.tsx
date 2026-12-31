@@ -173,8 +173,8 @@ export function DigitalLaunchFoundationSection() {
                 >
                   {/* Unit index + rail node. */}
                   <div className="flex shrink-0 items-center gap-4 sm:w-20 sm:flex-col sm:items-start sm:gap-3">
-                    <span className="font-mono text-xs text-white/65">
-                      {String(index + 1).padStart(2, "0")}
+                    <span aria-hidden className="font-mono text-xs text-white/65">
+                      •
                     </span>
                     <span
                       aria-hidden

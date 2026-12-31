@@ -166,7 +166,7 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
                     last ? "border-white bg-white text-black" : "border-[#25d366]/40 bg-[#0a1115] text-[#7ee2a8]",
                   )}
                 >
-                  {last ? <UserRound className="size-4" /> : String(i + 1).padStart(2, "0")}
+                  {last ? <UserRound className="size-4" /> : <span aria-hidden className="size-1.5 rounded-full bg-current" />}
                 </span>
                 <span>
                   <span className="block text-lg font-semibold tracking-tight">{step.title}</span>

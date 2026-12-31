@@ -75,10 +75,7 @@ export function LifecycleRail() {
       {/* Desktop: horizontal rail */}
       <div className="relative mt-20 hidden lg:block">
         {/* return arc Renew -> Train */}
-        <svg aria-hidden className="absolute -top-14 left-[66.66%] h-14 w-[33.34%]" viewBox="0 0 200 56" fill="none" preserveAspectRatio="none">
-          <path d="M150 50 C 150 4, 50 4, 50 44" stroke="rgb(255 255 255 / 0.35)" strokeWidth="1.25" strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
-          <path d="M45 38 L50 46 L55 38" stroke="rgb(255 255 255 / 0.5)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
-        </svg>
+        <div aria-hidden className="absolute -top-14 left-[66.66%] h-14 w-[33.34%] rounded-t-full border-x border-t border-dashed border-white/30" />
         <span aria-hidden className="absolute -top-16 left-[83.33%] -translate-x-1/2 font-mono text-xs uppercase tracking-[0.2em] text-foreground/60">
           renews
         </span>
@@ -104,7 +101,7 @@ export function LifecycleRail() {
                     !on && "opacity-30",
                   )}
                 >
-                  {String(i + 1).padStart(2, "0")}
+                  <span aria-hidden className="size-2 rounded-full bg-current" />
                 </span>
                 <h3 className={cn("mt-6 text-lg font-semibold uppercase tracking-[0.14em] transition-colors duration-500", on ? "text-foreground" : "text-foreground/60")}>
                   {stage.name}
@@ -142,7 +139,7 @@ export function LifecycleRail() {
                     !on && "opacity-30",
                   )}
                 >
-                  {String(i + 1).padStart(2, "0")}
+                  <span aria-hidden className="size-2 rounded-full bg-current" />
                 </span>
                 <div className="pt-2.5">
                   <h3 className={cn("text-lg font-semibold uppercase tracking-[0.14em]", on ? "text-foreground" : "text-foreground/60")}>{stage.name}</h3>

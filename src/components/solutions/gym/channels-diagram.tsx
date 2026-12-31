@@ -115,8 +115,6 @@ function Pill({
 
 const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` }) as React.CSSProperties;
 
-const SIGNAL_PATH = "M220 92 C 300 92, 300 176, 372 176 L 628 220 L 1000 220";
-
 export function ChannelsDiagram() {
   return (
     <>
@@ -128,15 +126,11 @@ export function ChannelsDiagram() {
 
       {/* Desktop canvas */}
       <InView className="relative hidden aspect-[1100/440] w-full lg:block" threshold={0.3}>
-        <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 1100 440" fill="none" preserveAspectRatio="none">
-          <g strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke">
-            <path className="gym-draw" pathLength={1} style={d(150)} d="M220 92 C 300 92, 300 176, 372 176" stroke="rgb(201 74 41 / 0.7)" />
-            <path className="gym-draw" pathLength={1} style={d(250)} d="M220 348 C 300 348, 300 264, 372 264" stroke="rgb(201 74 41 / 0.7)" />
-            <path className="gym-light" style={d(350)} d="M200 220 L 372 220" stroke="rgb(255 255 255 / 0.25)" strokeDasharray="4 6" />
-            <path className="gym-draw" pathLength={1} style={d(600)} d="M628 220 L 1000 220" stroke="rgb(201 74 41 / 0.7)" />
-          </g>
-          <circle className="gym-signal" r="5" fill="#F3EFE6" style={{ ...d(1100), offsetPath: `path("${SIGNAL_PATH}")` }} />
-        </svg>
+        <div aria-hidden className="absolute left-[18%] right-[8%] top-1/2 h-px bg-white/15">
+          <span className="gym-grow-x absolute inset-y-0 left-0 w-[56%] bg-primary/70" style={d(200)} />
+          <span className="gym-grow-x absolute inset-y-0 right-0 w-[40%] bg-primary/70" style={d(600)} />
+        </div>
+        <div aria-hidden className="gym-grow-y absolute left-[27%] top-[20%] h-[60%] w-px bg-primary/55" style={d(260)} />
 
         <dl className="contents">
           <EntryNode
@@ -194,13 +188,8 @@ export function ChannelsDiagram() {
             style={d(0)}
           />
           <EntryNode icon={MapPin} channel={CHANNELS.google} tint="bg-[#ea4335]/15 text-[#f28b82]" style={d(100)} />
-          <div aria-hidden className="col-span-2 -my-1">
-            <svg className="mx-auto block h-12 w-full" viewBox="0 0 300 48" fill="none" preserveAspectRatio="none">
-              <g stroke="rgb(201 74 41 / 0.7)" strokeWidth="1.5" vectorEffect="non-scaling-stroke">
-                <path className="gym-draw" pathLength={1} style={d(200)} d="M75 0 C 75 30, 150 18, 150 48" />
-                <path className="gym-draw" pathLength={1} style={d(250)} d="M225 0 C 225 30, 150 18, 150 48" />
-              </g>
-            </svg>
+          <div aria-hidden className="col-span-2 -my-1 flex h-12 justify-center">
+            <span className="gym-grow-y h-full w-px bg-primary/70" style={d(220)} />
           </div>
           <Hub className="col-span-2" style={d(350)} />
         </dl>

@@ -34,10 +34,10 @@ import { PhoneShell } from "./visuals";
 
 type ToolId = "starting-point" | "journey" | "first-30-days";
 
-const TOOLS: { id: ToolId; index: string; name: string; blurb: string; icon: LucideIcon }[] = [
-  { id: "starting-point", index: "01", name: "Find Your Starting Point", blurb: "A few questions, one clear place to begin.", icon: Compass },
-  { id: "journey", index: "02", name: "Map Your Fitness Journey", blurb: "See what the first months can look like.", icon: MapPinned },
-  { id: "first-30-days", index: "03", name: "Plan Your First 30 Days", blurb: "A simple first month around your week.", icon: CalendarDays },
+const TOOLS: { id: ToolId; name: string; blurb: string; icon: LucideIcon }[] = [
+  { id: "starting-point", name: "Find Your Starting Point", blurb: "A few questions, one clear place to begin.", icon: Compass },
+  { id: "journey", name: "Map Your Fitness Journey", blurb: "See what the first months can look like.", icon: MapPinned },
+  { id: "first-30-days", name: "Plan Your First 30 Days", blurb: "A simple first month around your week.", icon: CalendarDays },
 ];
 
 const GOALS = [
@@ -266,7 +266,6 @@ export function MemberToolsDemo() {
               >
                 <item.icon aria-hidden className={cn("size-4 shrink-0", selected ? "text-primary" : "text-foreground/60")} />
                 <span className="text-xs font-medium leading-tight sm:text-sm">
-                  <span className="hidden font-mono text-primary lg:inline">{item.index} </span>
                   {item.name}
                 </span>
               </button>

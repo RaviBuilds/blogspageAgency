@@ -95,6 +95,8 @@ export const STATIC_ROUTES: readonly RouteDescriptor[] = (
     { path: "/about", label: "About" },
     { path: "/blogs", label: "Blog" },
     { path: "/solutions", label: "Solutions" },
+    { path: "/services", label: "Services" },
+    { path: "/process", label: "Process" },
     {
       path: "/solutions/dental-clinic-website-packages",
       label: "Dental Website Packages",

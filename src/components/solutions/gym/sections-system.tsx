@@ -62,7 +62,7 @@ export function GrowSection({ hid }: { hid: HeadingId }) {
               >
                 <div className="flex flex-col items-start gap-2.5">
                   <span className={cn("whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em]", now ? "text-primary" : "text-foreground/60")}>
-                    {String(i + 1).padStart(2, "0")} · {step.phase}
+                    {step.phase}
                   </span>
                   {i === 0 ? (
                     <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.1em] text-black">

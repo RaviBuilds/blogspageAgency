@@ -1,7 +1,8 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { ROUTE_MEDIA } from "@/lib/studio-media";
 
 type BlogHeaderProps = {
   /** Breadcrumb element (renders its own JSON-LD). */
@@ -53,20 +54,12 @@ export function BlogHeader({
           ) : null}
         </div>
         {poster ? (
-          <div
-            className="relative mt-12 overflow-hidden rounded-[4px] bg-stone ring-1 ring-inset ring-[#111110]/10"
-            style={{ aspectRatio: "1600 / 640" }}
-          >
-            <Image
-              src="/images/studio-redesign/header-blogs.svg"
-              alt=""
-              width={1600}
-              height={640}
-              priority
-              sizes="(min-width: 1152px) 1104px, 100vw"
-              className="block h-full w-full object-cover"
-            />
-          </div>
+          <EditorialMedia
+            asset={ROUTE_MEDIA.blogs}
+            alt="Architectural editorial library"
+            priority
+            className="mt-12 aspect-[5/2] rounded-[4px] ring-1 ring-inset ring-[#111110]/10"
+          />
         ) : null}
       </div>
     </section>

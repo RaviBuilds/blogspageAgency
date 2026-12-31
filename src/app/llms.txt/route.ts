@@ -32,13 +32,14 @@ const DESCRIPTION =
   "Blogspage, also known as Blogspage AI, is a branding, web design, and web development company in Hyderabad, India that builds websites and web applications for growing businesses.";
 
 /**
- * `STATIC_ROUTES` carries `/about` in addition to the six Routes this file
- * names (see the comment on `STATIC_ROUTES` in `src/lib/routes.ts`). Filter
- * it out rather than allow-listing the other six by path, so an added Route
- * still requires an explicit decision here instead of silently appearing.
+ * `STATIC_ROUTES` carries routes beyond the six URLs this machine-readable
+ * summary promises. Keep those additions explicit here so adding a page never
+ * changes the public llms inventory by accident.
  */
 const EXCLUDED_PATHS = new Set<string>([
   "/about",
+  "/services",
+  "/process",
   // The dental pricing route: a niche-specific page beneath the `/solutions`
   // hub this file already states, not one of the six Routes Requirement 9.2
   // names.

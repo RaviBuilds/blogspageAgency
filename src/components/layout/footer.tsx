@@ -34,6 +34,7 @@ if (!webDevelopmentRoute) {
 
 const footerLinks = {
   Services: [
+    { label: "All Services", href: "/services" },
     { label: webDesignRoute.label, href: webDesignRoute.path },
     { label: webDevelopmentRoute.label, href: webDevelopmentRoute.path },
     ...serviceRoutes().map((route) => ({
@@ -43,7 +44,7 @@ const footerLinks = {
   ],
   Company: [
     { label: "About", href: "/about" },
-    { label: "Process", href: "/#process" },
+    { label: "Process", href: "/process" },
     { label: "Solutions", href: "/solutions" },
     { label: "Blog", href: "/blogs" },
     { label: "Contact", href: "/contact" },
@@ -132,14 +133,9 @@ export function Footer() {
           </div>
 
           {/* Link columns */}
-          {Object.entries(footerLinks).map(([category, links], i) => (
+          {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="mono-index">
-                <span className="mr-2 text-foreground">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {category}
-              </h3>
+              <h3 className="mono-index">{category}</h3>
               <ul className="mt-5 space-y-1">
                 {links.map((link) => (
                   <li key={link.label}>
@@ -165,29 +161,15 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Monumental wordmark: SVG text stretched edge to edge via textLength. */}
-      <svg
-        viewBox="0 0 1000 190"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-        className="relative z-[2] mt-10 block h-auto w-full select-none"
-      >
-        <text
-          x="0"
-          y="168"
-          textLength="1000"
-          lengthAdjust="spacingAndGlyphs"
-          fill="currentColor"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: 220,
-            letterSpacing: "-0.03em",
-          }}
+      {/* Fluid live-text wordmark stays inside padded bounds at every viewport. */}
+      <div className="relative z-[2] mx-auto mt-10 w-full max-w-[1920px] overflow-hidden px-[clamp(1.5rem,3vw,3.5rem)] pb-[clamp(1.25rem,2.5vw,2.5rem)] [container-type:inline-size]">
+        <p
+          aria-hidden="true"
+          className="whitespace-nowrap text-center font-display text-[clamp(3.35rem,13.2cqw,15.5rem)] italic leading-[0.75] tracking-[-0.055em] text-foreground"
         >
           BLOGSPAGE AI
-        </text>
-      </svg>
+        </p>
+      </div>
     </footer>
   );
 }

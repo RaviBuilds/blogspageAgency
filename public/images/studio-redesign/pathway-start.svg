@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none" aria-hidden="true" focusable="false">
-<rect width="160" height="160" fill="#FCFBF8"/>
-<rect x="0.5" y="0.5" width="159" height="159" rx="2" fill="#FCFBF8" stroke="#111110" stroke-width="1" opacity="0.2"/><circle cx="80" cy="80" r="6" fill="#C94A29"/><line x1="80" y1="80" x2="80" y2="130" stroke="#111110" stroke-width="1.5" opacity="1"/><line x1="30" y1="130" x2="130" y2="130" stroke="#111110" stroke-width="1.5" opacity="1"/><line x1="80" y1="30" x2="80" y2="60" stroke="#111110" stroke-width="1" opacity="0.25"/><text x="80" y="150" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="10" fill="#66625B" text-anchor="middle" letter-spacing="2" font-weight="400">01</text>
-</svg>

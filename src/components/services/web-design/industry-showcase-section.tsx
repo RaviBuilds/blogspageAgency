@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { CAPABILITY_MEDIA, OFFICE_MEDIA } from "@/lib/studio-media";
 
 import { WEB_DESIGN_INDUSTRY_ROUTER } from "@/lib/web-design-data";
 import { INDUSTRY_GOAL } from "@/lib/web-design-plain-language";
@@ -94,18 +95,18 @@ function GoalBeats({
   );
 }
 
-const ARCHETYPE_PLATE: Record<string, string> = {
-  clinical: "/images/studio-redesign/digital-office-dental-clinic.svg",
-  athletic: "/images/studio-redesign/digital-office-gym.svg",
-  learning: "/images/studio-redesign/digital-office-school.svg",
-  corporate: "/images/studio-redesign/digital-office-professional-office.svg",
-  hospitality: "/NextInn.jpg",
-  storefront: "/ArogyaDiet2.jpg",
-  care: "/ArogyaDiet.jpg",
-  commerce: "/movieDB.jpg",
-  dashboard: "/phixlAI.jpg",
-  editorial: "/TelanganaENotary.jpg",
-};
+const ARCHETYPE_PLATE = {
+  clinical: OFFICE_MEDIA["Dental clinic"],
+  athletic: OFFICE_MEDIA.Gym,
+  learning: OFFICE_MEDIA.School,
+  corporate: OFFICE_MEDIA["Professional office"],
+  hospitality: OFFICE_MEDIA.physical,
+  storefront: CAPABILITY_MEDIA["brand-digital-presence"],
+  care: OFFICE_MEDIA["Dental clinic"],
+  commerce: CAPABILITY_MEDIA["brand-digital-presence"],
+  dashboard: CAPABILITY_MEDIA["applications-software"],
+  editorial: OFFICE_MEDIA.digital,
+} as const;
 
 export function IndustryShowcaseSection() {
   const { eyebrow, h2, lead, supportingCopy, industries } =
@@ -140,18 +141,12 @@ export function IndustryShowcaseSection() {
                   {/* THE PREVIEW. Fixed aspect so the ten tiles align, with the
                       accent wash behind the frame giving each vertical its own
                       light before the frame is even read. */}
-                  <div
-                    aria-hidden
-                    className="relative aspect-[16/10] overflow-hidden border-b border-border bg-stone"
-                  >
-                    <Image
-                      src={ARCHETYPE_PLATE[visual.archetype] ?? ARCHETYPE_PLATE.corporate}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                    />
-                  </div>
+                  <EditorialMedia
+                    asset={ARCHETYPE_PLATE[visual.archetype as keyof typeof ARCHETYPE_PLATE] ?? ARCHETYPE_PLATE.corporate}
+                    alt={`${item.name} editorial environment`}
+                    className="aspect-[16/10] border-b border-border"
+                    mediaClassName="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
 
                   {/* THE COPY. */}
                   <div className="flex flex-1 flex-col p-6">

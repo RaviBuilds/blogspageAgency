@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -10,6 +9,8 @@ import { serviceNode } from "@/lib/structured-data";
 import { NICHES } from "@/lib/niches";
 import { solutionRoutes } from "@/lib/routes";
 import { findApprovedCity } from "@/lib/cities";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { ROUTE_MEDIA } from "@/lib/studio-media";
 
 export const metadata: Metadata = buildMetadata({
   path: "/solutions",
@@ -62,12 +63,7 @@ export default function SolutionsPage() {
         <div className="mx-auto max-w-6xl px-6 pb-14 pt-10 lg:px-8 lg:pb-20 lg:pt-14">
           <Breadcrumb trail={[{ name: "Solutions", path: "/solutions" }]} />
           <div className="mt-10 grid gap-x-10 gap-y-8 border-t border-border pt-8 lg:grid-cols-12">
-            <div className="flex items-baseline gap-4 lg:col-span-2 lg:flex-col lg:gap-2">
-              <span aria-hidden className="font-mono text-6xl leading-none tracking-tight text-foreground tabular lg:text-7xl">
-                02
-              </span>
-              <p className="mono-index">Solutions</p>
-            </div>
+            <p className="mono-index lg:col-span-2">Solutions</p>
             <div className="lg:col-span-10">
               <h1 className="display-xl max-w-4xl text-foreground">
                 AI-powered business solutions, by industry.
@@ -80,16 +76,12 @@ export default function SolutionsPage() {
               </p>
             </div>
           </div>
-          <div className="relative mt-12 aspect-[5/2] overflow-hidden rounded-sm border border-border bg-stone">
-            <Image
-              src="/images/studio-redesign/header-solutions.svg"
-              alt=""
-              fill
-              priority
-              sizes="(min-width: 1152px) 1104px, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <EditorialMedia
+            asset={ROUTE_MEDIA.solutions}
+            alt="Refined consulting atelier"
+            priority
+            className="mt-12 aspect-[5/2] rounded-sm border border-border"
+          />
         </div>
       </section>
 
@@ -115,7 +107,7 @@ export default function SolutionsPage() {
                 <div className="flex size-10 items-center justify-center rounded-sm border border-border bg-stone">
                   <Icon className="size-4 text-foreground" aria-hidden />
                 </div>
-                <h2 x>
+                <h2 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-foreground">
                   {niche.title}
                   {city ? ` in ${city.displayName}` : ""}
                 </h2>

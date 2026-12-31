@@ -108,7 +108,7 @@ export function LocalVisibilitySection() {
               <ScrollReveal key={item.id} delay={(index % 2) * 0.05}>
                 <article className="border-t border-border py-8">
                   <span aria-hidden className="font-mono text-xs text-primary">
-                    {String(index + 1).padStart(2, "0")}
+                    •
                   </span>
 
                   {/* DUAL-LAYER HEADING. Plain language dominant, the deck's
