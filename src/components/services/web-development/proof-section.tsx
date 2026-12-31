@@ -146,7 +146,7 @@ export function ProofSection() {
                     className={`lg:col-span-5 ${flipped ? "lg:order-1 lg:col-start-1" : ""}`}
                   >
                     <span
-                      className="inline-flex items-center rounded-full border px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.12em]"
+                      className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em]"
                       style={{
                         borderColor: alpha(accent, 0.3),
                         backgroundColor: alpha(accent, 0.06),
@@ -187,7 +187,7 @@ export function ProofSection() {
                       {project.tech.map((tech) => (
                         <li
                           key={tech}
-                          className="rounded-full border border-border-subtle px-2.5 py-1 text-[0.6875rem] font-medium text-text-subtle"
+                          className="rounded-full border border-border-subtle px-2.5 py-1 text-xs font-medium text-text-subtle"
                         >
                           {tech}
                         </li>

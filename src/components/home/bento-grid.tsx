@@ -49,6 +49,126 @@ function proofDestination(projectId: string): "#work" | "#more-work" {
     : "#more-work";
 }
 
+type IndustryPanelProps = {
+  selected: (typeof NICHES)[number];
+  selectedIndex: number;
+  story: ReturnType<typeof getIndustryStory>;
+  proof: (typeof projects)[number] | undefined;
+};
+
+/** The selected-industry detail. Rendered in the desktop stage and, below lg,
+    inline under the active index row so no detail is lost on mobile. */
+function IndustryPanel({ selected, selectedIndex, story, proof }: IndustryPanelProps) {
+  return (
+    <>
+      <div className="flex items-baseline justify-between gap-4">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+          {String(selectedIndex + 1).padStart(2, "0")} / {selected.focus}
+        </p>
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+          {selected.title}
+        </p>
+      </div>
+
+      <h3 className="mt-6 text-balance text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground">
+        {selected.hero.headline}
+      </h3>
+      <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-muted-foreground">
+        {selected.description}
+      </p>
+
+      <div className="mt-8">
+        {story?.visual.kind === "real" ? (
+          <PlinthFrame
+            tone="stone"
+            inset="sm"
+            ratio="16 / 10"
+            chromeLabel={proof?.headline}
+            image={{
+              src: story.visual.image,
+              alt: story.visual.alt,
+              fill: true,
+              sizes: "(min-width: 1024px) 40vw, 100vw",
+              objectPosition: "top",
+            }}
+          />
+        ) : (
+          <div
+            aria-hidden
+            className="relative flex aspect-[16/10] items-end overflow-hidden rounded-[4px] bg-stone p-6 ring-1 ring-inset ring-foreground/10"
+          >
+            <span className="absolute right-5 top-2 select-none font-mono text-[9rem] font-medium leading-none tracking-[-0.06em] text-foreground/[0.07] tabular-nums">
+              {String(selectedIndex + 1).padStart(2, "0")}
+            </span>
+            <span className="relative font-display text-[clamp(2.5rem,4.6vw,4.25rem)] italic leading-[0.95] tracking-[-0.03em] text-foreground">
+              {selected.title}
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Three-step outcome bar. */}
+      {story ? (
+        <ol className="mt-8 grid grid-cols-3 border-y border-border">
+          {story.story.map((label, i) => (
+            <li
+              key={`${i}-${label}`}
+              className={cn(
+                "flex flex-col gap-3 px-4 py-4",
+                i > 0 && "border-l border-border",
+              )}
+            >
+              <span className="flex items-center justify-between font-mono text-xs tabular-nums tracking-[0.14em] text-muted-foreground">
+                {String(i + 1).padStart(2, "0")}
+                {i < story.story.length - 1 ? (
+                  <ArrowRight aria-hidden className="size-3.5" />
+                ) : null}
+              </span>
+              <span className="text-sm font-semibold tracking-tight text-foreground">
+                {label}
+              </span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        {/* Small proof reference: project evidence, never a
+            duplicate case study. Industries without a real
+            project render no proof line. */}
+        {proof ? (
+          <Link
+            href={proofDestination(proof.id)}
+            onClick={() =>
+              trackEvent("work_cta_click", {
+                cta_location: "industry-discovery",
+                cta_label: `${proof.id}-proof`,
+              })
+            }
+            className="focus-ring link-draw inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink-2"
+          >
+            Real work: {proof.headline}
+            <ArrowUpRight aria-hidden className="size-3.5" />
+          </Link>
+        ) : null}
+        <Link
+          href={selected.href()}
+          onClick={() =>
+            trackEvent("niche_card_click", {
+              niche: selected.id,
+              destination: selected.href(),
+            })
+          }
+          className="focus-ring ml-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm font-semibold text-background transition-colors duration-300 hover:bg-primary"
+        >
+          Explore {selected.title}
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      </div>
+    </>
+  );
+}
+
 export function BentoGrid() {
   const shouldReduceMotion = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string>(DEFAULT_SELECTED_ID);
@@ -83,11 +203,10 @@ export function BentoGrid() {
 
         <div className="mt-16 grid grid-cols-1 gap-y-12 lg:mt-24 lg:grid-cols-12 lg:gap-x-12">
           {/* Sector index: every entry is a real link to its solution route. */}
-          <Rise className="order-2 lg:order-1 lg:col-span-5">
+          <Rise className="order-1 lg:col-span-5">
             <ol className="list-none border-b border-border">
               {NICHES.map((niche, index) => {
                 const isSelected = niche.id === selected.id;
-                const nicheStory = getIndustryStory(niche.id);
 
                 return (
                   <li key={niche.id} className="border-t border-border">
@@ -96,12 +215,23 @@ export function BentoGrid() {
                       aria-current={isSelected ? "true" : undefined}
                       onMouseEnter={() => setSelectedId(niche.id)}
                       onFocus={() => setSelectedId(niche.id)}
-                      onClick={() =>
+                      onClick={(event) => {
+                        // Below lg (touch), the first tap opens the inline
+                        // panel; the panel's Explore link or a second tap
+                        // navigates. The href stays a real crawlable link.
+                        if (
+                          !isSelected &&
+                          !window.matchMedia("(min-width: 1024px)").matches
+                        ) {
+                          event.preventDefault();
+                          setSelectedId(niche.id);
+                          return;
+                        }
                         trackEvent("niche_card_click", {
                           niche: niche.id,
                           destination: niche.href(),
-                        })
-                      }
+                        });
+                      }}
                       className="focus-ring group relative flex items-baseline gap-5 py-4 pl-5 pr-2 lg:py-[1.125rem]"
                     >
                       {isSelected ? (
@@ -137,14 +267,6 @@ export function BentoGrid() {
                         <span className="mt-0.5 block text-xs text-muted-foreground">
                           {niche.focus}
                         </span>
-                        {/* Mobile only: the stage is hidden below md, so the
-                            proof-backed industries carry their verified
-                            benefit line in the index itself. */}
-                        {nicheStory?.proofProjectId ? (
-                          <span className="mt-1.5 block text-sm leading-snug text-ink-2 md:hidden">
-                            {niche.hero.headline}
-                          </span>
-                        ) : null}
                       </span>
                       <ArrowUpRight
                         aria-hidden
@@ -156,6 +278,16 @@ export function BentoGrid() {
                         )}
                       />
                     </Link>
+                    {isSelected ? (
+                      <div className="mb-6 rounded-[6px] border border-border bg-linen p-5 lg:hidden">
+                        <IndustryPanel
+                          selected={selected}
+                          selectedIndex={selectedIndex}
+                          story={story}
+                          proof={proof}
+                        />
+                      </div>
+                    ) : null}
                   </li>
                 );
               })}
@@ -163,7 +295,7 @@ export function BentoGrid() {
           </Rise>
 
           {/* Case stage: crossfades to the selected industry. */}
-          <div className="order-1 hidden md:block lg:order-2 lg:col-span-7">
+          <div className="order-1 hidden lg:order-2 lg:col-span-7 lg:block">
             <div aria-live="polite" className="lg:sticky lg:top-28">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -177,110 +309,12 @@ export function BentoGrid() {
                   }}
                   className="relative flex flex-col rounded-[6px] border border-border bg-linen p-6 lg:p-10"
                 >
-                  <div className="flex items-baseline justify-between gap-4">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                      {String(selectedIndex + 1).padStart(2, "0")} / {selected.focus}
-                    </p>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                      {selected.title}
-                    </p>
-                  </div>
-
-                  <h3 className="mt-6 text-balance text-[clamp(1.75rem,2.6vw,2.5rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground">
-                    {selected.hero.headline}
-                  </h3>
-                  <p className="mt-4 max-w-[56ch] text-base leading-relaxed text-muted-foreground">
-                    {selected.description}
-                  </p>
-
-                  <div className="mt-8">
-                    {story?.visual.kind === "real" ? (
-                      <PlinthFrame
-                        tone="stone"
-                        inset="sm"
-                        ratio="16 / 10"
-                        chromeLabel={proof?.headline}
-                        image={{
-                          src: story.visual.image,
-                          alt: story.visual.alt,
-                          fill: true,
-                          sizes: "(min-width: 1024px) 40vw, 100vw",
-                          objectPosition: "top",
-                        }}
-                      />
-                    ) : (
-                      <div
-                        aria-hidden
-                        className="relative flex aspect-[16/10] items-end overflow-hidden rounded-[4px] bg-stone p-6 ring-1 ring-inset ring-foreground/10"
-                      >
-                        <span className="absolute right-5 top-2 select-none font-mono text-[9rem] font-medium leading-none tracking-[-0.06em] text-foreground/[0.07] tabular-nums">
-                          {String(selectedIndex + 1).padStart(2, "0")}
-                        </span>
-                        <span className="relative font-display text-[clamp(2.5rem,4.6vw,4.25rem)] italic leading-[0.95] tracking-[-0.03em] text-foreground">
-                          {selected.title}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Three-step outcome bar. */}
-                  {story ? (
-                    <ol className="mt-8 grid grid-cols-3 border-y border-border">
-                      {story.story.map((label, i) => (
-                        <li
-                          key={`${i}-${label}`}
-                          className={cn(
-                            "flex flex-col gap-3 px-4 py-4",
-                            i > 0 && "border-l border-border",
-                          )}
-                        >
-                          <span className="flex items-center justify-between font-mono text-[11px] tabular-nums tracking-[0.14em] text-muted-foreground">
-                            {String(i + 1).padStart(2, "0")}
-                            {i < story.story.length - 1 ? (
-                              <ArrowRight aria-hidden className="size-3.5" />
-                            ) : null}
-                          </span>
-                          <span className="text-sm font-semibold tracking-tight text-foreground">
-                            {label}
-                          </span>
-                        </li>
-                      ))}
-                    </ol>
-                  ) : null}
-
-                  <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-                    {/* Small proof reference: project evidence, never a
-                        duplicate case study. Industries without a real
-                        project render no proof line. */}
-                    {proof ? (
-                      <Link
-                        href={proofDestination(proof.id)}
-                        onClick={() =>
-                          trackEvent("work_cta_click", {
-                            cta_location: "industry-discovery",
-                            cta_label: `${proof.id}-proof`,
-                          })
-                        }
-                        className="focus-ring link-draw inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink-2"
-                      >
-                        Real work: {proof.headline}
-                        <ArrowUpRight aria-hidden className="size-3.5" />
-                      </Link>
-                    ) : null}
-                    <Link
-                      href={selected.href()}
-                      onClick={() =>
-                        trackEvent("niche_card_click", {
-                          niche: selected.id,
-                          destination: selected.href(),
-                        })
-                      }
-                      className="focus-ring ml-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm font-semibold text-background transition-colors duration-300 hover:bg-primary"
-                    >
-                      Explore {selected.title}
-                      <ArrowRight aria-hidden className="size-4" />
-                    </Link>
-                  </div>
+                  <IndustryPanel
+                    selected={selected}
+                    selectedIndex={selectedIndex}
+                    story={story}
+                    proof={proof}
+                  />
                 </motion.div>
               </AnimatePresence>
             </div>

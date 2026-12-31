@@ -127,7 +127,7 @@ function OwnershipColumn({
 }) {
   return (
     <div>
-      <p className="flex items-center gap-2.5 text-[0.6875rem] font-semibold uppercase tracking-[0.14em]" style={{ color: accent }}>
+      <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: accent }}>
         <span
           aria-hidden
           className="h-px w-6 shrink-0"

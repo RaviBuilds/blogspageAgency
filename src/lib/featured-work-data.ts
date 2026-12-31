@@ -32,8 +32,6 @@ export type FeaturedProject = {
   description: string;
   tech: string[];
   metrics: ProjectMetric[];
-  accent: string;
-  gradient: string;
   /**
    * V2.0 story frame (Blueprint §13) — the one-line "why this project
    * existed" sentence. Optional so supporting cards may omit it.
@@ -85,8 +83,6 @@ export const projects: FeaturedProject[] = [
     metrics: [
       { label: "Manual restoration time saved", value: "~80%", basis: "estimated" },
     ],
-    accent: "99,102,241",
-    gradient: "from-indigo-500/20 via-violet-500/10 to-transparent",
   },
   {
     id: "nextinn",
@@ -103,8 +99,6 @@ export const projects: FeaturedProject[] = [
     metrics: [
       { label: "OTA commission avoided on direct bookings", value: "25%", basis: "estimated" },
     ],
-    accent: "56,189,248",
-    gradient: "from-sky-500/20 via-cyan-500/10 to-transparent",
   },
   {
     id: "arogyadiet",
@@ -130,8 +124,6 @@ export const projects: FeaturedProject[] = [
     metrics: [
       { label: "Manual dispatch coordination time cut", value: "~30%", basis: "estimated" },
     ],
-    accent: "16,185,129",
-    gradient: "from-emerald-500/20 via-teal-500/10 to-transparent",
   },
   {
     id: "best100movies",
@@ -146,8 +138,6 @@ export const projects: FeaturedProject[] = [
     metrics: [
       { label: "Programmatically indexed movie pages", value: "1,000+", basis: "estimated" },
     ],
-    accent: "139,92,246",
-    gradient: "from-violet-500/20 via-purple-500/10 to-transparent",
   },
   {
     /*
@@ -172,8 +162,6 @@ export const projects: FeaturedProject[] = [
     solutionCta: "See the Dental & Medical solution",
     tech: [],
     metrics: [],
-    accent: "14,116,144",
-    gradient: "from-cyan-500/20 via-teal-500/10 to-transparent",
   },
   {
     /*
@@ -205,7 +193,5 @@ export const projects: FeaturedProject[] = [
       "Cloudflare Turnstile",
     ],
     metrics: [],
-    accent: "15,118,110",
-    gradient: "from-teal-500/20 via-emerald-500/10 to-transparent",
   },
 ];

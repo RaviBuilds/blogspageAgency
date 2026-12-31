@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 
-import { EASE } from "@/lib/motion";
+import { EASE_STUDIO } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 import { buildEnquiry, PLANNER_ANCHOR, TOOL_FLOW } from "./content";
@@ -146,7 +146,7 @@ function ChipGroup<T extends string | number>({
 
 function ColumnHead({ n, children }: { n: string; children: React.ReactNode }) {
   return (
-    <p className="mb-5 flex items-center gap-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-foreground/50">
+    <p className="mb-5 flex items-center gap-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-foreground/60">
       <span className="flex size-5 items-center justify-center rounded-full border border-primary/50 text-[0.5625rem] text-primary">{n}</span>
       {children}
     </p>
@@ -236,11 +236,11 @@ export function MemberToolsDemo() {
           <span className="ml-3 rounded-md border border-white/[0.08] bg-black/40 px-3 py-1 text-[0.6875rem] text-white/65">
             examplegym.in/start
           </span>
-          <ol aria-label="How the tools work" className="ml-auto flex items-center gap-2 text-[0.6875rem] text-foreground/55">
+          <ol aria-label="How the tools work" className="ml-auto flex items-center gap-2 text-[0.6875rem] text-foreground/60">
             {TOOL_FLOW.map((step, i) => (
               <li key={step} className="flex items-center gap-2">
                 <span className={cn("font-mono uppercase tracking-[0.16em]", i === TOOL_FLOW.length - 1 && "text-[#7ee2a8]")}>{step}</span>
-                {i < TOOL_FLOW.length - 1 ? <ArrowRight aria-hidden className="size-3 text-foreground/30" /> : null}
+                {i < TOOL_FLOW.length - 1 ? <ArrowRight aria-hidden className="size-3 text-foreground/60" /> : null}
               </li>
             ))}
           </ol>
@@ -264,9 +264,9 @@ export function MemberToolsDemo() {
                   selected ? "bg-white/[0.08] text-foreground" : "text-foreground/60 hover:bg-white/[0.03]",
                 )}
               >
-                <item.icon aria-hidden className={cn("size-4 shrink-0", selected ? "text-primary" : "text-foreground/45")} />
+                <item.icon aria-hidden className={cn("size-4 shrink-0", selected ? "text-primary" : "text-foreground/60")} />
                 <span className="text-xs font-medium leading-tight sm:text-sm">
-                  <span className="hidden font-mono text-primary/70 lg:inline">{item.index} </span>
+                  <span className="hidden font-mono text-primary lg:inline">{item.index} </span>
                   {item.name}
                 </span>
               </button>
@@ -337,7 +337,7 @@ export function MemberToolsDemo() {
                 initial={reduce ? false : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, y: -6, transition: { duration: 0.15 } }}
-                transition={{ duration: 0.4, ease: EASE }}
+                transition={{ duration: 0.4, ease: EASE_STUDIO }}
                 className="rounded-md border border-primary/30 bg-[#10132a]/80 p-5 sm:p-6"
               >
                 <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">Your personalized result</p>

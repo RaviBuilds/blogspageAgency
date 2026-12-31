@@ -67,8 +67,8 @@ export default function HomePage() {
         Hero island isolation: `.dark` scopes the approved dark island
         palette onto the Hero's subtree, while `.hero-island` — defined in
         `globals.css` — pins the exact values the Hero's subtree resolves.
-        The Active Blueprint (`hero-system/**`) is module-scoped and sits
-        inside the same boundary, untouched.
+        The hero stage sits inside the same boundary. `hero-system/` now holds
+        only the engine and topology modules covered by unit tests.
       */}
       <div className="dark hero-island">
         <Hero />

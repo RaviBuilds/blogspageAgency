@@ -108,7 +108,7 @@ export function ArchitectureSection() {
             separate illustration per layer. */}
         <ScrollReveal delay={0.08}>
           <div className="mt-16 rounded-md border border-white/10 bg-white/[0.03] p-6 sm:p-8">
-            <p className="mb-6 text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-white/60">
+            <p className="mb-6 text-xs font-medium uppercase tracking-[0.14em] text-white/60">
               The full request path
             </p>
             <SystemFlow steps={flow} size="section" tone="dark" />
@@ -142,7 +142,7 @@ export function ArchitectureSection() {
                   {accessLayer.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="rounded-full border border-white/10 px-2.5 py-1 text-[0.6875rem] font-medium text-white/65"
+                      className="rounded-full border border-white/10 px-2.5 py-1 text-xs font-medium text-white/65"
                     >
                       {tag}
                     </li>
@@ -179,7 +179,7 @@ export function ArchitectureSection() {
                       the heading as its small label. */}
                   <h3>
                     <span
-                      className="block text-[0.625rem] font-semibold uppercase tracking-[0.14em]"
+                      className="block text-xs font-semibold uppercase tracking-[0.14em]"
                       style={{ color: alpha(accent, 0.9) }}
                     >
                       {layer.title}
@@ -201,7 +201,7 @@ export function ArchitectureSection() {
                     {layer.tags.map((tag) => (
                       <li
                         key={tag}
-                        className="rounded-full border border-white/10 px-2 py-0.5 text-[0.6875rem] font-medium text-white/65"
+                        className="rounded-full border border-white/10 px-2 py-0.5 text-xs font-medium text-white/65"
                       >
                         {tag}
                       </li>

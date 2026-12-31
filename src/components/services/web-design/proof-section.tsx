@@ -109,7 +109,7 @@ export function ProofSection() {
                       {/* The status field from the copy deck, rendered as the
                           quiet provenance marker it is — not as a badge
                           competing with the project name. */}
-                      <span className="inline-flex items-center gap-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white/65">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white/65">
                         <span
                           aria-hidden
                           className="size-1 rounded-full bg-success"

@@ -50,7 +50,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 
 import { useMotionReady } from "@/components/home/progress-reveal";
-import { EASE } from "@/lib/motion";
+import { EASE_STUDIO } from "@/lib/motion";
 import type { ChainNode } from "@/lib/web-design-plain-language";
 import { cn } from "@/lib/utils";
 
@@ -109,7 +109,7 @@ function LinkAcross({
         initial={false}
         animate={{ scaleX: drawn ? 1 : 0 }}
         transition={
-          settled ? { duration: 0 } : { duration: 0.42, delay, ease: EASE }
+          settled ? { duration: 0 } : { duration: 0.42, delay, ease: EASE_STUDIO }
         }
       />
       <motion.span
@@ -119,7 +119,7 @@ function LinkAcross({
         transition={
           settled
             ? { duration: 0 }
-            : { duration: 0.25, delay: delay + 0.3, ease: EASE }
+            : { duration: 0.25, delay: delay + 0.3, ease: EASE_STUDIO }
         }
       >
         <ChevronRight className="size-3.5" style={{ color: alpha(tone, 0.8) }} />
@@ -152,7 +152,7 @@ function LinkDown({
         initial={false}
         animate={{ scaleY: drawn ? 1 : 0 }}
         transition={
-          settled ? { duration: 0 } : { duration: 0.32, delay, ease: EASE }
+          settled ? { duration: 0 } : { duration: 0.32, delay, ease: EASE_STUDIO }
         }
       />
       <motion.span
@@ -161,7 +161,7 @@ function LinkDown({
         transition={
           settled
             ? { duration: 0 }
-            : { duration: 0.25, delay: delay + 0.22, ease: EASE }
+            : { duration: 0.25, delay: delay + 0.22, ease: EASE_STUDIO }
         }
       >
         <ChevronDown className="size-3.5" style={{ color: alpha(tone, 0.8) }} />
@@ -339,7 +339,7 @@ export function NapFan({
       : { scaleX: drawn ? 1 : 0 },
     transition: settled
       ? { duration: 0 }
-      : { duration: 0.4, delay: 0.14 + index * 0.1, ease: EASE },
+      : { duration: 0.4, delay: 0.14 + index * 0.1, ease: EASE_STUDIO },
   });
 
   const cell = cn(
@@ -402,7 +402,7 @@ export function NapFan({
                 transition={
                   settled
                     ? { duration: 0 }
-                    : { duration: 0.24, delay: 0.7 + i * 0.08, ease: EASE }
+                    : { duration: 0.24, delay: 0.7 + i * 0.08, ease: EASE_STUDIO }
                 }
               >
                 <ChevronDown

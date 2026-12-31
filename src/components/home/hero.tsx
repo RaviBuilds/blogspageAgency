@@ -84,7 +84,7 @@ export function Hero() {
 
       <div className="relative z-[2] mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pb-10 lg:px-8 lg:pb-12">
         {/* Index rail: eyebrow left, capability line right, hairline under. */}
-        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-border py-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 border-b border-border py-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           <span>{HERO.eyebrow}</span>
           <span>{HERO.capabilityLine}</span>
         </div>

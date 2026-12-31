@@ -354,7 +354,7 @@ export function OfficeExamplesStrip() {
                 />
               </span>
               <span className="mt-4 flex items-baseline gap-3 border-t border-border pt-3">
-                <span className="font-mono text-[11px] tabular-nums tracking-[0.1em] text-muted-foreground">
+                <span className="font-mono text-xs tabular-nums tracking-[0.1em] text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="text-lg font-semibold tracking-[-0.02em] text-foreground">

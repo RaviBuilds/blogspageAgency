@@ -47,7 +47,7 @@ export function Breadcrumb({ trail }: { trail: BreadcrumbTrailItem[] }) {
                   </Link>
                 )}
                 {!isLast ? (
-                  <span aria-hidden className="text-muted-foreground/50">
+                  <span aria-hidden className="text-muted-foreground">
                     /
                   </span>
                 ) : null}

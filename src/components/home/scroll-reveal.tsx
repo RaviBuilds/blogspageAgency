@@ -9,7 +9,7 @@ import {
 import { useRef, type ReactNode } from "react";
 
 import { useMotionReady } from "@/components/home/progress-reveal";
-import { EASE, RISE_TIGHT } from "@/lib/motion";
+import { EASE_STUDIO, RISE_TIGHT } from "@/lib/motion";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    ScrollReveal — a mount-safe fade-up for one content block.
@@ -134,7 +134,7 @@ export function ScrollReveal({
       transition={{
         duration: settled ? 0 : 0.55,
         delay: settled ? 0 : delay,
-        ease: EASE,
+        ease: EASE_STUDIO,
       }}
     >
       {children}

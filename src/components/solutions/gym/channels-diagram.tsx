@@ -175,11 +175,11 @@ export function ChannelsDiagram() {
 
         <p
           aria-hidden
-          className="absolute left-0 top-[-2.25rem] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/45"
+          className="absolute left-0 top-[-2.25rem] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/60"
         >
           Entry points
         </p>
-        <p aria-hidden className="absolute left-[60%] top-[-2.25rem] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/45">
+        <p aria-hidden className="absolute left-[60%] top-[-2.25rem] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/60">
           The conversation
         </p>
       </InView>

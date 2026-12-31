@@ -44,7 +44,7 @@ const CROP_POSITION: Record<string, string> = {
 function MetaRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid grid-cols-[5.5rem_1fr] gap-4 border-t border-border py-3 sm:grid-cols-[6.5rem_1fr]">
-      <dt className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+      <dt className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
         {label}
       </dt>
       <dd className="text-sm leading-relaxed text-foreground">{children}</dd>
@@ -96,7 +96,7 @@ function SequenceStrip({ project }: { project: FeaturedProject }) {
             i > 1 && "sm:[&:nth-child(odd)]:border-l-0 sm:border-l",
           )}
         >
-          <span className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground tabular-nums">
+          <span className="font-mono text-xs tracking-[0.14em] text-muted-foreground tabular-nums">
             {String(i + 1).padStart(2, "0")}
           </span>
           <span className="text-sm font-medium tracking-tight text-foreground">

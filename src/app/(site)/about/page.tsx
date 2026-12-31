@@ -129,7 +129,7 @@ export default function AboutPage() {
                 {project.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-border bg-stone px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink-2"
+                    className="rounded-full border border-border bg-stone px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-2"
                   >
                     {tech}
                   </span>

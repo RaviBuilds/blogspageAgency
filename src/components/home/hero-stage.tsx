@@ -125,7 +125,7 @@ export function HeroStageShell({ children }: { children: ReactNode }) {
           </div>
           <p
             aria-live="polite"
-            className="mx-auto mt-6 flex max-w-[40rem] items-baseline justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground lg:ml-auto"
+            className="mx-auto mt-6 flex max-w-[40rem] items-baseline justify-between gap-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground lg:ml-auto"
           >
             <span className="tabular-nums">
               {String(active + 1).padStart(2, "0")} / {steps[active]}
@@ -137,7 +137,7 @@ export function HeroStageShell({ children }: { children: ReactNode }) {
 
       {/* Journey rail. */}
       <nav aria-label={HERO_JOURNEY.label} className="mt-14 lg:mt-16">
-        <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           {HERO_JOURNEY.label}
         </p>
         <ol className="grid grid-cols-5 border-t border-border">
@@ -166,7 +166,7 @@ export function HeroStageShell({ children }: { children: ReactNode }) {
                     on ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  <span className="font-mono text-[11px] tabular-nums tracking-[0.1em]">
+                  <span className="font-mono text-xs tabular-nums tracking-[0.1em]">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="text-sm font-medium tracking-tight sm:text-lg">{step}</span>

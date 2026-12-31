@@ -40,7 +40,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-import { EASE, SPRING } from "@/lib/motion";
+import { EASE_STUDIO, SPRING } from "@/lib/motion";
 import { PILLAR_TONE } from "@/lib/web-design-visual-system";
 
 import {
@@ -229,18 +229,8 @@ export function HeroComposition() {
         } as const);
 
   /** The float loop, offset per fragment so the two never move in lockstep. */
-  const float = (delay: number) =>
-    reduce
-      ? undefined
-      : {
-          y: [0, -7, 0],
-          transition: {
-            duration: 9,
-            delay,
-            repeat: Infinity,
-            ease: "easeInOut" as const,
-          },
-        };
+  // Ambient looping float removed: the studio system forbids looping ambient motion.
+  const float = (_delay: number) => undefined;
 
   return (
     <div aria-hidden className="relative">
@@ -328,7 +318,7 @@ export function HeroComposition() {
                 initial={reduce ? false : { scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={
-                  reduce ? { duration: 0 } : { duration: 1.1, delay: 0.95, ease: EASE }
+                  reduce ? { duration: 0 } : { duration: 1.1, delay: 0.95, ease: EASE_STUDIO }
                 }
               />
             </span>

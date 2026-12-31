@@ -69,7 +69,7 @@ export function CapabilitiesSection() {
                     <h3 className="flex items-baseline gap-2 text-sm font-semibold uppercase tracking-[0.12em]">
                       <span
                         aria-hidden
-                        className="text-[0.625rem] font-medium tabular-nums"
+                        className="text-xs font-medium tabular-nums"
                         style={{ color: alpha(accent, 0.65) }}
                       >
                         {String(i + 1).padStart(2, "0")}

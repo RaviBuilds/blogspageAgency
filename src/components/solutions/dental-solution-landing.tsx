@@ -31,25 +31,25 @@ import { FadeUp } from "@/components/solutions/fade-up";
 import { NeodentCaseStudy } from "@/components/solutions/neodent-case-study";
 import type { FaqPair } from "@/lib/structured-data";
 import type { LatestPost } from "@/sanity/lib/queries";
+import { EASE_STUDIO } from "@/lib/motion";
 
 /* -------------------------------------------------------------------------- */
 /*  Motion primitives — design system §5                                      */
 /* -------------------------------------------------------------------------- */
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay, ease: EASE },
+    transition: { duration: 0.6, delay, ease: EASE_STUDIO },
   }),
 };
 
 const reveal: Variants = {
   hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_STUDIO } },
 };
 
 const staggerParent: Variants = {
@@ -59,7 +59,7 @@ const staggerParent: Variants = {
 
 const staggerChild: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_STUDIO } },
 };
 
 
@@ -247,7 +247,7 @@ function FaqItem({ item, defaultOpen = false }: { item: FaqPair; defaultOpen?: b
       </button>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: EASE }} className="overflow-hidden">
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: EASE_STUDIO }} className="overflow-hidden">
             <p className="pb-5 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
           </motion.div>
         )}

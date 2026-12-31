@@ -82,9 +82,7 @@ async function generateImage(
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px 90px",
-          backgroundColor: "#0a0a0f",
-          backgroundImage:
-            "radial-gradient(circle at 80% 15%, rgba(99, 102, 241, 0.35), rgba(99, 102, 241, 0) 60%)",
+          backgroundColor: "#0F1011",
           fontFamily:
             '"Helvetica Neue", Helvetica, Arial, sans-serif',
         }}

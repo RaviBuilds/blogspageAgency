@@ -16,16 +16,16 @@ import {
 import { motion, type Variants } from "framer-motion";
 
 import { FadeUp } from "@/components/solutions/fade-up";
+import { EASE_STUDIO } from "@/lib/motion";
 
 /* -------------------------------------------------------------------------- */
 /*  Motion primitives — design system §5 (mirrors dental-solution-landing)     */
 /* -------------------------------------------------------------------------- */
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 const reveal: Variants = {
   hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_STUDIO } },
 };
 
 /* -------------------------------------------------------------------------- */

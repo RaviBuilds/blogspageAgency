@@ -1,4 +1,4 @@
-import { ArrowRight, Bot, MessageCircle, UserRound } from "lucide-react";
+import { Bot, MessageCircle, UserRound } from "lucide-react";
 
 import { ScrollReveal } from "@/components/home/scroll-reveal";
 import { cn } from "@/lib/utils";
@@ -105,7 +105,7 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
           <div aria-hidden className="mt-3 overflow-hidden rounded-md border border-white/10 bg-[#0b141a]">
             <WhatsAppHeader title="Gym team" subtitle="WhatsApp · Example gym" />
             <div className="relative flex min-h-[19rem] flex-col justify-end gap-3  p-4 sm:p-6">
-              <span className="self-center rounded-md bg-[#182229] px-2.5 py-1 text-[0.6875rem] text-[#8696a0]">Today</span>
+              <span className="self-center rounded-md bg-[#182229] px-2.5 py-1 text-xs text-[#8696a0]">Today</span>
               <span className="gym-typing absolute bottom-6 right-6 flex gap-1 rounded-md bg-[#005c4b] px-3.5 py-3" style={d(0)}>
                 {[0, 1, 2].map((n) => (
                   <span key={n} className="size-1.5 rounded-full bg-white/70" />
@@ -137,13 +137,13 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
                 className="gym-rise flex items-baseline gap-4 rounded-md border border-white/10 bg-white/[0.035] px-5 py-3.5"
                 style={d(1300 + i * 120)}
               >
-                <dt className="w-24 shrink-0 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-foreground/50">{c.label}</dt>
+                <dt className="w-24 shrink-0 font-mono text-xs uppercase tracking-[0.16em] text-foreground/60">{c.label}</dt>
                 <dd className="text-lg font-medium tracking-tight">{c.value}</dd>
               </div>
             ))}
           </dl>
           <p className="gym-rise mt-8 text-lg tracking-tight text-foreground/80" style={d(1900)}>
-            Not <span className="text-foreground/45 line-through decoration-white/40">&ldquo;{BARE_ENQUIRY}&rdquo;</span>
+            Not <span className="text-foreground/60 line-through decoration-white/40">&ldquo;{BARE_ENQUIRY}&rdquo;</span>
           </p>
           <p className="gym-rise mt-2 text-sm leading-relaxed text-muted-foreground" style={d(1950)}>
             The team starts with the visitor&apos;s goal, their experience level and the program they looked at, not a bare

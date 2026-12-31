@@ -34,7 +34,7 @@ const INDEX_TINT: Record<LayerId, string> = {
   foundation: "text-foreground",
   discovery: "text-primary",
   conversion: "text-[#7ee2a8]",
-  growth: "text-foreground/50",
+  growth: "text-foreground/60",
 };
 
 const LAYER_NOTE: Partial<Record<LayerId, string>> = {
@@ -108,7 +108,7 @@ export function FoundationStack() {
 
       {/* how the layers relate */}
       <div className="gym-rise pt-10" style={d(600)}>
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-foreground/50">How the layers work together</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/60">How the layers work together</p>
         <ol className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-3">
           {FOUNDATION_FLOW.map((step, i) => (
             <li key={step} className="flex items-center gap-2">
@@ -120,7 +120,7 @@ export function FoundationStack() {
               >
                 {step}
               </span>
-              {i < FOUNDATION_FLOW.length - 1 ? <ArrowRight aria-hidden className="size-4 text-foreground/35" /> : null}
+              {i < FOUNDATION_FLOW.length - 1 ? <ArrowRight aria-hidden className="size-4 text-foreground/60" /> : null}
             </li>
           ))}
         </ol>
@@ -149,7 +149,7 @@ function Item({
         <StatusBadge status={status} className="max-w-full whitespace-normal" />
       </div>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{reason}</p>
-      {note ? <p className="mt-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-foreground/45">{note}</p> : null}
+      {note ? <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-foreground/60">{note}</p> : null}
     </div>
   );
 }

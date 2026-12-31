@@ -59,10 +59,10 @@ function StudioDossier({ active }: { active: number }) {
       className="dark relative flex min-h-[34rem] flex-col rounded-[6px] bg-background p-8 text-foreground ring-1 ring-inset ring-border"
     >
       <div className="flex items-center justify-between">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           Studio Dossier
         </p>
-        <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           <span className="size-1.5 rounded-full bg-sage" />
           Phase {step.number} / 04
         </p>
@@ -84,7 +84,7 @@ function StudioDossier({ active }: { active: number }) {
               {step.title}
             </p>
             <p className="mt-6 border-t border-border pt-4 text-sm leading-relaxed">
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 You end with:
               </span>{" "}
               <span className="text-foreground/90">{step.outcome}</span>

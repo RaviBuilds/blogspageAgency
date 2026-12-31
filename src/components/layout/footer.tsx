@@ -135,7 +135,7 @@ export function Footer() {
           {Object.entries(footerLinks).map(([category, links], i) => (
             <div key={category}>
               <h3 className="mono-index">
-                <span className="mr-2 text-vermilion">
+                <span className="mr-2 text-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 {category}

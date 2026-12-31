@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
-import { Sparkles, Send, X, CheckCircle2 } from "lucide-react";
+import { MessageCircle, Send, X, CheckCircle2 } from "lucide-react";
 
 const QUICK_REPLIES = [
   "I need an AI agent",
@@ -68,14 +68,14 @@ export default function ChatWidget() {
           <div className="relative z-[2] flex items-center justify-between border-b border-border px-5 py-4">
             <div className="flex items-center gap-3">
               <div className="relative flex size-9 items-center justify-center rounded-sm border border-border bg-card">
-                <Sparkles className="size-4 text-foreground" />
+                <MessageCircle className="size-4 text-foreground" />
                 <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-background bg-sage" />
               </div>
               <div>
                 <h3 className="font-display text-xl leading-tight tracking-tight text-foreground">
                   Sweety
                 </h3>
-                <p className="mono-index text-[10px] normal-case tracking-wide">
+                <p className="mono-index text-xs normal-case tracking-wide">
                   AI Sales Agent · Online
                 </p>
               </div>
@@ -157,9 +157,9 @@ export default function ChatWidget() {
             {isLoading && (
               <div className="flex justify-start">
                 <div className="flex items-center gap-1.5 rounded-md rounded-tl-none border-l-2 border-vermilion bg-card px-4 py-3">
-                  <span className="size-1.5 animate-bounce rounded-full bg-text-disabled [animation-delay:-0.3s]" />
-                  <span className="size-1.5 animate-bounce rounded-full bg-text-disabled [animation-delay:-0.15s]" />
-                  <span className="size-1.5 animate-bounce rounded-full bg-text-disabled" />
+                  <span className="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-text-disabled [animation-delay:-0.3s]" />
+                  <span className="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-text-disabled [animation-delay:-0.15s]" />
+                  <span className="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-text-disabled" />
                 </div>
               </div>
             )}
@@ -194,7 +194,7 @@ export default function ChatWidget() {
         aria-label={isOpen ? "Close chat" : "Chat with Sweety"}
         className="focus-ring flex size-14 items-center justify-center rounded-md border border-border-strong bg-background text-foreground transition-colors duration-300 hover:border-vermilion hover:text-vermilion"
       >
-        {isOpen ? <X className="size-5" /> : <Sparkles className="size-5" />}
+        {isOpen ? <X className="size-5" /> : <MessageCircle className="size-5" />}
       </button>
     </div>
   );

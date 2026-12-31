@@ -58,13 +58,13 @@ function PullQuote({
             <span className="mt-2 flex items-center gap-3">
               <ReviewStars rating={testimonial.rating} />
               {testimonial.dateLabel ? (
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
                   {testimonial.dateLabel}
                 </span>
               ) : null}
             </span>
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
             Google review
           </span>
         </figcaption>
@@ -124,7 +124,7 @@ export function Testimonials() {
         <Rise delay={0.1}>
           <div className="mt-20 flex flex-col gap-6 border-t border-border pt-8 lg:mt-28 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 Source · Google
               </p>
               <p className="mt-2 text-sm font-medium text-foreground">

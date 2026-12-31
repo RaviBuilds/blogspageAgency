@@ -108,7 +108,7 @@ export function AudiencePathways() {
                         {String(i + 1).padStart(2, "0")} / {meta.kicker}
                       </span>
                       {path.featured ? (
-                        <span className="inline-flex items-center rounded-full border border-border-strong px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground">
+                        <span className="inline-flex items-center rounded-full border border-border-strong px-2.5 py-1 font-mono text-xs uppercase tracking-[0.1em] text-foreground">
                           Most common starting point
                         </span>
                       ) : null}

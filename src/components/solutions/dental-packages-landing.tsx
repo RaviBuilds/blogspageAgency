@@ -23,19 +23,19 @@ import { BookingCta } from "@/components/booking/booking-cta";
 import { FadeUp } from "@/components/solutions/fade-up";
 import { PACKAGE_FAQS, FAIR_USE_NOTE } from "@/components/solutions/dental-packages-faqs";
 import type { FaqPair } from "@/lib/structured-data";
+import { EASE_STUDIO } from "@/lib/motion";
 
 /* -------------------------------------------------------------------------- */
 /*  Motion primitives — design system §5 (mirrors dental-solution-landing)     */
 /* -------------------------------------------------------------------------- */
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay, ease: EASE },
+    transition: { duration: 0.6, delay, ease: EASE_STUDIO },
   }),
 };
 
@@ -46,7 +46,7 @@ const staggerParent: Variants = {
 
 const staggerChild: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_STUDIO } },
 };
 
 const CONTACT_HREF = "/#contact?niche=dental-medical&city=hyderabad";
@@ -854,7 +854,7 @@ function FaqItem({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: EASE }}
+            transition={{ duration: 0.2, ease: EASE_STUDIO }}
             className="overflow-hidden"
           >
             <p className="pb-5 text-sm leading-relaxed text-muted-foreground">
@@ -931,7 +931,7 @@ function StructureBlock({ plan }: { plan: Plan }) {
     <div className="mt-5 rounded-md border border-border-subtle bg-background-subtle p-4">
       {plan.structure.map((option) => (
         <div key={option.label} className="mt-3 first:mt-0">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground/70">
             {option.label}
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -1007,7 +1007,7 @@ function PlanAccordionItem({ plan }: { plan: Plan }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.24, ease: EASE }}
+            transition={{ duration: 0.24, ease: EASE_STUDIO }}
             className="overflow-hidden"
           >
             <div className="border-t border-border-subtle p-5">
@@ -1363,7 +1363,7 @@ export function DentalPackagesLanding({
                       >
                         {plan.name}
                         {plan.popular && (
-                          <span className="mt-1 block text-[10px] font-normal uppercase tracking-wider text-primary/70">
+                          <span className="mt-1 block text-xs font-normal uppercase tracking-wider text-primary">
                             Most popular
                           </span>
                         )}
@@ -1388,7 +1388,7 @@ export function DentalPackagesLanding({
                           key={`${row.label}-${PUBLIC_PLANS[i].id}`}
                           className={`px-5 py-4 ${
                             value === "—"
-                              ? "text-muted-foreground/40"
+                              ? "text-muted-foreground"
                               : PLANS[i].popular
                                 ? "text-foreground"
                                 : "text-foreground/80"

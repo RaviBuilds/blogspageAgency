@@ -35,7 +35,7 @@
 
 import { motion } from "framer-motion";
 
-import { EASE } from "@/lib/motion";
+import { EASE_STUDIO } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { alpha, SYSTEM_TONE } from "@/lib/web-development-visual-system";
 
@@ -106,7 +106,7 @@ export function RequestPath({
                   }}
                   initial={false}
                   animate={{ scale: drawn ? 1 : 0.55, opacity: drawn ? 1 : 0.35 }}
-                  transition={settled ? { duration: 0 } : { duration: 0.34, delay, ease: EASE }}
+                  transition={settled ? { duration: 0 } : { duration: 0.34, delay, ease: EASE_STUDIO }}
                 >
                   <motion.span
                     className="block size-1.5 rounded-full"
@@ -114,7 +114,7 @@ export function RequestPath({
                     initial={false}
                     animate={{ opacity: drawn ? 1 : 0 }}
                     transition={
-                      settled ? { duration: 0 } : { duration: 0.24, delay: delay + 0.1, ease: EASE }
+                      settled ? { duration: 0 } : { duration: 0.24, delay: delay + 0.1, ease: EASE_STUDIO }
                     }
                   />
                 </motion.span>
@@ -160,7 +160,7 @@ export function RequestPath({
         initial={false}
         animate={{ opacity: drawn ? 1 : 0, y: drawn ? 0 : 6 }}
         transition={
-          settled ? { duration: 0 } : { duration: 0.4, delay: 0.1 + stages.length * STEP, ease: EASE }
+          settled ? { duration: 0 } : { duration: 0.4, delay: 0.1 + stages.length * STEP, ease: EASE_STUDIO }
         }
       >
         <p className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">

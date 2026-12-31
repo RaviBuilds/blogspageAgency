@@ -78,7 +78,7 @@ function CapabilityBand({
               {vertical.capabilities.map((capability) => (
                 <li
                   key={capability}
-                  className="rounded-full border border-border-strong px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground"
+                  className="rounded-full border border-border-strong px-2.5 py-1 font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground"
                 >
                   {capability}
                 </li>
@@ -105,7 +105,7 @@ function CapabilityBand({
               }
               className="focus-ring group/proof mt-8 block rounded-[4px] border border-border bg-linen p-5 transition-colors duration-300 hover:border-foreground/40 lg:mt-auto"
             >
-              <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="block font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
                 Built with
               </span>
               <span className="mt-2 flex items-start justify-between gap-4">

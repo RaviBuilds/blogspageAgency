@@ -8,7 +8,7 @@ All files live in `public/images/studio-redesign/` and are served at `/images/st
 
 | Path | Type | Used by | Aspect | Dimensions |
 | --- | --- | --- | --- | --- |
-| `public/images/studio-redesign/hero-stage-backdrop.svg` | SVG fallback | `src/components/home/hero.tsx` (stage layer behind the hero island, decorative) | 16:9 | 1600x900 |
+| `public/images/studio-redesign/hero-stage-backdrop.svg` | SVG fallback | not referenced yet (the hero stage is built in CSS and real screenshots; this is a spare backdrop) | 16:9 | 1600x900 |
 | `public/images/studio-redesign/pathway-start.svg` | SVG fallback | `src/components/home/audience-pathways.tsx` (START card mark) | 1:1 | 160x160 |
 | `public/images/studio-redesign/pathway-improve.svg` | SVG fallback | `src/components/home/audience-pathways.tsx` (IMPROVE card mark) | 1:1 | 160x160 |
 | `public/images/studio-redesign/pathway-expand.svg` | SVG fallback | `src/components/home/audience-pathways.tsx` (EXPAND card mark) | 1:1 | 160x160 |
@@ -18,12 +18,11 @@ All files live in `public/images/studio-redesign/` and are served at `/images/st
 | `public/images/studio-redesign/digital-office-school.svg` | SVG fallback | `src/components/home/digital-presence-story.tsx` (digital office panel 3) | 4:3 | 800x600 |
 | `public/images/studio-redesign/digital-office-professional-office.svg` | SVG fallback | `src/components/home/digital-presence-story.tsx` (digital office panel 4) | 4:3 | 800x600 |
 | `public/images/studio-redesign/digital-office-diptych.svg` | SVG fallback | `src/components/home/brand-story.tsx` (physical architecture vs digital craft) | 2:1 | 1600x800 |
-| `public/images/studio-redesign/header-services.svg` | SVG fallback | `/services` route header, `src/app/(site)/services/**` | 5:2 | 1600x640 |
+| `public/images/studio-redesign/header-services.svg` | SVG fallback | not referenced yet (spare `/services` header plate) | 5:2 | 1600x640 |
 | `public/images/studio-redesign/header-solutions.svg` | SVG fallback | `/solutions` route header, `src/app/(site)/solutions/page.tsx` | 5:2 | 1600x640 |
-| `public/images/studio-redesign/header-process.svg` | SVG fallback | process block on `/services` (not used by the homepage Studio Dossier) | 5:2 | 1600x640 |
+| `public/images/studio-redesign/header-process.svg` | SVG fallback | not referenced yet (spare process plate) | 5:2 | 1600x640 |
 | `public/images/studio-redesign/header-about.svg` | SVG fallback | `/about` route header, `src/app/(site)/about/**` | 5:2 | 1600x640 |
 | `public/images/studio-redesign/header-blogs.svg` | SVG fallback | `/blogs` route header, `src/app/(site)/blogs/**` | 5:2 | 1600x640 |
-| `public/images/studio-redesign/pixl-ai-presentation.svg` | SVG fallback | not referenced by the homepage (the flagship spread mounts the real `public/phixlAI.jpg` screenshot, 1264x936; this plate is a wireframe-style fallback kept for reference) | 4:3 | 1200x900 |
 
 ## Real screenshots (existing, not in this folder)
 

@@ -72,7 +72,7 @@ export function DigitalPresenceStory() {
                 {PRESENCE_STORY.channels.map((channel) => (
                   <li
                     key={channel}
-                    className="rounded-full border border-border-strong px-3 py-1 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground"
+                    className="rounded-full border border-border-strong px-3 py-1 font-mono text-xs uppercase tracking-[0.1em] text-foreground"
                   >
                     {channel}
                   </li>

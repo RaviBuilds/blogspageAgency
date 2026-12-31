@@ -84,10 +84,10 @@ function SupportingCard({
   const body = (
     <>
       <div className="mb-5 flex items-baseline justify-between gap-4">
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
+        <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           {project.tag}
         </span>
       </div>

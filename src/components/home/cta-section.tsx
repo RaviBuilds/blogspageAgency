@@ -95,7 +95,7 @@ export function FinalCTA() {
 
         {/* The footnote, set as metadata: the last text before the footer. */}
         <Rise delay={0.1}>
-          <p className="mt-12 max-w-sm font-mono text-[11px] uppercase leading-relaxed tracking-[0.1em] text-muted-foreground">
+          <p className="mt-12 max-w-sm font-mono text-xs uppercase leading-relaxed tracking-[0.1em] text-muted-foreground">
             {FINAL_CTA.footnote}
           </p>
         </Rise>

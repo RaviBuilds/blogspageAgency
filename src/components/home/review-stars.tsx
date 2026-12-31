@@ -10,7 +10,7 @@ import { Star } from "lucide-react";
 import { useRef } from "react";
 
 import { useMotionReady } from "@/components/home/progress-reveal";
-import { EASE } from "@/lib/motion";
+import { EASE_STUDIO } from "@/lib/motion";
 
 /* ─────────────────────────────────────────────────────────────────────────────
    Evidence-shelf micro-choreography (client primitives).
@@ -58,7 +58,7 @@ export function ReviewStars({ rating }: { rating: 1 | 2 | 3 | 4 | 5 }) {
           transition={{
             duration: settled ? 0 : 0.45,
             delay: settled ? 0 : i * 0.07,
-            ease: EASE,
+            ease: EASE_STUDIO,
           }}
           className="flex"
         >

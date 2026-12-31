@@ -71,7 +71,7 @@ export function ChapterRail() {
                 />
                 <span
                   className={cn(
-                    "hidden whitespace-nowrap pr-1 font-mono text-[0.625rem] uppercase tracking-[0.18em] group-hover:inline group-focus-visible:inline",
+                    "hidden whitespace-nowrap pr-1 font-mono text-xs uppercase tracking-[0.18em] group-hover:inline group-focus-visible:inline",
                     isActive ? "text-foreground min-[1536px]:inline" : "text-foreground/60",
                   )}
                 >

@@ -81,7 +81,7 @@ export async function LatestBlogs() {
                 {post.publishedAt ? (
                   <time
                     dateTime={post.publishedAt}
-                    className="order-last col-span-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground tabular-nums lg:order-none lg:col-span-1"
+                    className="order-last col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground tabular-nums lg:order-none lg:col-span-1"
                   >
                     {formatDate(post.publishedAt)}
                   </time>

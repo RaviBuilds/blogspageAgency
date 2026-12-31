@@ -235,7 +235,7 @@ export function DiscoveryJourney() {
                       : isActive
                         ? "border-primary bg-[#18191B] text-primary"
                         : passed
-                          ? "border-primary/40 bg-[#0d0f18] text-primary/80"
+                          ? "border-primary/40 bg-[#0d0f18] text-primary"
                           : "border-white/15 bg-[#0F1011] text-muted-foreground",
                   )}
                 >
@@ -243,13 +243,13 @@ export function DiscoveryJourney() {
                 </span>
                 <div className="flex min-w-0 flex-1 items-start justify-between gap-4">
                   <div className="pt-1.5 lg:pt-0">
-                    <span className="font-mono text-[0.6875rem] tabular-nums text-foreground/40">
+                    <span className="font-mono text-[0.6875rem] tabular-nums text-foreground/60">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <h3
                       className={cn(
                         "text-2xl font-semibold tracking-tight transition-colors duration-500 sm:text-3xl lg:text-4xl",
-                        isActive || isTeam ? "text-foreground" : "lg:text-foreground/35",
+                        isActive || isTeam ? "text-foreground" : "lg:text-foreground/60",
                       )}
                     >
                       {step.name}
@@ -257,7 +257,7 @@ export function DiscoveryJourney() {
                     <p
                       className={cn(
                         "mt-1 text-base transition-colors duration-500 lg:text-lg",
-                        isActive ? "text-muted-foreground" : "text-muted-foreground lg:text-muted-foreground/50",
+                        isActive ? "text-muted-foreground" : "text-muted-foreground lg:text-muted-foreground",
                       )}
                     >
                       {step.line}
@@ -294,7 +294,7 @@ export function DiscoveryJourney() {
               ))}
             </div>
           </PhoneShell>
-          <p className="mt-5 text-center font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-foreground/45">
+          <p className="mt-5 text-center font-mono text-[0.6875rem] uppercase tracking-[0.18em] text-foreground/60">
             <span className="text-primary">{String(active + 1).padStart(2, "0")}</span> / {String(JOURNEY.length).padStart(2, "0")} ·{" "}
             {JOURNEY[active].name}
           </p>

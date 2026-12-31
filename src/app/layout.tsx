@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
+import { MotionProvider } from "@/components/providers/motion-provider";
 import { GoogleAnalytics } from "@/components/providers/google-analytics";
 import { buildMetadata } from "@/lib/seo";
 import { LOCALE, SITE_URL } from "@/lib/site";
@@ -75,7 +76,7 @@ export default function RootLayout({
       <body
         className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} font-sans antialiased`}
       >
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <Analytics />
         <GoogleAnalytics />
       </body>

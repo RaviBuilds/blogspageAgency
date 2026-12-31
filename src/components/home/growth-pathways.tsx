@@ -139,7 +139,7 @@ function LedgerColumn({
         {pillar.capabilities.map((capability) => (
           <li
             key={capability}
-            className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground"
+            className="font-mono text-xs uppercase tracking-[0.1em] text-muted-foreground"
           >
             {capability}
           </li>

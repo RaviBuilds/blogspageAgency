@@ -93,7 +93,7 @@ export function StudioFrame({
         />
       </div>
       {caption ? (
-        <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <figcaption className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           {caption}
         </figcaption>
       ) : null}
@@ -142,7 +142,7 @@ export function PlinthFrame({
         </BrowserChrome>
       </div>
       {caption ? (
-        <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <figcaption className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           {caption}
         </figcaption>
       ) : null}
@@ -188,7 +188,7 @@ export function BrowserChrome({
         />
         <span
           className={cn(
-            "flex h-5 min-w-0 flex-1 items-center rounded-[2px] px-2 font-mono text-[10px] tracking-[0.08em]",
+            "flex h-5 min-w-0 flex-1 items-center rounded-[2px] px-2 font-mono text-xs tracking-[0.08em]",
             dark ? "bg-[#0F1011] text-[#F3EFE6]/55" : "bg-[#EAE5DA] text-[#66625B]",
           )}
         >

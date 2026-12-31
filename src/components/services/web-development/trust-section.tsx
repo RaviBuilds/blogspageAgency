@@ -122,7 +122,7 @@ export function TrustSection() {
               {stack.groups.map((group) => {
                 return (
                   <div key={group.id} className="border-t border-border-subtle pt-3">
-                    <dt className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       {group.title}
                     </dt>
                     <dd className="mt-2 flex flex-wrap gap-1.5">

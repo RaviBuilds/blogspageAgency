@@ -171,11 +171,11 @@ function Callout({
   );
   const text = (
     <span className={cn("w-52 shrink-0 xl:w-60", side === "left" ? "text-right" : "text-left")}>
-      <span className="block font-mono text-[0.625rem] uppercase tracking-[0.18em] text-foreground/50">{item.section}</span>
+      <span className="block font-mono text-[0.625rem] uppercase tracking-[0.18em] text-foreground/60">{item.section}</span>
       <span
         className={cn(
           "mt-1 block text-lg font-medium leading-snug tracking-tight transition-colors duration-300",
-          active ? "text-foreground" : "text-foreground/55",
+          active ? "text-foreground" : "text-foreground/60",
         )}
       >
         &ldquo;{item.question}&rdquo;
@@ -308,7 +308,7 @@ export function AnnotatedWebsite() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.16em] text-foreground/50">{item.section}</span>
+                  <span className="block font-mono text-[0.625rem] uppercase tracking-[0.16em] text-foreground/60">{item.section}</span>
                   <span className={cn("mt-0.5 block text-base font-medium leading-snug tracking-tight", isActive ? "text-foreground" : "text-foreground/75")}>
                     &ldquo;{item.question}&rdquo;
                   </span>

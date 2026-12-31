@@ -10,7 +10,7 @@ import { CONVERSATION, NEED_LABELS } from "@/lib/homepage-data";
 import { NICHES } from "@/lib/niches";
 import { findApprovedCity } from "@/lib/cities";
 import { NAP } from "@/lib/site";
-import { EASE } from "@/lib/motion";
+import { EASE_STUDIO } from "@/lib/motion";
 import { useMotionReady } from "@/components/home/progress-reveal";
 import { MaskedLine, Rise, Rule } from "@/components/home/studio-motion";
 
@@ -126,7 +126,7 @@ function TypedLine({
       <span className="absolute inset-0">
         {displayed}
         {typing && displayed.length < text.length && (
-          <span className="animate-pulse">▌</span>
+          <span className="animate-pulse motion-reduce:animate-none">▌</span>
         )}
       </span>
     </span>
@@ -164,7 +164,7 @@ function StatusLine({
       animate={settled ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
       /* Hiding is instant (pre-paint arming only); only the arrival animates. */
       transition={
-        settled ? { duration: 0.35, ease: EASE, delay } : { duration: 0 }
+        settled ? { duration: 0.35, ease: EASE_STUDIO, delay } : { duration: 0 }
       }
       className={className}
     >
@@ -256,7 +256,7 @@ export function ConversationExperience() {
                   {contextLines.map((line) => (
                     <span
                       key={line}
-                      className="inline-flex w-fit items-center gap-2 rounded-[2px] border border-border-strong px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-foreground"
+                      className="inline-flex w-fit items-center gap-2 rounded-[2px] border border-border-strong px-3 py-1.5 font-mono text-xs uppercase tracking-[0.1em] text-foreground"
                     >
                       <span aria-hidden className="size-1.5 bg-vermilion" />
                       {line}
@@ -324,15 +324,15 @@ export function ConversationExperience() {
             <motion.div
               initial={false}
               animate={ready ? { y: 0 } : { y: 8 }}
-              transition={{ ...seq(0, 0.45), ease: EASE }}
+              transition={{ ...seq(0, 0.45), ease: EASE_STUDIO }}
               className="dark relative flex min-h-[26rem] flex-col rounded-[6px] bg-background p-8 text-foreground ring-1 ring-inset ring-border lg:p-10"
             >
               <div className="flex items-center justify-between gap-4">
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
                   Studio Concierge
                 </p>
                 {/* Availability: the sage dot lights once when Sweety is online. */}
-                <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
                   <motion.span
                     aria-hidden
                     initial={{ opacity: 0.3 }}

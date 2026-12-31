@@ -165,7 +165,7 @@ export function FinalCtaSection({ hid }: { hid: HeadingId }) {
               <Bubble from="member">{GYM_QUOTE_MESSAGE}</Bubble>
             </div>
           </div>
-          <p aria-hidden className="mt-4 text-center font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/45">
+          <p aria-hidden className="mt-4 text-center font-mono text-xs uppercase tracking-[0.2em] text-foreground/60">
             Your first message, already written
           </p>
         </ScrollReveal>

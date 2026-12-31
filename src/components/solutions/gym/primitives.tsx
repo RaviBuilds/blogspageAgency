@@ -81,8 +81,8 @@ export function GymSection({
 /** A quiet act marker that opens a new movement of the story. */
 export function ActLabel({ act, title, className }: { act: string; title: string; className?: string }) {
   return (
-    <p className={cn("mb-10 flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-foreground/45", className)}>
-      <span className="text-primary/80">{act}</span>
+    <p className={cn("mb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-foreground/60", className)}>
+      <span className="text-primary">{act}</span>
       <span aria-hidden className="h-px w-8 bg-current opacity-50" />
       {title}
     </p>
@@ -160,7 +160,7 @@ export function SectionHeader({
 /** Small uppercase label used on diagrams. */
 export function Kicker({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className={cn("text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted-foreground", className)}>
+    <span className={cn("text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground", className)}>
       {children}
     </span>
   );
@@ -180,7 +180,7 @@ export function StatusBadge({ status, className }: { status: Status; className?:
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-medium uppercase tracking-[0.1em]",
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium uppercase tracking-[0.1em]",
         BADGE[status],
         className,
       )}

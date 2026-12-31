@@ -109,6 +109,8 @@
   --input: rgba(17, 17, 16, 0.24);
   --primary: #C94A29;
   --primary-foreground: #FCFBF8;
+  /* Small accent text. Vermilion is 4.18:1 on paper, so text-primary resolves to the hover tone (5.67:1). */
+  --primary-text: #A83B1F;
   --secondary: #EAE5DA;
   --secondary-foreground: #111110;
   --muted: #EAE5DA;
@@ -174,6 +176,8 @@
   --input: rgba(243, 239, 230, 0.24);
   --primary: #C94A29;
   --primary-foreground: #FCFBF8;
+  /* On the dark canvas vermilion is 4.08:1, hover 3.0:1, so small accent text uses alabaster. */
+  --primary-text: #F3EFE6;
   --secondary: #18191B;
   --secondary-foreground: #F3EFE6;
   --muted: #18191B;
@@ -264,6 +268,12 @@
   .glow-border {
     box-shadow: none;
     border: 1px solid var(--border);
+  }
+
+  /* Contrast-safe accent text: see --primary-text. Same specificity as the
+     generated utility and declared later, so hover: variants still win. */
+  .text-primary {
+    color: var(--primary-text);
   }
 
   /* Legacy gradient text is now a flat vermilion fill. The class name stays
@@ -670,6 +680,7 @@ html[data-preloader="skip"] [data-preloader-overlay] {
   --border-strong: rgba(17, 17, 16, 0.24);
   --primary: #c94a29;
   --primary-foreground: #fcfbf8;
+  --primary-text: #a83b1f;
   --ring: #c94a29;
 }
 

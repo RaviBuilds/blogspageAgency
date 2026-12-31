@@ -79,7 +79,7 @@ export function LifecycleRail() {
           <path d="M150 50 C 150 4, 50 4, 50 44" stroke="rgb(255 255 255 / 0.35)" strokeWidth="1.25" strokeDasharray="3 5" vectorEffect="non-scaling-stroke" />
           <path d="M45 38 L50 46 L55 38" stroke="rgb(255 255 255 / 0.5)" strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
         </svg>
-        <span aria-hidden className="absolute -top-16 left-[83.33%] -translate-x-1/2 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/45">
+        <span aria-hidden className="absolute -top-16 left-[83.33%] -translate-x-1/2 font-mono text-xs uppercase tracking-[0.2em] text-foreground/60">
           renews
         </span>
 
@@ -106,10 +106,10 @@ export function LifecycleRail() {
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className={cn("mt-6 text-lg font-semibold uppercase tracking-[0.14em] transition-colors duration-500", on ? "text-foreground" : "text-foreground/35")}>
+                <h3 className={cn("mt-6 text-lg font-semibold uppercase tracking-[0.14em] transition-colors duration-500", on ? "text-foreground" : "text-foreground/60")}>
                   {stage.name}
                 </h3>
-                <ul className={cn("mt-3 space-y-1 text-sm transition-colors duration-500", on ? "text-muted-foreground" : "text-muted-foreground/40")}>
+                <ul className={cn("mt-3 space-y-1 text-sm transition-colors duration-500", on ? "text-muted-foreground" : "text-muted-foreground")}>
                   {stage.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -145,9 +145,9 @@ export function LifecycleRail() {
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="pt-2.5">
-                  <h3 className={cn("text-lg font-semibold uppercase tracking-[0.14em]", on ? "text-foreground" : "text-foreground/40")}>{stage.name}</h3>
+                  <h3 className={cn("text-lg font-semibold uppercase tracking-[0.14em]", on ? "text-foreground" : "text-foreground/60")}>{stage.name}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{stage.items.join(" · ")}</p>
-                  {i === last ? <p className="mt-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-foreground/45">↺ and back to Train</p> : null}
+                  {i === last ? <p className="mt-2 font-mono text-xs uppercase tracking-[0.18em] text-foreground/60">↺ and back to Train</p> : null}
                 </div>
               </li>
             );
