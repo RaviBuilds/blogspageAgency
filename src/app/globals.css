@@ -221,18 +221,25 @@
     text-wrap: balance;
   }
   h1 {
-    font-family: var(--font-display);
-    font-weight: 400;
+    font-family: var(--font-sans);
+    font-weight: 600;
     font-size: clamp(3.25rem, 6.2vw, 6.25rem);
     letter-spacing: -0.035em;
     line-height: 0.98;
   }
   h2 {
-    font-family: var(--font-display);
-    font-weight: 400;
+    font-family: var(--font-sans);
+    font-weight: 600;
     font-size: clamp(2.25rem, 4vw, 3.75rem);
     letter-spacing: -0.03em;
     line-height: 1.05;
+  }
+  h1 em,
+  h2 em,
+  h3 em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
   }
   p {
     text-wrap: pretty;
