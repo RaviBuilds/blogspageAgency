@@ -121,9 +121,7 @@ export function NeodentCaseStudy() {
         viewport={{ once: true, margin: "-100px" }}
         className="mt-10"
       >
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 lg:p-10">
-          <div className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-cyan-500/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -right-24 size-56 rounded-full bg-teal-500/10 blur-3xl" />
+        <div className="relative overflow-hidden rounded-md border border-border bg-card p-8 lg:p-10">
           <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
             {/* Narrative + what was built */}
             <div>
@@ -169,12 +167,12 @@ export function NeodentCaseStudy() {
 
             {/* Facts panel + owner-pending testimonial slot */}
             <div className="grid content-start gap-4">
-              <div className="grid gap-4 rounded-xl border border-border bg-popover p-6">
+              <div className="grid gap-4 rounded-md border border-border bg-popover p-6">
                 {HOSPITAL_FACTS.map((fact) => {
                   const Icon = fact.icon;
                   return (
                     <div key={fact.label} className="flex gap-3">
-                      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-primary/10">
+                      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-primary/10">
                         <Icon className="size-4 text-primary" />
                       </span>
                       <div>
@@ -191,7 +189,7 @@ export function NeodentCaseStudy() {
               </div>
 
               {TESTIMONIAL.status === "pending-owner" && (
-                <div className="rounded-xl border border-dashed border-border-strong bg-popover p-6">
+                <div className="rounded-md border border-dashed border-border-strong bg-popover p-6">
                   <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
                     <CalendarCheck className="size-3.5" />
                     Testimonial — awaiting owner approval
@@ -213,7 +211,7 @@ export function NeodentCaseStudy() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {GALLERY.map((item, i) => (
             <FadeUp key={item.src} delay={Math.min(i * 0.06, 0.3)}>
-              <figure className="overflow-hidden rounded-xl border border-border bg-card">
+              <figure className="overflow-hidden rounded-md border border-border bg-card">
                 <Image
                   src={item.src}
                   alt={`NeoDent Dental Hospitals website — ${item.caption}`}

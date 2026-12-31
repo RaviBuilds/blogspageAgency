@@ -31,7 +31,7 @@ export function CopyButton({ code }: CopyButtonProps) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Copied" : "Copy code to clipboard"}
-      className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+      className="flex min-h-8 items-center gap-1.5 rounded-[2px] px-2 py-1 font-mono text-xs font-medium text-[#A39E93] transition-colors hover:text-[#F3EFE6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {copied ? (
         <>

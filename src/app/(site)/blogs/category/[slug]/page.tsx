@@ -12,6 +12,7 @@ import {
 } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
+import { BlogHeader } from "@/components/blogs/blog-header";
 import { PostListing } from "@/components/blogs/post-listing";
 import { Pagination } from "@/components/blogs/pagination";
 
@@ -90,29 +91,24 @@ export default async function CategoryArchivePage({ params }: Props) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
+      <BlogHeader
+        breadcrumb={
           <Breadcrumb
             trail={[
               { name: "Blog", path: "/blogs" },
               { name: title, path: `/blogs/category/${slug}` },
             ]}
           />
-          <p className="mt-6 text-sm font-medium tracking-wide text-primary">
-            Category
-          </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            {title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Every Blogspage article filed under {title}, newest first.
-          </p>
-        </div>
-      </section>
+        }
+        eyebrow="Category"
+        title={title}
+        description={
+          <p>Every Blogspage article filed under {title}, newest first.</p>
+        }
+      />
 
       {/* Post grid */}
-      <section className="mx-auto max-w-6xl bg-background px-6 py-16 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-6xl bg-background px-6 py-12 lg:px-8 lg:py-20">
         <PostListing posts={posts} />
         <Pagination
           currentPage={1}

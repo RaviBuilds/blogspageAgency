@@ -139,7 +139,7 @@ export function CorePositioningSection() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]"
         style={{
           background:
-            "radial-gradient(60% 100% at 50% 0%, rgba(67, 83, 201, 0.10), transparent 70%)",
+            "none",
         }}
       />
 
@@ -169,12 +169,12 @@ export function CorePositioningSection() {
             internal hairlines are drawn per region rather than with `divide-*`
             so the 1 + 2 arrangement can carry them. */}
         <ScrollReveal delay={0.06}>
-          <div className="mt-20 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_34px_80px_-52px_rgb(14_21_36/0.34)]">
+          <div className="mt-20 overflow-hidden rounded-md border border-border bg-card">
             {/* THE DOMINANT REGION — 70%. */}
             <article
               className="relative overflow-hidden border-b border-border-subtle p-8 sm:p-10 lg:p-12"
               style={{
-                background: `linear-gradient(135deg, ${alpha(dominantTone, 0.08)} 0%, ${alpha(dominantTone, 0.02)} 48%, transparent 100%)`,
+                background: "none",
               }}
             >
               {/* The numeral, set as a display-scale object in the corner. It is
@@ -214,7 +214,7 @@ export function CorePositioningSection() {
                     </span>
                     {dominantPlain ? (
                       <span
-                        className={`${TYPE_MICRO} mt-4 block text-text-disabled`}
+                        className={`${TYPE_MICRO} mt-4 block text-muted-foreground`}
                       >
                         {dominant.title}
                       </span>
@@ -272,7 +272,7 @@ export function CorePositioningSection() {
                       </span>
                       {plain ? (
                         <span
-                          className={`${TYPE_MICRO} mt-3.5 block text-text-disabled`}
+                          className={`${TYPE_MICRO} mt-3.5 block text-muted-foreground`}
                         >
                           {pillar.title}
                         </span>

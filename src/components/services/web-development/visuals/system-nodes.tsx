@@ -68,7 +68,7 @@ export function SystemNode({
   return (
     <div
       className={cn(
-        "flex flex-col justify-center rounded-lg border",
+        "flex flex-col justify-center rounded-md border",
         size === "compact" ? "px-2.5 py-2" : "px-3.5 py-3",
         className,
       )}
@@ -92,7 +92,7 @@ export function SystemNode({
         {label}
       </span>
       {note ? (
-        <span className="mt-0.5 block text-[0.6875rem] leading-snug text-text-disabled">
+        <span className="mt-0.5 block text-[0.6875rem] leading-snug text-muted-foreground">
           {note}
         </span>
       ) : null}

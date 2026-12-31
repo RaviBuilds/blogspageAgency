@@ -81,62 +81,62 @@ export interface IndustryVisual {
 export const INDUSTRY_VISUALS: Record<string, IndustryVisual> = {
   "dental-medical": {
     archetype: "clinical",
-    accent: "#0E7490",
+    accent: "#66625B",
     wash: "rgba(14, 116, 144, 0.06)",
   },
   "gym-fitness": {
     archetype: "athletic",
-    accent: "#4F46E5",
+    accent: "#3F3D39",
     wash: "rgba(79, 70, 229, 0.07)",
     inked: true,
   },
   "hotel-booking": {
     archetype: "hospitality",
-    accent: "#7C3AED",
-    wash: "rgba(124, 58, 237, 0.06)",
+    accent: "#3F3D39",
+    wash: "rgba(201,74,41, 0.06)",
   },
   "online-delivery": {
     archetype: "storefront",
-    accent: "#0F766E",
+    accent: "#66625B",
     wash: "rgba(15, 118, 110, 0.06)",
   },
   consulting: {
     archetype: "corporate",
-    accent: "#334155",
+    accent: "#66625B",
     wash: "rgba(51, 65, 85, 0.05)",
   },
   education: {
     archetype: "learning",
-    accent: "#4353C9",
-    wash: "rgba(67, 83, 201, 0.06)",
+    accent: "#C94A29",
+    wash: "rgba(201,74,41, 0.06)",
   },
   "pet-care": {
     archetype: "care",
-    accent: "#0891B2",
-    wash: "rgba(8, 145, 178, 0.06)",
+    accent: "#66625B",
+    wash: "rgba(201,74,41, 0.06)",
   },
   ecommerce: {
     archetype: "commerce",
-    accent: "#6D28D9",
+    accent: "#3F3D39",
     wash: "rgba(109, 40, 217, 0.06)",
   },
   "saas-platform": {
     archetype: "dashboard",
-    accent: "#1D4ED8",
+    accent: "#A83B1F",
     wash: "rgba(29, 78, 216, 0.07)",
     inked: true,
   },
   "seo-blogs": {
     archetype: "editorial",
-    accent: "#1E293B",
+    accent: "#3F3D39",
     wash: "rgba(30, 41, 59, 0.05)",
   },
 };
 
 export const INDUSTRY_VISUAL_FALLBACK: IndustryVisual = {
   archetype: "corporate",
-  accent: "#4353C9",
-  wash: "rgba(67, 83, 201, 0.06)",
+  accent: "#C94A29",
+  wash: "rgba(201,74,41, 0.06)",
 };
 
 export function industryVisual(id: string): IndustryVisual {
@@ -208,18 +208,18 @@ export const PROCESS_ARTIFACTS: Record<string, StageArtifact> = {
  * that also needs an alpha channel.
  */
 export const PILLAR_TONE = {
-  blue: "#4353C9",
-  violet: "#7C3AED",
-  cyan: "#0E7490",
+  blue: "#C94A29",
+  violet: "#3F3D39",
+  cyan: "#66625B",
 } as const;
 
 export type PillarAccent = keyof typeof PILLAR_TONE;
 
 /** The same three tones lifted for a dark island surface. */
 export const PILLAR_TONE_ISLAND = {
-  blue: "#828FFF",
-  violet: "#A78BFA",
-  cyan: "#67E8F9",
+  blue: "#C94A29",
+  violet: "#A39E93",
+  cyan: "#A39E93",
 } as const;
 
 /**

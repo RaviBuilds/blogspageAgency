@@ -62,7 +62,7 @@ export function StickyWhatsApp() {
             destination: "whatsapp",
           })
         }
-        className="flex h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-black shadow-[0_12px_40px_-12px_rgba(0,0,0,0.9)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="flex h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-black outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
         <MessageCircle className="size-4 text-[#128c4b]" />
         Get a quote

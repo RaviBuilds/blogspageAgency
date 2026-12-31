@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { MapPin, Phone, Mail, ArrowRight } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
 import { ContactChatTrigger } from "./contact-chat-trigger";
 import { buildMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -42,64 +42,65 @@ const details = [
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-4xl px-6 py-24 lg:px-8 lg:py-32">
+    <div className="mx-auto max-w-6xl px-6 pb-24 pt-16 lg:px-8 lg:pb-32 lg:pt-24">
       <Breadcrumb trail={[{ name: "Contact", path: "/contact" }]} />
 
       {/* Header */}
-      <p className="mt-6 text-sm font-medium text-primary">Contact</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-        Let&apos;s build something intelligent.
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        Whether you need an AI automation engine, a custom SaaS platform, or a
-        strategy conversation — reach out through any channel below.
-      </p>
-
-      {/* Business details grid */}
-      <div className="mt-16 grid gap-6 sm:grid-cols-3">
-        {details.map((item) => (
-          <div
-            key={item.label}
-            className="rounded-2xl border border-border bg-card p-6"
-          >
-            <div className="flex size-10 items-center justify-center rounded-xl border border-border-subtle bg-muted">
-              <item.icon className="size-4 text-primary" />
-            </div>
-            <p className="mt-4 text-xs font-medium uppercase tracking-[0.18em] text-text-subtle">
-              {item.label}
-            </p>
-            {item.href ? (
-              <a
-                href={item.href}
-                className="mt-2 block whitespace-pre-line text-sm leading-relaxed text-foreground transition-colors hover:text-primary"
-              >
-                {item.value}
-              </a>
-            ) : (
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-foreground">
-                {item.value}
-              </p>
-            )}
-          </div>
-        ))}
+      <div className="mt-10 grid gap-x-10 gap-y-6 border-b border-border pb-12 lg:grid-cols-12">
+        <p className="mono-index lg:col-span-12">Contact</p>
+        <h1 className="display-xl max-w-[14ch] text-foreground lg:col-span-9">
+          Let&apos;s build something <span className="serif-em">intelligent.</span>
+        </h1>
+        <p className="body-copy text-ink-2 lg:col-span-6">
+          Whether you need an AI automation engine, a custom SaaS platform, or a
+          strategy conversation — reach out through any channel below.
+        </p>
       </div>
 
+      {/* Business details */}
+      <dl className="grid divide-y divide-border border-b border-border sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {details.map((item) => (
+          <div key={item.label} className="py-8 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+            <dt className="flex items-center gap-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground">
+              <item.icon className="size-4 text-ink" aria-hidden />
+              {item.label}
+            </dt>
+            <dd className="mt-3">
+              {item.href ? (
+                <a
+                  href={item.href}
+                  className="-mx-1 inline-flex min-h-11 items-center whitespace-pre-line px-1 text-base leading-[1.62] text-foreground underline decoration-border underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {item.value}
+                </a>
+              ) : (
+                <p className="whitespace-pre-line text-base leading-[1.62] text-foreground">
+                  {item.value}
+                </p>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
       {/* AI Chat Trigger */}
-      <div className="mt-16 rounded-2xl border border-border bg-card p-8 text-center">
-        <h2 className="text-xl font-semibold tracking-tight">
-          Prefer an instant conversation?
-        </h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Talk to Sweety, our AI SDR. Get a strategy recommendation in under 2
-          minutes — no forms, no waiting.
-        </p>
-        <div className="mt-6">
+      <div className="mt-16 grid gap-6 rounded-md border border-border bg-card p-8 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+        <div>
+          <h2 className="font-display text-3xl leading-[1.1] tracking-[-0.02em] text-foreground">
+            Prefer an instant conversation?
+          </h2>
+          <p className="mt-3 max-w-[60ch] text-base leading-[1.62] text-ink-2">
+            Talk to Sweety, our AI SDR. Get a strategy recommendation in under 2
+            minutes — no forms, no waiting.
+          </p>
+        </div>
+        <div>
           <ContactChatTrigger />
         </div>
       </div>
 
       {/* Availability note */}
-      <p className="mt-12 text-center text-xs text-text-subtle">
+      <p className="mt-10 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
         Business hours: {OPENING_HOURS_COPY} · Response within 24 hours
       </p>
 

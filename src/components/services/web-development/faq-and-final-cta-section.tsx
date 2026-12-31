@@ -93,7 +93,7 @@ export function FaqAndFinalCtaSection() {
               </ScrollReveal>
 
               <ScrollReveal delay={0.06}>
-                <p className="mt-6 max-w-md border-l-2 border-accent-violet/40 pl-4 text-sm leading-relaxed text-text-subtle">
+                <p className="mt-6 max-w-md border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-text-subtle">
                   {crossLinkContext}{" "}
                   <Link
                     href={crossLinkRoute}
@@ -131,7 +131,7 @@ export function FaqAndFinalCtaSection() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(60% 60% at 50% 110%, rgba(130, 143, 255, 0.20), transparent 68%), radial-gradient(45% 45% at 12% 8%, rgba(103, 232, 249, 0.12), transparent 70%), radial-gradient(45% 45% at 88% 12%, rgba(167, 139, 250, 0.14), transparent 70%)",
+              "none",
           }}
         />
         <div
@@ -139,7 +139,7 @@ export function FaqAndFinalCtaSection() {
           className="pointer-events-none absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #EEF1F6 1px, transparent 1px), linear-gradient(to bottom, #EEF1F6 1px, transparent 1px)",
+              "linear-gradient(to right, #EAE5DA 1px, transparent 1px), linear-gradient(to bottom, #EAE5DA 1px, transparent 1px)",
             backgroundSize: "64px 64px",
             maskImage: "radial-gradient(60% 70% at 50% 100%, black, transparent 78%)",
             WebkitMaskImage: "radial-gradient(60% 70% at 50% 100%, black, transparent 78%)",
@@ -149,8 +149,8 @@ export function FaqAndFinalCtaSection() {
         <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
             <ScrollReveal>
-              <span className={`${TYPE_MICRO} inline-flex items-center gap-2.5 text-accent-cyan`}>
-                <span aria-hidden className="h-px w-8 bg-accent-cyan/40" />
+              <span className={`${TYPE_MICRO} inline-flex items-center gap-2.5 text-primary`}>
+                <span aria-hidden className="h-px w-8 bg-primary/40" />
                 NEXT STEPS
               </span>
             </ScrollReveal>
@@ -180,12 +180,12 @@ export function FaqAndFinalCtaSection() {
                   <WebDevelopmentChatTrigger label={buttonLabel} variant="card" showSparkle />
                   <WebDevelopmentChatTrigger label={secondaryLabel} variant="outline" />
                 </div>
-                <p className="text-xs text-white/55">{microcopy}</p>
+                <p className="text-xs text-white/65">{microcopy}</p>
                 <p className="text-sm text-white/60">
                   {contactContext}{" "}
                   <Link
                     href={contactRoute}
-                    className="group inline-flex items-center gap-1 font-semibold text-surface-dark-foreground underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-accent-cyan"
+                    className="group inline-flex items-center gap-1 font-semibold text-surface-dark-foreground underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-primary"
                   >
                     {contactLabel}
                     <ArrowRight

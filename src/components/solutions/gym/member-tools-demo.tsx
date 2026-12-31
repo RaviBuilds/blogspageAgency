@@ -219,21 +219,21 @@ export function MemberToolsDemo() {
   const enquiryBubble = (
     <div
       key={flashKey}
-      className={cn("rounded-xl rounded-tr-sm bg-[#005c4b] px-3 py-2.5 text-[0.8125rem] leading-snug text-white/92", flashKey > 0 && "gym-flash")}
+      className={cn("rounded-md rounded-tr-sm bg-[#005c4b] px-3 py-2.5 text-[0.8125rem] leading-snug text-white/92", flashKey > 0 && "gym-flash")}
     >
       {enquiry}
     </div>
   );
 
   return (
-    <div className="overflow-clip rounded-[1.75rem] border border-white/[0.1] bg-[#08090f]/90 shadow-[0_60px_160px_-60px_rgba(94,106,210,0.55)]">
+    <div className="overflow-clip rounded-md border border-white/[0.1] bg-[#08090f]/90">
       {/* app chrome + segmented control */}
-      <div className="sticky top-0 z-20 border-b border-white/[0.07] bg-[#0c0e16]/95 backdrop-blur-md lg:static">
+      <div className="sticky top-0 z-20 border-b border-white/[0.07] bg-[#0F1011]/95 lg:static">
         <div className="hidden items-center gap-1.5 border-b border-white/[0.05] px-5 py-3 lg:flex">
           <span className="size-2.5 rounded-full bg-white/20" />
           <span className="size-2.5 rounded-full bg-white/15" />
           <span className="size-2.5 rounded-full bg-white/10" />
-          <span className="ml-3 rounded-md border border-white/[0.08] bg-black/40 px-3 py-1 text-[0.6875rem] text-white/45">
+          <span className="ml-3 rounded-md border border-white/[0.08] bg-black/40 px-3 py-1 text-[0.6875rem] text-white/65">
             examplegym.in/start
           </span>
           <ol aria-label="How the tools work" className="ml-auto flex items-center gap-2 text-[0.6875rem] text-foreground/55">
@@ -260,8 +260,8 @@ export function MemberToolsDemo() {
                 onClick={() => setTool(item.id)}
                 onKeyDown={(e) => onTabKeyDown(e, i)}
                 className={cn(
-                  "flex min-h-12 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-center outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 sm:flex-row sm:gap-3 sm:px-4 lg:min-h-14 lg:justify-start lg:text-left",
-                  selected ? "bg-white/[0.08] text-foreground shadow-[inset_0_0_0_1px_rgba(130,143,255,0.45)]" : "text-foreground/60 hover:bg-white/[0.03]",
+                  "flex min-h-12 flex-col items-center justify-center gap-1 rounded-md px-2 py-2 text-center outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring/50 sm:flex-row sm:gap-3 sm:px-4 lg:min-h-14 lg:justify-start lg:text-left",
+                  selected ? "bg-white/[0.08] text-foreground" : "text-foreground/60 hover:bg-white/[0.03]",
                 )}
               >
                 <item.icon aria-hidden className={cn("size-4 shrink-0", selected ? "text-primary" : "text-foreground/45")} />
@@ -321,14 +321,14 @@ export function MemberToolsDemo() {
           </div>
           <span
             aria-hidden
-            className="absolute -right-4 top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-primary/40 bg-[#0c0e16] text-primary lg:flex"
+            className="absolute -right-4 top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-primary/40 bg-[#0F1011] text-primary lg:flex"
           >
             <ArrowRight className="size-4" />
           </span>
         </div>
 
         {/* GUIDANCE / RESULT */}
-        <div className="relative border-t border-white/[0.06] bg-[radial-gradient(ellipse_at_top,rgba(94,106,210,0.12),transparent_70%)] p-6 sm:p-8 lg:border-r lg:border-t-0 lg:p-10">
+        <div className="relative border-t border-white/[0.06]  p-6 sm:p-8 lg:border-r lg:border-t-0 lg:p-10">
           <ColumnHead n="2">Guidance · your result</ColumnHead>
           <div aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
@@ -338,7 +338,7 @@ export function MemberToolsDemo() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? undefined : { opacity: 0, y: -6, transition: { duration: 0.15 } }}
                 transition={{ duration: 0.4, ease: EASE }}
-                className="rounded-2xl border border-primary/30 bg-[#10132a]/80 p-5 shadow-[0_24px_60px_-30px_rgba(94,106,210,0.6)] sm:p-6"
+                className="rounded-md border border-primary/30 bg-[#10132a]/80 p-5 sm:p-6"
               >
                 <p className="text-xs font-medium uppercase tracking-[0.14em] text-primary">Your personalized result</p>
 
@@ -404,7 +404,7 @@ export function MemberToolsDemo() {
           </div>
           <span
             aria-hidden
-            className="absolute -right-4 top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#25d366]/40 bg-[#0c0e16] text-[#7ee2a8] lg:flex"
+            className="absolute -right-4 top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#25d366]/40 bg-[#0F1011] text-[#7ee2a8] lg:flex"
           >
             <ArrowRight className="size-4" />
           </span>
@@ -441,9 +441,9 @@ export function MemberToolsDemo() {
           </div>
 
           {/* mobile: flat WhatsApp card */}
-          <div aria-hidden className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b141a] lg:hidden">
+          <div aria-hidden className="overflow-hidden rounded-md border border-white/10 bg-[#0b141a] lg:hidden">
             <div className="flex items-center gap-2 bg-[#202c33] px-4 py-2.5">
-              <span className="size-6 rounded-full bg-gradient-to-br from-[#5e6ad2] to-[#9333ea]" />
+              <span className="size-6 rounded-full bg-[#C94A29]" />
               <span className="text-sm font-medium text-white/85">Gym team</span>
             </div>
             <div className="flex flex-col p-3">

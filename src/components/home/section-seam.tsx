@@ -27,7 +27,7 @@ import { cn } from "@/lib/utils";
    - Decorative only: always `aria-hidden`, never a landmark, never a heading,
      never an anchor target, and it carries no text. Nothing here is crawlable
      content and nothing here is load-bearing for comprehension.
-   - Opacity + a static gradient. No layout animation, no filter, no blur.
+   - Opacity on a 1px hairline (the gradient wash was retired in the studio redesign). No layout animation, no filter, no blur.
    - Sits behind content: the seam is absolutely positioned and the section's
      own `relative` children paint above it.
    - Reduced motion resolves to fully invisible at both edges, so a visitor who
@@ -56,7 +56,7 @@ export type SeamSurface = keyof typeof SEAM_SURFACE;
  * page keeps a consistent transition rhythm instead of accumulating arbitrary
  * viewport fractions.
  */
-const SEAM_DEPTH = {
+export const SEAM_DEPTH = {
   sm: "28vh",
   md: "38vh",
   lg: "46vh",
@@ -81,8 +81,6 @@ export type SeamDepth = keyof typeof SEAM_DEPTH;
  */
 export function SectionSeam({
   edge,
-  neighbour,
-  depth = "md",
   className,
 }: {
   edge: "top" | "bottom";
@@ -106,8 +104,6 @@ export function SectionSeam({
     clamp: true,
   });
 
-  const tone = SEAM_SURFACE[neighbour];
-
   return (
     <motion.div
       ref={ref}
@@ -118,12 +114,9 @@ export function SectionSeam({
         className,
       )}
       style={{
-        height: SEAM_DEPTH[depth],
+        height: 1,
         opacity,
-        background:
-          edge === "top"
-            ? `linear-gradient(180deg, ${tone} 0%, transparent 100%)`
-            : `linear-gradient(0deg, ${tone} 0%, transparent 100%)`,
+        backgroundColor: "var(--border)",
       }}
     />
   );

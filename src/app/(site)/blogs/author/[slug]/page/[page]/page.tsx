@@ -15,6 +15,7 @@ import { buildMetadata, clampDescription } from "@/lib/seo";
 import { personNode } from "@/lib/structured-data";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { JsonLd } from "@/components/seo/json-ld";
+import { BlogHeader } from "@/components/blogs/blog-header";
 import { PostListing } from "@/components/blogs/post-listing";
 import { Pagination } from "@/components/blogs/pagination";
 import {
@@ -134,8 +135,8 @@ export default async function AuthorPagedPage({ params }: Props) {
     <>
       <JsonLd nodes={[person]} />
 
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
+      <BlogHeader
+        breadcrumb={
           <Breadcrumb
             trail={[
               { name: "Blog", path: "/blogs" },
@@ -146,23 +147,20 @@ export default async function AuthorPagedPage({ params }: Props) {
               { name: `Page ${page}`, path: `/blogs/author/${slug}/page/${page}` },
             ]}
           />
-          <h1 className="mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            {author.name ?? "Author"}
-          </h1>
-          {author.jobTitle ? (
-            <p className="mt-3 text-lg text-muted-foreground">
-              {author.jobTitle}
-            </p>
-          ) : null}
-          {author.bio ? (
-            <div className="prose prose-invert mt-6 max-w-2xl">
-              <PortableText value={author.bio} />
-            </div>
-          ) : null}
-        </div>
-      </section>
+        }
+        title={author.name ?? "Author"}
+        description={
+          author.jobTitle ? <p>{author.jobTitle}</p> : undefined
+        }
+      >
+        {author.bio ? (
+          <div className="prose max-w-[65ch] prose-p:text-ink-2">
+            <PortableText value={author.bio} />
+          </div>
+        ) : null}
+      </BlogHeader>
 
-      <section className="mx-auto max-w-6xl bg-background px-6 py-16 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-6xl bg-background px-6 py-12 lg:px-8 lg:py-20">
         <PostListing posts={posts} />
         <Pagination
           currentPage={page}

@@ -83,7 +83,7 @@ export function WebDesignPillarSection() {
             chevrons between the nodes animate. */}
         <ScrollReveal delay={0.05}>
           <div className="mt-12 border-y border-border py-8 sm:mt-14">
-            <p className={`${TYPE_MICRO} text-text-disabled`}>
+            <p className={`${TYPE_MICRO} text-muted-foreground`}>
               How a design decision gets made
             </p>
             <ExplainerChain
@@ -116,11 +116,11 @@ export function WebDesignPillarSection() {
                 <div className="flex items-baseline gap-4">
                   <span
                     aria-hidden
-                    className="font-mono text-xs text-text-disabled"
+                    className="font-mono text-xs text-muted-foreground"
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className={`${TYPE_MICRO} text-accent-blue`}>
+                  <span className={`${TYPE_MICRO} text-primary`}>
                     {item.tag}
                   </span>
                 </div>

@@ -78,7 +78,7 @@ const TITLE_BUDGET = TITLE_MAX - TITLE_TEMPLATE_SUFFIX.length;
  * only when it earns its characters. It is dropped in two cases:
  *
  * - The phrase already carries the label ("Online Delivery" in front of
- *   "online delivery app development hyderabad"), where the prefix is pure
+ * "online delivery app development hyderabad"), where the prefix is pure
  *   repetition and also pushed the rendered title to exactly the 70-character
  *   ceiling.
  * - The combined form overflows the budget, as it does for `dental-medical`

@@ -120,10 +120,10 @@ function getPortableTextComponents(
               alt={alt}
               width={dimensions.width}
               height={dimensions.height}
-              className="h-auto w-full rounded-2xl border border-border object-cover shadow-2xl"
+              className="h-auto w-full rounded-[4px] border border-border object-cover"
             />
           ) : (
-            <div className="relative aspect-video overflow-hidden rounded-2xl border border-border shadow-2xl">
+            <div className="relative aspect-video overflow-hidden rounded-[4px] border border-border">
               <Image
                 src={src}
                 alt={alt}
@@ -134,7 +134,7 @@ function getPortableTextComponents(
             </div>
           )}
           {image.caption ? (
-            <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+            <figcaption className="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
               {image.caption}
             </figcaption>
           ) : null}
@@ -172,7 +172,7 @@ function getPortableTextComponents(
           href={href}
           {...(blank ? { target: "_blank" } : {})}
           rel={rel}
-          className="text-primary underline-offset-4 hover:underline"
+          className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-vermilion-hover"
         >
           {children}
         </a>
@@ -184,7 +184,7 @@ function getPortableTextComponents(
       return (
         <Link
           href={`/blogs/${slug}`}
-          className="text-primary underline-offset-4 hover:underline"
+          className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-vermilion-hover"
         >
           {children}
         </Link>
@@ -361,7 +361,7 @@ export default async function BlogPost({ params }: Props) {
         />
       ) : null}
 
-      <article className="mx-auto max-w-3xl px-6 py-16 lg:px-8 lg:py-24">
+      <article className="mx-auto max-w-4xl px-6 py-14 lg:px-8 lg:py-20">
         <Breadcrumb
           trail={[
             { name: "Blog", path: "/blogs" },
@@ -371,23 +371,23 @@ export default async function BlogPost({ params }: Props) {
             },
           ]}
         />
-        <header className="mt-6 mb-10 border-b border-border pb-10">
+        <header className="mb-10 mt-10 border-b border-border pb-10">
           {post.categories?.[0]?.title ? (
-            <span className="inline-flex w-fit rounded-full border border-border bg-background px-2.5 py-0.5 text-xs text-muted-foreground">
+            <span className="mono-index block">
               {post.categories[0].title}
             </span>
           ) : null}
 
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          <h1 className="display-lg mt-4 max-w-[22ch] text-foreground">
             {decodeHtmlEntities(post.title)}
           </h1>
 
-          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
             {post.author?.name ? (
               post.author.slug ? (
                 <Link
                   href={`/blogs/author/${post.author.slug}`}
-                  className="text-foreground underline-offset-4 hover:underline"
+                  className="text-foreground underline decoration-border underline-offset-4 hover:decoration-primary"
                 >
                   {post.author.name}
                 </Link>
@@ -405,7 +405,7 @@ export default async function BlogPost({ params }: Props) {
           </div>
 
           {showUpdated && post.lastReviewed ? (
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
               Last reviewed{" "}
               <time dateTime={post.lastReviewed}>
                 {formatDate(post.lastReviewed)}
@@ -416,18 +416,18 @@ export default async function BlogPost({ params }: Props) {
 
         {post.imageUrl ? (
           <figure className="mb-10">
-            <div className="relative aspect-video overflow-hidden rounded-xl border border-border">
+            <div className="relative aspect-video overflow-hidden rounded-[4px] border border-border bg-stone">
               <Image
                 src={post.imageUrl}
                 alt={post.imageAlt || decodeHtmlEntities(post.title)}
                 fill
                 priority
                 className="object-cover"
-                sizes="(max-width: 768px) 100vw, 768px"
+                sizes="(max-width: 896px) 100vw, 832px"
               />
             </div>
             {post.imageCaption ? (
-              <figcaption className="mt-3 text-center text-sm text-muted-foreground">
+              <figcaption className="mt-3 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
                 {post.imageCaption}
               </figcaption>
             ) : null}
@@ -435,7 +435,7 @@ export default async function BlogPost({ params }: Props) {
         ) : null}
 
         {post.content ? (
-          <div className="prose prose-invert max-w-none">
+          <div className="prose max-w-[65ch]">
             <PortableText
               value={post.content}
               components={portableTextComponents}
@@ -444,17 +444,17 @@ export default async function BlogPost({ params }: Props) {
         ) : null}
 
         {post.faq?.length ? (
-          <section className="mt-16 border-t border-border pt-10">
-            <h2 className="text-2xl font-semibold tracking-tight">
+          <section className="mt-16 max-w-[65ch] border-t border-border pt-10">
+            <h2 className="text-2xl font-semibold tracking-[-0.02em]">
               Frequently asked questions
             </h2>
-            <dl className="mt-6 space-y-6">
+            <dl className="mt-6 divide-y divide-border border-y border-border">
               {post.faq.map((item, index) => (
-                <div key={index}>
-                  <dt className="font-medium text-foreground">
+                <div key={index} className="py-5">
+                  <dt className="font-semibold text-foreground">
                     {item.question}
                   </dt>
-                  <dd className="mt-2 text-muted-foreground">{item.answer}</dd>
+                  <dd className="mt-2 text-base leading-[1.62] text-ink-2">{item.answer}</dd>
                 </div>
               ))}
             </dl>
@@ -462,12 +462,12 @@ export default async function BlogPost({ params }: Props) {
         ) : null}
 
         {/* Post-to-contact cross-link (Requirement 7.11) */}
-        <section className="mt-16 border-t border-border pt-10">
-          <p className="text-muted-foreground">
+        <section className="mt-16 max-w-[65ch] border-t border-border pt-10">
+          <p className="text-ink-2">
             Want a system like this for your business?{" "}
             <Link
               href="/contact"
-              className="text-primary underline-offset-4 hover:underline"
+              className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-vermilion-hover"
             >
               Get in touch
             </Link>
@@ -478,24 +478,32 @@ export default async function BlogPost({ params }: Props) {
         <Suspense fallback={null}>
           {related.length ? (
             <section className="mt-16 border-t border-border pt-10">
-              <h2 className="text-2xl font-semibold tracking-tight">
+              <h2 className="mono-index">
                 Related reading
               </h2>
-              <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-4 border-t border-border">
                 {related.map((item) => (
-                  <li key={item._id}>
+                  <li key={item._id} className="border-b border-border">
                     <Link
                       href={`/blogs/${item.slug}`}
-                      className="group flex h-full flex-col rounded-lg border border-border bg-card p-5 transition-all duration-300 hover:border-primary"
+                      className="group flex items-baseline justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
-                      {item.categories?.[0] ? (
-                        <span className="text-xs text-muted-foreground">
-                          {item.categories[0]}
-                        </span>
-                      ) : null}
-                      <h3 className="mt-2 line-clamp-2 text-base font-medium tracking-tight transition-colors group-hover:text-primary">
-                        {item.title}
-                      </h3>
+                      <span className="min-w-0">
+                        {item.categories?.[0] ? (
+                          <span className="mono-index block">
+                            {item.categories[0]}
+                          </span>
+                        ) : null}
+                        <h3 className="mt-1 line-clamp-2 font-display text-2xl leading-[1.15] tracking-[-0.015em] transition-transform duration-500 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
+                          {item.title}
+                        </h3>
+                      </span>
+                      <span
+                        aria-hidden
+                        className="text-xl leading-none text-vermilion"
+                      >
+                        →
+                      </span>
                     </Link>
                   </li>
                 ))}

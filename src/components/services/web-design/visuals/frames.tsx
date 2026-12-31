@@ -129,11 +129,11 @@ export function BrowserFrame({
     <div
       aria-hidden
       className={cn(
-        "overflow-hidden rounded-xl border",
-        ink ? "border-white/10 bg-[#0B0E14]" : "border-border bg-card",
-        elevation === "raised" && "shadow-[0_18px_40px_-28px_rgb(14_21_36/0.45)]",
+        "overflow-hidden rounded-md border",
+        ink ? "border-white/10 bg-[#0F1011]" : "border-border bg-card",
+        elevation === "raised" && "",
         elevation === "hero" &&
-          "shadow-[0_44px_90px_-40px_rgb(14_21_36/0.42),0_10px_24px_-14px_rgb(14_21_36/0.20)]",
+          "",
         className,
       )}
       style={style}
@@ -166,15 +166,15 @@ export function PhoneFrame({
     <div
       aria-hidden
       className={cn(
-        "overflow-hidden rounded-[1.75rem] border border-border bg-card p-1.5",
-        "shadow-[0_30px_60px_-30px_rgb(14_21_36/0.45)]",
+        "overflow-hidden rounded-md border border-border bg-card p-1.5",
+        "",
         className,
       )}
       style={style}
     >
       <div
         className={cn(
-          "relative overflow-hidden rounded-[1.4rem] border border-border-subtle bg-background",
+          "relative overflow-hidden rounded-md border border-border-subtle bg-background",
           bodyClassName,
         )}
       >
@@ -210,14 +210,14 @@ export function FloatingFragment({
     <div
       aria-hidden
       className={cn(
-        "rounded-xl border border-border/80 bg-card/90 p-3 backdrop-blur-sm",
-        "shadow-[0_22px_45px_-26px_rgb(14_21_36/0.42)]",
+        "rounded-md border border-border/80 bg-card/90 p-3",
+        "",
         className,
       )}
       style={style}
     >
       {label ? (
-        <span className="block text-[0.625rem] font-medium uppercase tracking-[0.14em] text-text-disabled">
+        <span className="block text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
           {label}
         </span>
       ) : null}

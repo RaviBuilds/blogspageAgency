@@ -141,7 +141,7 @@ export function WebDesignHero() {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(70% 60% at 78% -8%, rgba(67, 83, 201, 0.13), transparent 68%), radial-gradient(48% 50% at 8% 8%, rgba(14, 116, 144, 0.07), transparent 70%)",
+            "none",
         }}
       />
       {/* A hairline grid, at 3% opacity. Provides the faint sense of an
@@ -151,7 +151,7 @@ export function WebDesignHero() {
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.035]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #0E1524 1px, transparent 1px), linear-gradient(to bottom, #0E1524 1px, transparent 1px)",
+            "linear-gradient(to right, #18191B 1px, transparent 1px), linear-gradient(to bottom, #18191B 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           maskImage:
             "radial-gradient(80% 60% at 50% 0%, black 10%, transparent 75%)",
@@ -167,10 +167,15 @@ export function WebDesignHero() {
             {/* The eyebrow is long-form keyword copy from the deck; it is set as
                 a two-line micro label rather than squeezed into a pill, which is
                 what forced it to `text-xs` truncation pressure before. */}
+            <div className="flex items-end gap-5 border-t border-border pt-5">
+              <span aria-hidden className="font-mono text-6xl leading-none tracking-tight text-foreground tabular">
+                01
+              </span>
+            </div>
             <p className={`${TYPE_MICRO} flex items-start gap-2.5 text-text-subtle`}>
               <span
                 aria-hidden
-                className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent-blue"
+                className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-primary"
               />
               <span className="max-w-[34ch] leading-relaxed">{eyebrow}</span>
             </p>
@@ -190,7 +195,7 @@ export function WebDesignHero() {
                 full-strength ink, so the page has one typographic brand moment
                 rather than a gradient wall. */}
             <h1
-              className="mt-7 text-[clamp(2.5rem,5.8vw,4.75rem)] font-semibold leading-[0.92] tracking-tighter text-foreground text-balance"
+              className="display-lg mt-7 text-foreground"
               style={{ opacity: 1 }}
             >
               <BrandRevealWords text={h1} brandFromWord={brandFromWord} />
@@ -219,7 +224,7 @@ export function WebDesignHero() {
                 variant="outline"
                 size="lg"
                 asChild
-                className="h-12 rounded-full border-border bg-card/70 px-6 text-sm font-semibold text-foreground backdrop-blur-sm transition-all duration-200 hover:border-border-strong hover:bg-card"
+                className="h-12 rounded-full border-border bg-transparent px-6 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-foreground/40 hover:bg-card"
               >
                 <Link href="#design-scope">
                   <span>{secondaryCtaLabel}</span>
@@ -228,7 +233,7 @@ export function WebDesignHero() {
               </Button>
             </div>
 
-            <p className="mt-5 max-w-[48ch] text-xs leading-relaxed text-text-disabled">
+            <p className="mt-5 max-w-[48ch] text-sm leading-relaxed text-muted-foreground">
               {microcopy}
             </p>
           </div>

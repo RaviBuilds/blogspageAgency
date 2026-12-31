@@ -46,7 +46,7 @@ export function ChapterRail() {
     <nav
       aria-label="Page chapters"
       className={cn(
-        "fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 rounded-2xl border border-white/10 bg-[#050505]/85 px-2.5 py-2 backdrop-blur-md transition-opacity duration-500 min-[1360px]:block",
+        "fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 rounded-md border border-white/10 bg-[#0F1011]/85 px-2.5 py-2 transition-opacity duration-500 min-[1360px]:block",
         active ? "opacity-100" : "pointer-events-none opacity-0",
       )}
     >
@@ -66,7 +66,7 @@ export function ChapterRail() {
                 <span
                   className={cn(
                     "relative size-[11px] shrink-0 rounded-full border transition-all duration-300",
-                    isActive ? "border-primary bg-primary shadow-[0_0_12px_rgba(130,143,255,0.8)]" : "border-white/25 bg-[#050505] group-hover:border-white/60",
+                    isActive ? "border-primary bg-primary" : "border-white/25 bg-[#0F1011] group-hover:border-white/60",
                   )}
                 />
                 <span

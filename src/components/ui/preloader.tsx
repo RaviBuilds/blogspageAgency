@@ -163,7 +163,7 @@ export function Preloader() {
             <div className="h-px w-48 overflow-hidden rounded-full bg-border-subtle">
               <div
                 ref={barRef}
-                className="h-full bg-gradient-to-r from-accent-blue to-accent-violet transition-[width] duration-100 ease-out"
+                className="h-full bg-vermilion transition-[width] duration-100 ease-out"
                 style={{ width: "0%" }}
               />
             </div>

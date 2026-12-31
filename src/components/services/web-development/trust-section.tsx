@@ -88,8 +88,8 @@ export function TrustSection() {
 
           {/* ── ONE PLATFORM, MULTIPLE BUSINESSES ────────────────────────── */}
           <ScrollReveal delay={0.1} className="lg:col-span-5">
-            <div className="rounded-2xl border border-border-subtle bg-card/50 p-6">
-              <p className={`${TYPE_MICRO} text-text-disabled`}>
+            <div className="rounded-md border border-border-subtle bg-card/50 p-6">
+              <p className={`${TYPE_MICRO} text-muted-foreground`}>
                 One platform, multiple businesses
               </p>
               <div className="mt-6">
@@ -122,7 +122,7 @@ export function TrustSection() {
               {stack.groups.map((group) => {
                 return (
                   <div key={group.id} className="border-t border-border-subtle pt-3">
-                    <dt className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-text-disabled">
+                    <dt className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       {group.title}
                     </dt>
                     <dd className="mt-2 flex flex-wrap gap-1.5">

@@ -171,7 +171,7 @@ const BADGE: Record<Status, string> = {
   recommended: "border-primary/50 bg-primary/15 text-primary",
   included: "border-white/15 bg-white/[0.06] text-foreground/80",
   demo: "border-[#25d366]/40 bg-[#25d366]/10 text-[#7ee2a8]",
-  "add-on": "border-amber-300/30 bg-amber-300/10 text-amber-200",
+  "add-on": "border-border bg-foreground/5 text-muted-foreground",
   concept: "border-dashed border-white/25 bg-transparent text-foreground/65",
 };
 

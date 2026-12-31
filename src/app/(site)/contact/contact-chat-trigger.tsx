@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export function ContactChatTrigger() {
   const openChat = () => {
@@ -9,12 +9,12 @@ export function ContactChatTrigger() {
 
   return (
     <button
+      type="button"
       onClick={openChat}
-      className="group inline-flex items-center gap-2 rounded-full border border-border-strong bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-foreground"
+      className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-vermilion px-6 text-sm font-semibold text-white transition-colors duration-200 hover:bg-vermilion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
-      <Sparkles className="size-3.5 text-primary" />
       Talk to Sweety
-      <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+      <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
     </button>
   );
 }

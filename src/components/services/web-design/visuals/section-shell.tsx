@@ -31,24 +31,23 @@ import type { ReactNode } from "react";
 import {
   TYPE_LEAD,
   TYPE_MICRO,
-  TYPE_QUIET,
-  TYPE_SECTION,
-  TYPE_STATEMENT,
 } from "@/lib/brand-type";
 import { cn } from "@/lib/utils";
 
 const REGISTER = {
-  statement: TYPE_STATEMENT,
-  section: TYPE_SECTION,
-  quiet: TYPE_QUIET,
+  statement: "display-lg",
+  section:
+    "font-display text-[clamp(2rem,3.4vw,3rem)] font-normal leading-[1.08] tracking-[-0.03em] text-balance",
+  quiet:
+    "font-display text-3xl font-normal leading-[1.12] tracking-[-0.02em] text-balance",
 } as const;
 
 const ACCENT_TEXT = {
-  blue: "text-accent-blue",
-  violet: "text-accent-violet",
-  cyan: "text-accent-cyan",
-  ink: "text-text-subtle",
-  onDark: "text-accent-cyan",
+  blue: "text-muted-foreground",
+  violet: "text-muted-foreground",
+  cyan: "text-muted-foreground",
+  ink: "text-muted-foreground",
+  onDark: "text-muted-foreground",
 } as const;
 
 export type HeaderAccent = keyof typeof ACCENT_TEXT;
@@ -74,11 +73,11 @@ export function Eyebrow({
       <span
         aria-hidden
         className={cn(
-          "h-px w-8 shrink-0 bg-current opacity-40",
+          "h-px w-8 shrink-0 bg-current opacity-60",
           ACCENT_TEXT[accent],
         )}
       />
-      <span className={cn(TYPE_MICRO, ACCENT_TEXT[accent])}>{children}</span>
+      <span className={cn(TYPE_MICRO, "font-mono", ACCENT_TEXT[accent])}>{children}</span>
     </span>
   );
 }
@@ -187,9 +186,9 @@ export function ScopeNote({
     <div
       className={cn(
         "border-l-2 pl-5",
-        accent === "violet" && "border-accent-violet/40",
-        accent === "cyan" && "border-accent-cyan/40",
-        accent === "blue" && "border-accent-blue/40",
+        accent === "violet" && "border-primary/40",
+        accent === "cyan" && "border-primary/40",
+        accent === "blue" && "border-primary/40",
         accent === "ink" && "border-border-strong",
         accent === "onDark" && "border-white/20",
         className,

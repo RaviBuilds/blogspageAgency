@@ -632,32 +632,26 @@ html[data-preloader="skip"] [data-preloader-overlay] {
 /* --- Surfaces ----------------------------------------------------------- */
 
 .gym-surface-system {
-  background-color: #0b0e14;
-  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-  background-position: center;
+  background-color: #0f1011;
+  border-block: 1px solid rgb(243 239 230 / 0.14);
 }
 
 .gym-surface-blueprint {
-  background-color: #070a10;
+  background-color: #0f1011;
   background-image:
-    linear-gradient(rgb(130 143 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(130 143 255 / 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(243 239 230 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 239 230 / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   background-position: center top;
 }
 
 .gym-surface-stage {
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, rgb(94 106 210 / 0.22), transparent 70%),
-    linear-gradient(180deg, #0a0c16 0%, #07080d 100%);
-  border-block: 1px solid rgb(130 143 255 / 0.14);
+  background-color: #18191b;
+  border-block: 1px solid rgb(243 239 230 / 0.14);
 }
 
 .gym-surface-whatsapp {
-  background:
-    radial-gradient(ellipse 50% 40% at 85% 20%, rgb(37 211 102 / 0.07), transparent 70%),
-    #0a1115;
+  background-color: #0f1011;
 }
 
 /* Paper: the site's own light palette, used for the calm trust chapter. The

@@ -90,12 +90,9 @@ export function DeliveryModels() {
               key={model.title}
               className="group relative overflow-hidden transition-colors hover:border-border-strong"
             >
-              {/* Premium hairline — the approved signal gradient
-                  (transparent -> rgba(67,83,201,0.5) -> transparent), hover-only. */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-primary/50 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
               <CardHeader className="relative">
                 <div className="flex items-center justify-between gap-4">
-                  <div className="flex size-12 items-center justify-center rounded-xl border border-border-subtle bg-muted">
+                  <div className="flex size-12 items-center justify-center rounded-md border border-border-subtle bg-muted">
                     <model.icon className="size-5 text-primary" />
                   </div>
                   <span className="rounded-full border border-border-subtle bg-muted px-3 py-1 text-xs text-muted-foreground">
@@ -112,7 +109,7 @@ export function DeliveryModels() {
                   {model.details.map((detail) => (
                     <li
                       key={detail}
-                      className="rounded-xl border border-border-subtle bg-muted px-3 py-3 text-sm text-foreground"
+                      className="rounded-md border border-border-subtle bg-muted px-3 py-3 text-sm text-foreground"
                     >
                       {detail}
                     </li>
@@ -136,7 +133,7 @@ export function DeliveryModels() {
           {TRUST.assurances.map((assurance) => (
             <div
               key={assurance.title}
-              className="rounded-2xl border border-border bg-card p-5"
+              className="rounded-md border border-border bg-card p-5"
             >
               <h3 className="text-sm font-semibold tracking-tight text-foreground">
                 {assurance.title}

@@ -54,7 +54,7 @@ export function ProofSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(70% 50% at 20% 0%, rgba(130, 143, 255, 0.12), transparent 70%), radial-gradient(55% 45% at 90% 85%, rgba(167, 139, 250, 0.10), transparent 72%)",
+            "none",
         }}
       />
 
@@ -83,7 +83,7 @@ export function ProofSection() {
                   <div
                     className={`group lg:col-span-7 ${flipped ? "lg:order-2 lg:col-start-6" : ""}`}
                   >
-                    <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-[0_50px_100px_-52px_rgb(0_0_0/0.7)] transition-transform duration-500 group-hover:-translate-y-1">
+                    <div className="overflow-hidden rounded-md border border-white/10 bg-white/[0.03] transition-transform duration-500 group-hover:-translate-y-1">
                       <BrowserChrome tone="ink" />
                       <div className="relative aspect-[16/10] w-full overflow-hidden">
                         <Image
@@ -103,13 +103,13 @@ export function ProofSection() {
                     className={`lg:col-span-5 ${flipped ? "lg:order-1 lg:col-start-1" : ""}`}
                   >
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-                      <span className={`${TYPE_MICRO} text-accent-cyan`}>
+                      <span className={`${TYPE_MICRO} text-primary`}>
                         {project.category}
                       </span>
                       {/* The status field from the copy deck, rendered as the
                           quiet provenance marker it is — not as a badge
                           competing with the project name. */}
-                      <span className="inline-flex items-center gap-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white/40">
+                      <span className="inline-flex items-center gap-1.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white/65">
                         <span
                           aria-hidden
                           className="size-1 rounded-full bg-success"
@@ -122,13 +122,13 @@ export function ProofSection() {
                       {project.title}
                     </h3>
 
-                    <p className="mt-5 text-sm leading-[1.75] text-white/55 sm:text-base">
+                    <p className="mt-5 text-sm leading-[1.75] text-white/65 sm:text-base">
                       {project.description}
                     </p>
 
                     <Link
                       href={project.route}
-                      className="group/link mt-7 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold text-surface-dark-foreground outline-none transition-colors duration-200 hover:border-accent-cyan/50 hover:bg-white/[0.04] focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                      className="group/link mt-7 inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold text-surface-dark-foreground outline-none transition-colors duration-200 hover:border-primary/50 hover:bg-white/[0.04] focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     >
                       <span>{project.routeLabel}</span>
                       <ArrowUpRight

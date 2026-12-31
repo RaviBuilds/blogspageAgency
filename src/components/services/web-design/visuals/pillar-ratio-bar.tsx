@@ -157,7 +157,7 @@ export function PillarRatioBar({
                 </span>
                 <span
                   className={cn(
-                    "mt-0.5 block leading-snug text-text-disabled",
+                    "mt-0.5 block leading-snug text-muted-foreground",
                     display ? "text-xs sm:text-sm" : "text-[0.625rem] sm:text-[0.6875rem]",
                   )}
                 >

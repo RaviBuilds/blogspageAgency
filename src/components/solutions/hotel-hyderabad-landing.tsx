@@ -56,8 +56,6 @@ const mobileHighlights = [
 export function HotelHyderabadLanding() {
   return (
     <div className="relative overflow-hidden">
-      <div className="pointer-events-none absolute left-1/2 top-0 -z-10 size-144 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.34),rgba(147,51,234,0.16)_38%,transparent_68%)] blur-3xl" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[560px] bg-[radial-gradient(ellipse_at_center,transparent_0%,#09090b_72%)]" />
 
       <section className="mx-auto max-w-6xl px-6 pb-20 pt-20 lg:px-8 lg:pb-28 lg:pt-28">
         <div className="max-w-4xl">
@@ -68,7 +66,7 @@ export function HotelHyderabadLanding() {
 
           <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             Owning Your Distribution: Custom Hotel Management &amp;{" "}
-            <span className="text-gradient">
+            <span className="serif-em">
               Commission-Free Booking Systems in Hyderabad.
             </span>
           </h1>
@@ -82,7 +80,7 @@ export function HotelHyderabadLanding() {
           <div className="mt-10">
             <Button
               size="lg"
-              className="glow-border h-11 bg-white px-6 text-black hover:bg-white/90"
+              className="h-11 bg-white px-6 text-black hover:bg-white/90"
               asChild
             >
               <Link href="#contact">Get a free architecture review</Link>
@@ -94,9 +92,8 @@ export function HotelHyderabadLanding() {
       <section className="border-t border-white/6 py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <Card className="relative overflow-hidden border-red-500/20 bg-red-950/10">
-            <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-red-500/10 blur-3xl" />
             <CardHeader className="relative">
-              <div className="flex size-12 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10">
+              <div className="flex size-12 items-center justify-center rounded-md border border-red-500/20 bg-red-500/10">
                 <TrendingDown className="size-5 text-red-400" />
               </div>
               <CardTitle className="mt-5 text-3xl tracking-tight">
@@ -119,7 +116,7 @@ export function HotelHyderabadLanding() {
                 ].map((point) => (
                   <div
                     key={point}
-                    className="rounded-xl border border-red-500/15 bg-black/20 p-4 text-sm leading-relaxed text-muted-foreground"
+                    className="rounded-md border border-red-500/15 bg-black/20 p-4 text-sm leading-relaxed text-muted-foreground"
                   >
                     {point}
                   </div>
@@ -156,7 +153,7 @@ export function HotelHyderabadLanding() {
                 className="bg-white/2 transition-colors hover:border-white/16 hover:bg-white/4"
               >
                 <CardHeader>
-                  <div className="flex size-11 items-center justify-center rounded-xl border border-white/8 bg-primary/10">
+                  <div className="flex size-11 items-center justify-center rounded-md border border-white/8 bg-primary/10">
                     <capability.icon className="size-5 text-primary" />
                   </div>
                   <CardTitle className="mt-5 text-xl">{capability.title}</CardTitle>
@@ -172,9 +169,9 @@ export function HotelHyderabadLanding() {
 
       <section className="border-t border-white/6 py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <div className="grid gap-10 rounded-2xl border border-white/8 bg-white/2 p-8 lg:grid-cols-[0.95fr_1.05fr] lg:p-10">
+          <div className="grid gap-10 rounded-md border border-white/8 bg-white/2 p-8 lg:grid-cols-[0.95fr_1.05fr] lg:p-10">
             <div>
-              <div className="flex size-12 items-center justify-center rounded-xl border border-white/10 bg-white/5">
+              <div className="flex size-12 items-center justify-center rounded-md border border-white/10 bg-white/5">
                 <Smartphone className="size-5 text-primary" />
               </div>
               <p className="mt-6 text-sm font-medium text-primary">The Mobile Edge</p>
@@ -194,7 +191,7 @@ export function HotelHyderabadLanding() {
               {mobileHighlights.map((item) => (
                 <li
                   key={item}
-                  className="rounded-xl border border-white/8 bg-black/20 px-4 py-4 text-sm text-zinc-300"
+                  className="rounded-md border border-white/8 bg-black/20 px-4 py-4 text-sm text-zinc-300"
                 >
                   {item}
                 </li>

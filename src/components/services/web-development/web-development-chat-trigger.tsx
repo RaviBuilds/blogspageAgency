@@ -13,7 +13,7 @@
  * names Lucide gives its SVGs alongside the button's own text.
  */
 
-import { Sparkles, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -29,7 +29,6 @@ export function WebDevelopmentChatTrigger({
   label,
   variant = "primary",
   className,
-  showSparkle = false,
   showArrow = true,
 }: WebDevelopmentChatTriggerProps) {
   const openChat = () => {
@@ -42,11 +41,10 @@ export function WebDevelopmentChatTrigger({
         onClick={openChat}
         size="lg"
         className={cn(
-          "group h-12 rounded-full bg-foreground px-7 text-sm font-semibold text-background transition-all duration-200 hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/5",
+          "group h-12 rounded-full bg-foreground px-7 text-sm font-semibold text-background transition-colors duration-200 hover:bg-foreground/90",
           className
         )}
       >
-        {showSparkle && <Sparkles aria-hidden className="size-4 text-accent-blue" />}
         <span>{label}</span>
         {showArrow && (
           <ArrowRight
@@ -64,11 +62,10 @@ export function WebDevelopmentChatTrigger({
         onClick={openChat}
         size="lg"
         className={cn(
-          "group h-12 rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground shadow-md transition-all duration-200 hover:bg-primary/90 hover:shadow-xl",
+          "group h-12 rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground transition-colors duration-200 hover:bg-primary/90",
           className
         )}
       >
-        {showSparkle && <Sparkles aria-hidden className="size-4" />}
         <span>{label}</span>
         {showArrow && (
           <ArrowRight
@@ -87,11 +84,10 @@ export function WebDevelopmentChatTrigger({
         variant="outline"
         size="default"
         className={cn(
-          "group rounded-full border-border bg-card px-5 py-2 text-sm font-medium text-foreground transition-all duration-200 hover:border-border-strong hover:bg-background-subtle",
+          "group rounded-full border-border bg-card px-5 py-2 text-sm font-medium text-foreground transition-colors duration-200 hover:border-border-strong hover:bg-background-subtle",
           className
         )}
       >
-        {showSparkle && <Sparkles aria-hidden className="size-3.5 text-primary" />}
         <span>{label}</span>
         {showArrow && (
           <ArrowRight
@@ -107,11 +103,10 @@ export function WebDevelopmentChatTrigger({
     <Button
       onClick={openChat}
       className={cn(
-        "group rounded-full bg-foreground px-6 py-2.5 text-sm font-semibold text-background transition-all duration-200 hover:bg-foreground/90",
+        "group rounded-full bg-foreground px-6 py-2.5 text-sm font-semibold text-background transition-colors duration-200 hover:bg-foreground/90",
         className
       )}
     >
-      {showSparkle && <Sparkles aria-hidden className="size-3.5 text-accent-blue" />}
       <span>{label}</span>
       {showArrow && (
         <ArrowRight

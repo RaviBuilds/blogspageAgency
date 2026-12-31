@@ -46,7 +46,7 @@ export function SolutionTemplate({
           <div className="grid gap-4">
             {niche.problem.points.map((point, index) => (
               <FadeUp key={point} delay={index * 0.08}>
-                <div className="flex gap-3 rounded-xl border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground">
+                <div className="flex gap-3 rounded-md border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground">
                   <TrendingDown className="mt-0.5 size-4 shrink-0 text-primary" />
                   <span>{point}</span>
                 </div>
@@ -60,7 +60,7 @@ export function SolutionTemplate({
       <section className="border-t border-border-subtle py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <FadeUp>
-            <div className="grid gap-10 rounded-2xl border border-border bg-card p-8 lg:grid-cols-[0.8fr_1.2fr] lg:p-10">
+            <div className="grid gap-10 rounded-md border border-border bg-card p-8 lg:grid-cols-[0.8fr_1.2fr] lg:p-10">
               <div>
                 <p className="text-sm font-medium text-primary">The Solution</p>
                 <h2
@@ -109,7 +109,7 @@ export function SolutionTemplate({
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             {niche.dashboards.map((dashboard, index) => (
               <FadeUp key={dashboard.title} delay={index * 0.08}>
-                <article className="overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-border-strong">
+                <article className="overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-border-strong">
                   {/* Mockup container: window chrome + skeleton surface */}
                   <div className="border-b border-border-subtle bg-popover px-4 py-3">
                     <div className="flex gap-1.5">
@@ -119,17 +119,17 @@ export function SolutionTemplate({
                     </div>
                   </div>
                   <div
-                    className="relative aspect-[16/10] bg-[linear-gradient(135deg,var(--popover),var(--background))]"
+                    className="relative aspect-[16/10] bg-muted"
                     aria-hidden
                   >
                     <div className="absolute inset-0 p-5">
                       <div className="h-3 w-1/3 rounded-full bg-muted" />
                       <div className="mt-4 grid grid-cols-3 gap-3">
-                        <div className="h-16 rounded-lg border border-border-subtle bg-muted" />
-                        <div className="h-16 rounded-lg border border-border-subtle bg-muted" />
-                        <div className="h-16 rounded-lg border border-border-subtle bg-primary/15" />
+                        <div className="h-16 rounded-md border border-border-subtle bg-muted" />
+                        <div className="h-16 rounded-md border border-border-subtle bg-muted" />
+                        <div className="h-16 rounded-md border border-border-subtle bg-primary/15" />
                       </div>
-                      <div className="mt-3 h-20 rounded-lg border border-border-subtle bg-background-subtle" />
+                      <div className="mt-3 h-20 rounded-md border border-border-subtle bg-background-subtle" />
                     </div>
                   </div>
                   <div className="p-6">
@@ -150,10 +150,9 @@ export function SolutionTemplate({
         <section className="border-t border-border-subtle py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
             <FadeUp>
-              <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 lg:p-10">
-                <div className="pointer-events-none absolute -left-24 -top-24 size-72 rounded-full bg-primary/15 blur-3xl" />
+              <div className="relative overflow-hidden rounded-md border border-border bg-card p-8 lg:p-10">
                 {niche.caseStudy.image ? (
-                  <div className="relative mb-10 overflow-hidden rounded-xl border border-border-subtle">
+                  <div className="relative mb-10 overflow-hidden rounded-md border border-border-subtle">
                     <Image
                       src={niche.caseStudy.image.src}
                       alt={niche.caseStudy.image.alt}
@@ -206,7 +205,7 @@ export function SolutionTemplate({
                     {niche.caseStudy.outcomes.map((outcome) => (
                       <li
                         key={outcome}
-                        className="flex gap-3 rounded-xl border border-border bg-popover p-4 text-sm text-muted-foreground"
+                        className="flex gap-3 rounded-md border border-border bg-popover p-4 text-sm text-muted-foreground"
                       >
                         <Check className="mt-0.5 size-4 shrink-0 text-primary" />
                         <span>{outcome}</span>
@@ -228,7 +227,7 @@ export function SolutionTemplate({
               {niche.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-xl border border-border bg-card p-6 text-center"
+                  className="rounded-md border border-border bg-card p-6 text-center"
                 >
                   <p className="text-4xl font-semibold tracking-tight text-primary">
                     {metric.value}
@@ -290,8 +289,7 @@ export function SolutionTemplate({
       <section className="border-t border-border-subtle py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <FadeUp>
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-10 text-center lg:p-14">
-              <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-primary/20 blur-3xl" />
+            <div className="relative overflow-hidden rounded-md border border-border bg-card p-10 text-center lg:p-14">
               <div className="relative mx-auto max-w-2xl">
                 <h2
                   id={slugger(
@@ -308,7 +306,7 @@ export function SolutionTemplate({
                 <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                   <Button
                     size="lg"
-                    className="glow-border h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]"
+                    className="h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]"
                     asChild
                   >
                     <Link href={`/#contact?niche=${niche.id}&city=${city}`}>
@@ -375,7 +373,7 @@ export function SolutionTemplate({
                   <li key={post._id}>
                     <Link
                       href={`/blogs/${post.slug}`}
-                      className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-border-strong"
+                      className="group flex h-full flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-border-strong"
                     >
                       <h3 className="line-clamp-2 text-base font-medium tracking-tight transition-colors group-hover:text-primary">
                         {post.title}

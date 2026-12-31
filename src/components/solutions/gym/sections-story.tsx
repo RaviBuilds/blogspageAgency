@@ -102,7 +102,7 @@ export function QuestionsSection({ hid }: { hid: HeadingId }) {
                 if (theme.key === "start" && q.weight === "md") {
                   return (
                     <li key={q.text} className="flex">
-                      <span className="rounded-2xl rounded-tl-sm border border-white/10 bg-[#161a22] px-4 py-2.5 text-base text-foreground/80">
+                      <span className="rounded-md rounded-tl-sm border border-white/10 bg-[#161a22] px-4 py-2.5 text-base text-foreground/80">
                         {q.text}
                       </span>
                     </li>
@@ -131,12 +131,12 @@ export function QuestionsSection({ hid }: { hid: HeadingId }) {
 
       {/* the punchline */}
       <ScrollReveal className="mt-24 lg:mt-32">
-        <div className="grid items-center gap-8 rounded-3xl border border-white/[0.07] bg-[#0a0b0e] p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-14 lg:p-12">
+        <div className="grid items-center gap-8 rounded-md border border-white/[0.07] bg-[#0F1011] p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-14 lg:p-12">
           <p className="text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl">
             When those answers are hard to find, the conversation often starts like this:
           </p>
           <div>
-            <div aria-hidden className="flex flex-col rounded-2xl bg-[#0b141a] p-4">
+            <div aria-hidden className="flex flex-col rounded-md bg-[#0b141a] p-4">
               <p className="mb-3 flex items-center gap-1.5 text-[0.6875rem] text-[#8696a0]">
                 <MessageCircle className="size-3.5 text-[#25d366]" /> New message
               </p>

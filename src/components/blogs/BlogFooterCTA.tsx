@@ -23,24 +23,24 @@ export function BlogFooterCTA({
 
   return (
     <aside
-      className="rounded-2xl border border-border bg-card p-12 text-center"
+      className="rounded-md border border-border bg-card px-6 py-12 text-center md:p-12"
       aria-label="Call to action"
     >
-      <h2 className="text-4xl font-bold tracking-tight text-balance">
+      <h2 className="display-lg mx-auto max-w-[22ch]">
         {headline}
       </h2>
-      <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">{body}</p>
+      <p className="mx-auto mt-5 max-w-[60ch] text-base leading-[1.62] text-ink-2">{body}</p>
       <div className="mt-8 flex flex-row flex-wrap justify-center gap-4">
         <button
           type="button"
           onClick={openChat}
-          className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+          className="inline-flex h-11 items-center justify-center rounded-full bg-vermilion px-6 text-sm font-semibold text-white transition-colors hover:bg-vermilion-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {primaryLabel}
         </button>
         <Link
           href={secondaryHref}
-          className="inline-flex h-11 items-center justify-center rounded-full border border-border-strong px-6 text-sm font-semibold text-foreground transition-colors hover:bg-accent"
+          className="inline-flex h-11 items-center justify-center rounded-full border border-foreground/30 px-6 text-sm font-semibold text-foreground transition-colors hover:border-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {secondaryLabel}
         </Link>

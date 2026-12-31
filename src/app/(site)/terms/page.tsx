@@ -13,19 +13,19 @@ export const metadata: Metadata = buildMetadata({
 
 export default function TermsPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-24 lg:px-8 lg:py-32">
+    <div className="mx-auto max-w-6xl px-6 pb-24 pt-16 lg:px-8 lg:pb-32 lg:pt-24">
       <Breadcrumb trail={[{ name: "Terms of Service", path: "/terms" }]} />
-      <p className="mt-6 text-sm font-medium text-primary">Legal</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+      <p className="mono-index mt-10">Legal</p>
+      <h1 className="display-lg mt-4 text-foreground">
         Terms of Service
       </h1>
-      <p className="mt-4 text-sm text-text-subtle">
+      <p className="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
         Last updated: June 17, 2025
       </p>
 
-      <article className="prose-policy mt-12 space-y-8 text-sm leading-relaxed text-muted-foreground">
+      <article className="prose-policy mt-12 max-w-[65ch] space-y-10 text-base leading-[1.62] text-ink-2 [&_p+p]:mt-4 [&_p]:mt-3 [&>section]:border-t [&>section]:border-border [&>section]:pt-8">
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             1. Agreement to Terms
           </h2>
           <p>
@@ -44,11 +44,11 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             2. Services Provided
           </h2>
           <p>Blogspage provides the following services:</p>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>Brand identity and website design and development.</li>
             <li>
               Custom software and SaaS application development (design,
@@ -75,10 +75,10 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             3. Project Engagement &amp; Acceptance
           </h2>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               All projects begin upon mutual agreement on a Statement of Work
               and receipt of the initial payment milestone.
@@ -95,10 +95,10 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             4. Payment Terms
           </h2>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               Payment schedules are defined in the project SOW. Typical
               structures include milestone-based payments (e.g., 40% upfront,
@@ -124,10 +124,10 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             5. Intellectual Property
           </h2>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               Upon full payment, the Client receives ownership of all custom
               code, designs, and deliverables produced specifically for their
@@ -153,7 +153,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             6. AI Agent &amp; LLM Output Disclaimer
           </h2>
           <p>
@@ -162,7 +162,7 @@ export default function TermsPage() {
             image processing results, and data analysis. Regarding these
             outputs:
           </p>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               AI outputs are generated programmatically by third-party Large
               Language Models (such as OpenAI GPT, Replicate models) and
@@ -189,10 +189,10 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             7. Client Responsibilities
           </h2>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               Provide timely feedback, approvals, and content/assets as
               outlined in the project timeline.
@@ -213,14 +213,14 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             8. Warranties &amp; Limitation of Liability
           </h2>
           <p>
             Services are provided &quot;as is.&quot; To the maximum extent
             permitted by law:
           </p>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               We warrant that deliverables will substantially conform to the
               agreed specifications for 30 days post-delivery (&quot;Warranty
@@ -250,7 +250,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             9. Confidentiality
           </h2>
           <p>
@@ -263,10 +263,10 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             10. Termination
           </h2>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               Either party may terminate the engagement with 14 days&apos;
               written notice.
@@ -287,7 +287,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             11. Indemnification
           </h2>
           <p>
@@ -302,7 +302,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             12. Force Majeure
           </h2>
           <p>
@@ -315,7 +315,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             13. Governing Law &amp; Jurisdiction
           </h2>
           <p>
@@ -327,7 +327,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             14. Modifications
           </h2>
           <p>
@@ -339,13 +339,13 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             15. Contact
           </h2>
           <p>
             For questions regarding these Terms of Service, contact us at:
           </p>
-          <div className="mt-3 rounded-xl border border-border bg-card p-4 text-foreground">
+          <div className="mt-3 rounded-md border border-border bg-card p-5 text-foreground">
             <p className="font-medium">{NAP.legalName}</p>
             <p>{NAP.streetAddress}</p>
             <p>
@@ -356,7 +356,7 @@ export default function TermsPage() {
               Email:{" "}
               <a
                 href={NAP.emailHref}
-                className="text-primary hover:underline"
+                className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-vermilion-hover"
               >
                 {NAP.email}
               </a>

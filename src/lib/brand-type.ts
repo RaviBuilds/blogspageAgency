@@ -46,11 +46,9 @@
  * which is why it stays scoped to the hero for now.
  */
 export const BRAND_TEXT_GRADIENT = {
-  backgroundImage:
-    "linear-gradient(90deg, #0891B2 0%, #4353C9 52%, #7C3AED 100%)",
-  WebkitBackgroundClip: "text" as const,
-  backgroundClip: "text",
-  color: "transparent",
+  fontFamily: "var(--font-display)",
+  fontStyle: "italic",
+  fontWeight: 400,
 } as const;
 
 /**
@@ -62,11 +60,9 @@ export const BRAND_TEXT_GRADIENT = {
  * too dark on the island, and these values measure too light on paper.
  */
 export const BRAND_TEXT_GRADIENT_ISLAND = {
-  backgroundImage:
-    "linear-gradient(94deg, #67E8F9 0%, #828FFF 48%, #A78BFA 100%)",
-  WebkitBackgroundClip: "text" as const,
-  backgroundClip: "text",
-  color: "transparent",
+  fontFamily: "var(--font-display)",
+  fontStyle: "italic",
+  fontWeight: 400,
 } as const;
 
 /* ─────────────────────────────────────────────────────────────────────────────

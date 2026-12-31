@@ -82,8 +82,8 @@ export function LocalVisibilitySection() {
 
         {/* ── THE DIAGRAM ──────────────────────────────────────────────── */}
         <ScrollReveal delay={0.08}>
-          <div className="mt-16 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:p-10">
-            <p className={`${TYPE_MICRO} text-text-disabled`}>
+          <div className="mt-16 rounded-md border border-border bg-card p-6 sm:p-8 lg:p-10">
+            <p className={`${TYPE_MICRO} text-muted-foreground`}>
               How a nearby customer actually finds you
             </p>
             <div className="mt-6">
@@ -107,7 +107,7 @@ export function LocalVisibilitySection() {
             return (
               <ScrollReveal key={item.id} delay={(index % 2) * 0.05}>
                 <article className="border-t border-border py-8">
-                  <span aria-hidden className="font-mono text-xs text-accent-cyan">
+                  <span aria-hidden className="font-mono text-xs text-primary">
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
@@ -119,7 +119,7 @@ export function LocalVisibilitySection() {
                     </span>
                     {plain ? (
                       <span
-                        className={`${TYPE_MICRO} mt-2.5 block text-text-disabled`}
+                        className={`${TYPE_MICRO} mt-2.5 block text-muted-foreground`}
                       >
                         {item.title}
                       </span>
@@ -154,10 +154,10 @@ export function LocalVisibilitySection() {
             Given its own panel because it is the one idea in this section that a
             sentence cannot deliver. */}
         <ScrollReveal delay={0.06}>
-          <div className="mt-14 rounded-2xl border border-border bg-card p-6 sm:p-8 lg:p-10">
+          <div className="mt-14 rounded-md border border-border bg-card p-6 sm:p-8 lg:p-10">
             <div className="lg:grid lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-5">
-                <p className={`${TYPE_MICRO} text-accent-cyan`}>
+                <p className={`${TYPE_MICRO} text-primary`}>
                   {NAP_FAN.label}
                 </p>
                 <p className="mt-5 max-w-[42ch] text-base leading-[1.7] text-foreground/80 sm:text-lg">

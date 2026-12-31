@@ -45,8 +45,8 @@ export function WhatsAppCta({
       asChild
       className={cn(
         "h-auto min-h-12 w-full whitespace-normal px-7 py-3 text-center transition-transform active:scale-[0.98] sm:w-auto",
-        tone === "white" && "glow-border bg-white text-black hover:bg-white/90",
-        tone === "accent" && "glow-border bg-primary text-primary-foreground hover:bg-primary/90",
+        tone === "white" && "bg-white text-black hover:bg-white/90",
+        tone === "accent" && "bg-primary text-primary-foreground hover:bg-primary/90",
         tone === "outline" &&
           "border-white/15 bg-transparent text-foreground hover:bg-white/[0.05] dark:border-white/15 dark:bg-transparent dark:hover:bg-white/[0.05]",
         className,

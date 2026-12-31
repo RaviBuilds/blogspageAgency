@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 
@@ -7,8 +8,7 @@ import { industryVisual } from "@/lib/web-design-visual-system";
 import { TYPE_MICRO } from "@/lib/brand-type";
 import { ScrollReveal } from "@/components/home/scroll-reveal";
 
-import { BrowserChrome, alpha } from "./visuals/frames";
-import { SiteMock } from "./visuals/site-mock";
+import { alpha } from "./visuals/frames";
 import { SectionHeading } from "./visuals/section-shell";
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -94,6 +94,19 @@ function GoalBeats({
   );
 }
 
+const ARCHETYPE_PLATE: Record<string, string> = {
+  clinical: "/images/studio-redesign/digital-office-dental-clinic.svg",
+  athletic: "/images/studio-redesign/digital-office-gym.svg",
+  learning: "/images/studio-redesign/digital-office-school.svg",
+  corporate: "/images/studio-redesign/digital-office-professional-office.svg",
+  hospitality: "/NextInn.jpg",
+  storefront: "/ArogyaDiet2.jpg",
+  care: "/ArogyaDiet.jpg",
+  commerce: "/movieDB.jpg",
+  dashboard: "/phixlAI.jpg",
+  editorial: "/TelanganaENotary.jpg",
+};
+
 export function IndustryShowcaseSection() {
   const { eyebrow, h2, lead, supportingCopy, industries } =
     WEB_DESIGN_INDUSTRY_ROUTER;
@@ -122,30 +135,22 @@ export function IndustryShowcaseSection() {
               <ScrollReveal key={item.id} delay={(index % 3) * 0.05}>
                 <Link
                   href={item.route}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card outline-none transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_28px_60px_-40px_rgb(14_21_36/0.45)] focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-card outline-none transition-all duration-300 hover:-translate-y-1 hover:border-border-strong focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   {/* THE PREVIEW. Fixed aspect so the ten tiles align, with the
                       accent wash behind the frame giving each vertical its own
                       light before the frame is even read. */}
                   <div
                     aria-hidden
-                    className="relative overflow-hidden border-b border-border-subtle p-4 pb-0"
-                    style={{ backgroundColor: visual.wash }}
+                    className="relative aspect-[16/10] overflow-hidden border-b border-border bg-stone"
                   >
-                    <div
-                      className="overflow-hidden rounded-t-lg border border-b-0 border-border bg-card shadow-[0_14px_30px_-22px_rgb(14_21_36/0.5)] transition-transform duration-500 group-hover:-translate-y-0.5"
-                      style={{
-                        borderColor: alpha(visual.accent, 0.18),
-                      }}
-                    >
-                      <BrowserChrome tone={visual.inked ? "ink" : "paper"} />
-                      <div className="h-[132px] sm:h-[146px]">
-                        <SiteMock
-                          archetype={visual.archetype}
-                          accent={visual.accent}
-                        />
-                      </div>
-                    </div>
+                    <Image
+                      src={ARCHETYPE_PLATE[visual.archetype] ?? ARCHETYPE_PLATE.corporate}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                    />
                   </div>
 
                   {/* THE COPY. */}

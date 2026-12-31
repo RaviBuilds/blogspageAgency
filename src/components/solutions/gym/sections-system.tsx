@@ -54,9 +54,9 @@ export function GrowSection({ hid }: { hid: HeadingId }) {
               <li
                 key={step.phase}
                 className={cn(
-                  "gym-rise relative flex flex-col rounded-2xl border p-5",
+                  "gym-rise relative flex flex-col rounded-md border p-5",
                   RISE[i],
-                  now ? "border-primary/45 bg-[#121530]" : "border-dashed border-white/20 bg-[#0b0e14]",
+                  now ? "border-primary/45 bg-[#121530]" : "border-dashed border-white/20 bg-[#0F1011]",
                 )}
                 style={d(i * 150)}
               >

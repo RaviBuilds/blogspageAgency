@@ -98,7 +98,7 @@ export function ProcessSection() {
                     >
                       {/* NODE. Carries the stage number as real text, so the
                           sequence survives without the artwork. */}
-                      <span className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm font-semibold tracking-tight text-accent-blue shadow-[0_6px_16px_-10px_rgb(14_21_36/0.5)]">
+                      <span className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border border-border bg-card text-sm font-semibold tracking-tight text-primary">
                         {item.step}
                       </span>
 
@@ -115,11 +115,11 @@ export function ProcessSection() {
                             {plain ? (
                               <span className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                                 <span
-                                  className={`${TYPE_MICRO} text-accent-blue`}
+                                  className={`${TYPE_MICRO} text-primary`}
                                 >
                                   {plain.technical}
                                 </span>
-                                <span aria-hidden className="text-text-disabled">
+                                <span aria-hidden className="text-muted-foreground">
                                   ·
                                 </span>
                                 <span className="text-sm font-medium leading-snug tracking-tight text-text-subtle">
@@ -141,7 +141,7 @@ export function ProcessSection() {
                           </p>
 
                           <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <span className={`${TYPE_MICRO} text-text-disabled`}>
+                            <span className={`${TYPE_MICRO} text-muted-foreground`}>
                               Deliverable
                             </span>
                             <span className="text-sm font-medium text-foreground">

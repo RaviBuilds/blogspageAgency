@@ -101,7 +101,7 @@ export function ProofSection() {
 
         <div className="mt-20 flex flex-col gap-20 sm:gap-24 lg:gap-28">
           {projects.map((project, i) => {
-            const accent = PROOF_ACCENT[project.id] ?? "#4353C9";
+            const accent = PROOF_ACCENT[project.id] ?? "#C94A29";
             const flipped = i % 2 === 1;
 
             return (
@@ -132,7 +132,7 @@ export function ProofSection() {
                         it belongs to, on the page's own surface rather than in a
                         third nested card. */}
                     <div className="mt-6 border-t border-border-subtle pt-5">
-                      <p className={`${TYPE_MICRO} text-text-disabled`}>
+                      <p className={`${TYPE_MICRO} text-muted-foreground`}>
                         Architecture in this build
                       </p>
                       <div className="mt-4">

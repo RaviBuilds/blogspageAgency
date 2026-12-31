@@ -30,9 +30,9 @@ import { StatusBadge } from "./primitives";
  */
 
 const OWNER_NODE: Record<StageOwner, string> = {
-  foundation: "border-primary bg-[#1a1d3a] text-primary",
+  foundation: "border-primary bg-[#18191B] text-primary",
   team: "border-white bg-white text-black",
-  broader: "border-dashed border-white/40 bg-[#0b0d12] text-foreground/70",
+  broader: "border-dashed border-white/40 bg-[#0F1011] text-foreground/70",
 };
 
 const OWNER_DOT: Record<StageOwner, string> = {
@@ -84,9 +84,9 @@ export function LifecycleRail() {
         </span>
 
         <div aria-hidden className="absolute left-[8.33%] right-[8.33%] top-6 h-px bg-white/10">
-          <motion.span className="absolute inset-0 origin-left bg-gradient-to-r from-primary via-white to-white/60" style={{ scaleX: fillX }} />
+          <motion.span className="absolute inset-0 origin-left bg-primary" style={{ scaleX: fillX }} />
           <motion.span className="absolute inset-y-0 left-0 w-full" style={{ x: tokenX }}>
-            <span className="absolute left-0 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#050505] text-white shadow-[0_0_30px_-4px_rgba(255,255,255,0.6)]">
+            <span className="absolute left-0 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#0F1011] text-white">
               <UserRound className="size-4" />
             </span>
           </motion.span>
@@ -123,9 +123,9 @@ export function LifecycleRail() {
       {/* Mobile: vertical rail */}
       <div className="relative mt-12 lg:hidden">
         <div aria-hidden className="absolute bottom-6 left-6 top-6 w-px bg-white/10">
-          <motion.span className="absolute inset-0 origin-top bg-gradient-to-b from-primary via-white to-white/60" style={{ scaleY: fillX }} />
+          <motion.span className="absolute inset-0 origin-top bg-primary" style={{ scaleY: fillX }} />
           <motion.span className="absolute inset-x-0 top-0 h-full" style={{ y: tokenY }}>
-            <span className="absolute left-1/2 top-0 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#050505] text-white">
+            <span className="absolute left-1/2 top-0 flex size-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white bg-[#0F1011] text-white">
               <UserRound className="size-3.5" />
             </span>
           </motion.span>
@@ -156,7 +156,7 @@ export function LifecycleRail() {
       </div>
 
       {/* Operate band */}
-      <div className="mt-14 rounded-3xl border border-dashed border-white/20 p-6 sm:p-8 lg:mt-16">
+      <div className="mt-14 rounded-md border border-dashed border-white/20 p-6 sm:p-8 lg:mt-16">
         <div className="grid gap-4 lg:grid-cols-[14rem_minmax(0,1fr)_auto] lg:items-center lg:gap-10">
           <div>
             <h3 className="text-lg font-semibold uppercase tracking-[0.14em]">Operate</h3>

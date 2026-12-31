@@ -56,7 +56,7 @@ export function FoundationStack() {
           <section
             key={layer.id}
             aria-labelledby={`gym-layer-${layer.id}`}
-            className={cn("gym-rise grid rounded-3xl border lg:grid-cols-[17rem_minmax(0,1fr)]", BAND[layer.id])}
+            className={cn("gym-rise grid rounded-md border lg:grid-cols-[17rem_minmax(0,1fr)]", BAND[layer.id])}
             style={d(li * 140)}
           >
             {/* layer label */}

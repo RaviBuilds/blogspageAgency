@@ -82,7 +82,7 @@ export function DesignVsDevelopmentSection() {
               {boundaryNote}
             </p>
 
-            <p className="mt-6 max-w-2xl border-l-2 border-accent-blue/40 pl-5 text-sm leading-relaxed text-text-subtle">
+            <p className="mt-6 max-w-2xl border-l-2 border-primary/40 pl-5 text-sm leading-relaxed text-text-subtle">
               {designLinkContext}{" "}
               <Link
                 href={designLinkRoute}

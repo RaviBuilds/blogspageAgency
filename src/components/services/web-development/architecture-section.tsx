@@ -74,7 +74,7 @@ export function ArchitectureSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(65% 50% at 18% 0%, rgba(130, 143, 255, 0.13), transparent 70%), radial-gradient(55% 45% at 88% 88%, rgba(167, 139, 250, 0.10), transparent 72%)",
+            "none",
         }}
       />
       {/* The page's blueprint grid, in its ink register. */}
@@ -83,7 +83,7 @@ export function ArchitectureSection() {
         className="pointer-events-none absolute inset-0 opacity-[0.05]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #EEF1F6 1px, transparent 1px), linear-gradient(to bottom, #EEF1F6 1px, transparent 1px)",
+            "linear-gradient(to right, #EAE5DA 1px, transparent 1px), linear-gradient(to bottom, #EAE5DA 1px, transparent 1px)",
           backgroundSize: "64px 64px",
           maskImage: "radial-gradient(70% 60% at 50% 0%, black, transparent 78%)",
           WebkitMaskImage: "radial-gradient(70% 60% at 50% 0%, black, transparent 78%)",
@@ -107,7 +107,7 @@ export function ArchitectureSection() {
             One consolidated diagram for the whole section, rather than a
             separate illustration per layer. */}
         <ScrollReveal delay={0.08}>
-          <div className="mt-16 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+          <div className="mt-16 rounded-md border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <p className="mb-6 text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-white/60">
               The full request path
             </p>
@@ -119,7 +119,7 @@ export function ArchitectureSection() {
             The section's most valuable explanation, given the room it earns. */}
         {accessLayer ? (
           <ScrollReveal delay={0.06}>
-            <div className="mt-16 grid gap-10 rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="mt-16 grid gap-10 rounded-md border border-white/10 bg-white/[0.02] p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-14">
               <div className="lg:col-span-7">
                 {/* The business sentence is the dominant line; the layer's own
                     name stays inside the same heading so "Authentication &
@@ -129,7 +129,7 @@ export function ArchitectureSection() {
                   <span className="block text-2xl font-semibold leading-tight tracking-tight text-surface-dark-foreground sm:text-[1.75rem] text-balance">
                     {accessLayer.businessMeaning}
                   </span>
-                  <span className={`${TYPE_MICRO} mt-4 block text-accent-cyan`}>
+                  <span className={`${TYPE_MICRO} mt-4 block text-primary`}>
                     {accessLayer.title}
                   </span>
                 </h3>
@@ -172,7 +172,7 @@ export function ArchitectureSection() {
             return (
               <ScrollReveal key={layer.id} delay={(i % 4) * 0.05}>
                 <article
-                  className="flex h-full flex-col rounded-xl border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.05]"
+                  className="flex h-full flex-col rounded-md border border-white/10 bg-white/[0.03] p-5 transition-colors duration-300 hover:border-white/20 hover:bg-white/[0.05]"
                   style={{ borderTopColor: alpha(accent, 0.55), borderTopWidth: "2px" }}
                 >
                   {/* The business sentence leads; the layer's own name stays in

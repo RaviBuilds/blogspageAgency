@@ -72,12 +72,12 @@ export function RequestPath({
     <div
       ref={ref}
       className={cn(
-        "rounded-2xl border border-border bg-card/80 p-5 backdrop-blur-sm sm:p-6",
-        "shadow-[0_44px_90px_-46px_rgb(14_21_36/0.34),0_10px_24px_-16px_rgb(14_21_36/0.16)]",
+        "rounded-md border border-border bg-card/80 p-5 sm:p-6",
+        "",
         className,
       )}
     >
-      <p className="flex items-center gap-2.5 text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-text-disabled">
+      <p className="flex items-center gap-2.5 text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
         <span
           aria-hidden
           className="size-1.5 shrink-0 rounded-full"
@@ -123,7 +123,7 @@ export function RequestPath({
                   <motion.span
                     className="mt-1 w-px flex-1 origin-top"
                     style={{
-                      background: `linear-gradient(180deg, ${alpha(accent, 0.45)}, ${alpha(accent, 0.18)})`,
+                      background: "none",
                     }}
                     initial={false}
                     animate={{ scaleY: drawn ? 1 : 0 }}
@@ -163,7 +163,7 @@ export function RequestPath({
           settled ? { duration: 0 } : { duration: 0.4, delay: 0.1 + stages.length * STEP, ease: EASE }
         }
       >
-        <p className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-text-disabled">
+        <p className="text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
           {outcomesLabel}
         </p>
         <ul className="mt-2.5 flex flex-wrap gap-1.5">

@@ -52,7 +52,7 @@ export function TypeSpecimen() {
           Aa
         </span>
         <span className="flex flex-col gap-1 pb-1">
-          <span className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-text-disabled">
+          <span className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
             Geist Sans
           </span>
           <span className="flex gap-1">
@@ -80,7 +80,7 @@ export function TypeSpecimen() {
             >
               {step.name}
             </span>
-            <span className="shrink-0 font-mono text-[0.5625rem] text-text-disabled">
+            <span className="shrink-0 font-mono text-[0.5625rem] text-muted-foreground">
               {step.size}
             </span>
           </span>
@@ -94,12 +94,12 @@ export function TypeSpecimen() {
 
 /** The approved light-scope palette, with the contrast pairing that matters. */
 const TOKENS = [
-  { name: "Primary", value: "#4353C9" },
-  { name: "Violet", value: "#7C3AED" },
-  { name: "Cyan", value: "#0E7490" },
-  { name: "Ink", value: "#0E1524" },
-  { name: "Subtle", value: "#EDF1F6" },
-  { name: "Paper", value: "#F7F8FA" },
+  { name: "Primary", value: "#C94A29" },
+  { name: "Violet", value: "#66625B" },
+  { name: "Cyan", value: "#3F3D39" },
+  { name: "Ink", value: "#18191B" },
+  { name: "Subtle", value: "#EAE5DA" },
+  { name: "Paper", value: "#F5F2EB" },
 ] as const;
 
 export function ColorTokens() {
@@ -109,13 +109,13 @@ export function ColorTokens() {
         {TOKENS.map((token) => (
           <span key={token.name} className="flex flex-col gap-1.5">
             <span
-              className="h-12 w-full rounded-lg ring-1 ring-inset ring-black/[0.06]"
+              className="h-12 w-full rounded-md ring-1 ring-inset ring-black/[0.06]"
               style={{ backgroundColor: token.value }}
             />
             <span className="text-[0.625rem] font-medium text-foreground/80">
               {token.name}
             </span>
-            <span className="font-mono text-[0.5625rem] uppercase text-text-disabled">
+            <span className="font-mono text-[0.5625rem] uppercase text-muted-foreground">
               {token.value}
             </span>
           </span>
@@ -123,16 +123,16 @@ export function ColorTokens() {
       </div>
 
       {/* A contrast pairing strip — the reason the palette is token-based at all. */}
-      <div className="mt-auto flex items-stretch overflow-hidden rounded-lg border border-border-subtle">
+      <div className="mt-auto flex items-stretch overflow-hidden rounded-md border border-border-subtle">
         <span
           className="flex flex-1 items-center justify-center py-2 text-[0.625rem] font-semibold"
-          style={{ backgroundColor: "#4353C9", color: "#FFFFFF" }}
+          style={{ backgroundColor: "#C94A29", color: "#FCFBF8" }}
         >
           AA on primary
         </span>
         <span
           className="flex flex-1 items-center justify-center py-2 text-[0.625rem] font-semibold"
-          style={{ backgroundColor: "#F7F8FA", color: "#0E1524" }}
+          style={{ backgroundColor: "#F5F2EB", color: "#18191B" }}
         >
           AA on paper
         </span>
@@ -149,7 +149,7 @@ export function LogoUsage() {
       {/* On paper. The mark carries its own near-black backing plate (see
           `scripts/optimize-brand-assets.mjs`: the lockup is light-on-dark and the
           plate is load-bearing), so on a light surface it reads as a chip. */}
-      <div className="flex flex-1 items-center justify-center rounded-lg border border-border-subtle bg-background px-4 py-5">
+      <div className="flex flex-1 items-center justify-center rounded-md border border-border-subtle bg-background px-4 py-5">
         <Image
           src="/blogspage-logo.png"
           alt=""
@@ -157,7 +157,7 @@ export function LogoUsage() {
           height={96}
           quality={85}
           sizes="200px"
-          className="h-8 w-auto rounded-lg"
+          className="h-8 w-auto rounded-md"
         />
       </div>
 
@@ -172,7 +172,7 @@ export function LogoUsage() {
           possible place for it, and it is not visible from the JSX. Nothing else
           in the app references that asset; `blogspage-logo.png` is the approved
           mark used by the navbar, the footer and the Organization schema. */}
-      <div className="flex flex-1 items-center justify-center rounded-lg border border-white/10 bg-[#0B0E14] px-4 py-5">
+      <div className="flex flex-1 items-center justify-center rounded-md border border-white/10 bg-[#0F1011] px-4 py-5">
         <span className="rounded border border-dashed border-white/20 p-2">
           <Image
             src="/blogspage-logo.png"
@@ -191,7 +191,7 @@ export function LogoUsage() {
         {["Clear space", "Min. size", "SVG · favicon"].map((label) => (
           <span
             key={label}
-            className="flex items-center gap-1.5 text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-text-disabled"
+            className="flex items-center gap-1.5 text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted-foreground"
           >
             <span className="size-1 rounded-full bg-border-strong" />
             {label}
@@ -210,13 +210,13 @@ export function LogoUsage() {
  * it is drawn rather than asserted.
  */
 export function ConsistencyGrid() {
-  const BLUE = "#4353C9";
+  const BLUE = "#C94A29";
   return (
     <div className="grid h-full grid-cols-2 gap-2.5">
       {[0, 1, 2, 3].map((i) => (
         <span
           key={i}
-          className="flex flex-col gap-1.5 rounded-lg border border-border-subtle bg-background p-2.5"
+          className="flex flex-col gap-1.5 rounded-md border border-border-subtle bg-background p-2.5"
         >
           <span className="flex items-center gap-1.5">
             <span
@@ -278,7 +278,7 @@ export function SpacingScale() {
     <div className="flex h-full flex-col justify-center gap-2">
       {BRAND_SHEET.spacing.map((step) => (
         <span key={step} className="flex items-center gap-3">
-          <span className="w-6 shrink-0 font-mono text-[0.5625rem] text-text-disabled">
+          <span className="w-6 shrink-0 font-mono text-[0.5625rem] text-muted-foreground">
             {step}
           </span>
           <span
@@ -286,7 +286,7 @@ export function SpacingScale() {
             style={{
               width: `${step * 3}px`,
               height: "6px",
-              backgroundColor: alpha("#4353C9", 0.28),
+              backgroundColor: alpha("#C94A29", 0.28),
             }}
           />
           <span className="h-px flex-1 bg-border-subtle" />

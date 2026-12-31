@@ -15,7 +15,9 @@ export type PostListingProps = {
 };
 
 /**
- * Renders a grid of post cards, each a crawlable anchor to its post route.
+ * Renders the publication index: one hairline row per post, each a crawlable
+ * anchor to its post route. Mono date and index on the left, title with
+ * excerpt in the middle, optional thumbnail and vermilion arrow on the right.
  *
  * Callers are responsible for querying and slicing the right page (at most
  * 12 entries, ordered by `publishedAt` descending) before passing `posts`
@@ -25,7 +27,7 @@ export type PostListingProps = {
 export function PostListing({ posts }: PostListingProps) {
   if (posts.length === 0) {
     return (
-      <div className="rounded-2xl border border-border bg-card px-8 py-16 text-center">
+      <div className="rounded-md border border-border bg-card px-8 py-16 text-center">
         <p className="text-sm text-muted-foreground">
           Articles coming soon. Check back shortly.
         </p>
@@ -34,64 +36,67 @@ export function PostListing({ posts }: PostListingProps) {
   }
 
   return (
-    <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {posts.map((post) => {
+    <ul className="border-t border-border">
+      {posts.map((post, index) => {
         const category = post.categories?.[0];
 
         return (
-          <li key={post._id}>
+          <li key={post._id} className="border-b border-border">
             <Link
               href={`/blogs/${post.slug}`}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary"
+              className="group grid items-start gap-x-8 gap-y-3 py-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary md:grid-cols-[9rem_minmax(0,1fr)_auto] md:py-10"
             >
-              <div className="relative aspect-video overflow-hidden bg-muted">
-                {post.imageUrl ? (
-                  <Image
-                    src={post.imageUrl}
-                    alt={post.imageAlt || post.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                ) : (
-                  <div className="flex h-full items-center justify-center">
-                    <span className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                      Blogspage
-                    </span>
-                  </div>
-                )}
+              <div className="flex items-baseline gap-4 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground md:flex-col md:gap-2">
+                <span className="tabular text-ink">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                {post.publishedAt ? (
+                  <time dateTime={post.publishedAt}>
+                    {formatDate(post.publishedAt)}
+                  </time>
+                ) : null}
               </div>
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="min-w-0">
                 {category ? (
-                  <span className="inline-flex w-fit rounded-full border border-border bg-background px-2.5 py-0.5 text-xs text-muted-foreground">
-                    {category}
-                  </span>
+                  <span className="mono-index">{category}</span>
                 ) : null}
 
-                <h2 className="mt-3 line-clamp-2 text-lg font-medium tracking-tight text-foreground transition-colors group-hover:text-primary">
+                <h2 className="mt-2 max-w-[28ch] font-display text-3xl leading-[1.1] tracking-[-0.02em] text-foreground transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 md:text-4xl">
                   {post.title}
                 </h2>
 
                 {post.excerpt ? (
-                  <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+                  <p className="mt-3 line-clamp-2 max-w-[60ch] text-base leading-[1.62] text-ink-2">
                     {post.excerpt}
                   </p>
                 ) : null}
 
-                <p className="mt-auto pt-4 text-xs text-muted-foreground">
-                  {post.authorName ? <span>{post.authorName}</span> : null}
-                  {post.authorName && post.publishedAt ? (
-                    <span aria-hidden className="mx-1.5">
-                      ·
-                    </span>
-                  ) : null}
-                  {post.publishedAt ? (
-                    <time dateTime={post.publishedAt}>
-                      {formatDate(post.publishedAt)}
-                    </time>
-                  ) : null}
-                </p>
+                {post.authorName ? (
+                  <p className="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
+                    {post.authorName}
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="flex items-center gap-6 md:row-span-1">
+                {post.imageUrl ? (
+                  <div className="relative hidden aspect-[4/3] w-40 overflow-hidden rounded-[4px] bg-stone ring-1 ring-inset ring-[#111110]/10 lg:block">
+                    <Image
+                      src={post.imageUrl}
+                      alt={post.imageAlt || post.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      sizes="160px"
+                    />
+                  </div>
+                ) : null}
+                <span
+                  aria-hidden
+                  className="hidden text-2xl leading-none text-vermilion transition-transform duration-500 group-hover:translate-x-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 md:inline-block"
+                >
+                  →
+                </span>
               </div>
             </Link>
           </li>
