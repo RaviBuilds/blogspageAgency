@@ -52,7 +52,7 @@ export function FinalCTA() {
         {/* The four paths: oversized rows, ink sweep on hover. */}
         <Rise className="mt-20 lg:mt-28" delay={0.1}>
           <ul className="border-t border-foreground">
-            {FINAL_CTA.choices.map((choice, index) => (
+            {FINAL_CTA.choices.map((choice) => (
               <li key={choice.need} className="border-b border-border-strong">
                 <Link
                   href={`#contact?need=${choice.need}`}
@@ -69,12 +69,6 @@ export function FinalCTA() {
                     aria-hidden
                     className="absolute inset-0 origin-left scale-x-0 bg-foreground transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
                   />
-                  <span
-                    aria-hidden
-                    className="relative z-10 w-8 shrink-0 font-mono text-xs tabular-nums tracking-[0.14em] text-muted-foreground transition-colors duration-500 group-hover:text-background group-focus-visible:text-background"
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <span className="relative z-10 flex-1 text-[clamp(1.75rem,4.8vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-foreground transition-[color,transform] duration-500 ease-out group-hover:translate-x-2 group-hover:text-background group-focus-visible:translate-x-2 group-focus-visible:text-background motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
                     {choice.label}
                   </span>

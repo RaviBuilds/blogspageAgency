@@ -103,10 +103,7 @@ function LedgerColumn({
         index === GROWTH_PILLARS.length - 1 && "lg:pr-0",
       )}
     >
-      <div className="flex items-baseline justify-between gap-4">
-        <span className="font-mono text-xs tabular-nums tracking-[0.14em] text-muted-foreground">
-          {pillar.number}
-        </span>
+      <div>
         <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           {pillar.chainFacing}
         </span>
@@ -146,18 +143,11 @@ function LedgerColumn({
         ))}
       </ul>
 
-      {/* Proof: verified project name and story frame, linked to its route. */}
       <div className="mt-auto border-t border-border pt-5 lg:mt-10">
-        <p className="text-sm text-muted-foreground">
-          Real work:{" "}
-          <Link
-            href={pillar.proofHref}
-            className="focus-ring link-draw font-semibold text-foreground"
-          >
-            {pillar.proofProject}
-          </Link>
+        <p className="font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
+          What this stage unlocks
         </p>
-        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {pillar.proofLine}
         </p>
       </div>

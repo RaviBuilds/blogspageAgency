@@ -35,21 +35,13 @@ function withTail(text: string, count: number): ReactNode {
   );
 }
 
-function ChapterMark({ index, label }: { index: string; label: string }) {
+function ChapterMark({ label }: { label: string }) {
   return (
-    <div className="flex items-end gap-5">
-      <span
-        aria-hidden
-        className="font-display text-[clamp(4rem,8vw,7rem)] italic leading-[0.8] tracking-[-0.04em] text-foreground/90"
-      >
-        {index}
-      </span>
-      <div className="mb-1 flex-1">
-        <Rule />
-        <p className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-          {label}
-        </p>
-      </div>
+    <div>
+      <Rule />
+      <p className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+        {label}
+      </p>
     </div>
   );
 }
@@ -74,7 +66,7 @@ export function BrandStory() {
         className="scroll-mt-24 border-t border-border bg-linen"
       >
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-36">
-          <ChapterMark index="01" label={BRAND_CHAPTER_ONE.eyebrow} />
+          <ChapterMark label={BRAND_CHAPTER_ONE.eyebrow} />
 
           <div className="mt-14 grid grid-cols-1 gap-y-10 lg:mt-20 lg:grid-cols-12 lg:gap-x-12">
             <h2 className="text-[clamp(2.25rem,4.6vw,4rem)] font-semibold leading-[1.04] tracking-[-0.03em] lg:col-span-7">
@@ -100,7 +92,7 @@ export function BrandStory() {
         className="scroll-mt-24 border-t border-border bg-stone"
       >
         <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-36">
-          <ChapterMark index="02" label={BRAND_CHAPTER_TWO.eyebrow} />
+          <ChapterMark label={BRAND_CHAPTER_TWO.eyebrow} />
 
           <div className="mt-14 grid grid-cols-1 gap-y-10 lg:mt-20 lg:grid-cols-12 lg:gap-x-12">
             <h2 className="text-[clamp(2.25rem,4.6vw,4rem)] font-semibold leading-[1.04] tracking-[-0.03em] lg:col-span-7">

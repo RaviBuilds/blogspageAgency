@@ -91,14 +91,11 @@ function SequenceStrip({ project }: { project: FeaturedProject }) {
         <li
           key={step}
           className={cn(
-            "flex items-baseline gap-3 border-border px-4 py-5 lg:flex-col lg:gap-6 lg:py-6",
+            "flex items-baseline border-border px-4 py-5 lg:py-6",
             i > 0 && "border-t sm:[&:nth-child(2)]:border-t-0 lg:border-t-0 lg:border-l",
             i > 1 && "sm:[&:nth-child(odd)]:border-l-0 sm:border-l",
           )}
         >
-          <span className="font-mono text-xs tracking-[0.14em] text-muted-foreground tabular-nums">
-            {String(i + 1).padStart(2, "0")}
-          </span>
           <span className="text-sm font-medium tracking-tight text-foreground">
             {step}
           </span>
@@ -116,17 +113,6 @@ function CaseStudy({ project, index }: { project: FeaturedProject; index: number
     <article className="relative">
       <Rule className="bg-foreground/20" />
       <div className="relative grid grid-cols-1 gap-y-12 pt-12 lg:grid-cols-12 lg:gap-x-12 lg:pt-20">
-        {/* Oversized ghost numeral, decorative. */}
-        <span
-          aria-hidden
-          className={cn(
-            "pointer-events-none absolute -top-2 hidden select-none font-mono text-[clamp(9rem,17vw,16rem)] font-medium leading-none tracking-[-0.06em] text-foreground/[0.06] tabular-nums lg:block",
-            flip ? "left-0" : "right-0",
-          )}
-        >
-          {String(index + 1).padStart(2, "0")}
-        </span>
-
         <Rise
           className={cn("lg:col-span-7", flip ? "lg:order-2" : "lg:order-1")}
         >
@@ -153,7 +139,7 @@ function CaseStudy({ project, index }: { project: FeaturedProject; index: number
           )}
         >
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-            {String(index + 1).padStart(2, "0")} / {project.category ?? project.tag}
+            {project.category ?? project.tag}
           </p>
           <h3 className="mt-5 text-[clamp(1.9rem,3.2vw,3rem)] font-semibold leading-[1.04] tracking-[-0.03em] text-foreground">
             {project.headline}

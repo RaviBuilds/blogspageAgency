@@ -12,6 +12,8 @@ import {
 import { PROCESS } from "@/lib/homepage-data";
 import { EASE_STUDIO } from "@/lib/motion";
 import { MaskedLine, Rise, Rule } from "@/components/home/studio-motion";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { PROCESS_MEDIA } from "@/lib/studio-media";
 import { cn } from "@/lib/utils";
 
 /* MOVEMENT 6: How we work. Stone surface.
@@ -158,6 +160,11 @@ function PhaseChapter({
           <h3 className="mt-4 text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-foreground lg:text-4xl">
             {step.title}
           </h3>
+          <EditorialMedia
+            asset={PROCESS_MEDIA[index]}
+            alt={`${step.title} studio process atmosphere`}
+            className="mt-6 aspect-[3/1] rounded-[3px] ring-1 ring-inset ring-foreground/10"
+          />
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-2">
             {step.description}
           </p>

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { PATHWAY_MEDIA } from "@/lib/studio-media";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
 import { AUDIENCE } from "@/lib/homepage-data";
@@ -22,22 +23,19 @@ import { MaskedLine, Rise, Rule } from "@/components/home/studio-motion";
 /** Stage vocabulary and mark per pathway. Stage names stay as authored. */
 const PATH_META: Record<
   string,
-  { kicker: string; stages: readonly [string, string, string]; mark: string }
+  { kicker: string; stages: readonly [string, string, string] }
 > = {
   "no-website": {
     kicker: "Start",
     stages: ["Business", "Website", "Enquiry"],
-    mark: "/images/studio-redesign/pathway-start.svg",
   },
   "have-website": {
     kicker: "Improve",
     stages: ["Website", "Presence", "Enquiries"],
-    mark: "/images/studio-redesign/pathway-improve.svg",
   },
   "need-software": {
     kicker: "Expand",
     stages: ["Website", "Software", "Automation"],
-    mark: "/images/studio-redesign/pathway-expand.svg",
   },
 };
 
@@ -82,7 +80,7 @@ export function AudiencePathways() {
 
         <Rise delay={0.1} className="mt-16 lg:mt-24">
           <div className="grid grid-cols-1 border-y border-border md:grid-cols-3 md:divide-x md:divide-border max-md:divide-y max-md:divide-border">
-            {AUDIENCE.paths.map((path, i) => {
+            {AUDIENCE.paths.map((path) => {
               const isSelected = selected === path.id;
               const meta = PATH_META[path.id];
               return (
@@ -95,24 +93,21 @@ export function AudiencePathways() {
                     isSelected ? "bg-linen" : "hover:bg-linen/60",
                   )}
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <Image
-                      src={meta.mark}
-                      alt=""
-                      width={88}
-                      height={88}
-                      className="size-[72px] rounded-[2px] lg:size-[88px]"
-                    />
-                    <div className="flex flex-col items-end gap-3 text-right">
-                      <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
-                        {String(i + 1).padStart(2, "0")} / {meta.kicker}
+                  <EditorialMedia
+                    asset={PATHWAY_MEDIA[path.id as keyof typeof PATHWAY_MEDIA]}
+                    alt={`${meta.kicker} pathway editorial atmosphere`}
+                    className="aspect-[16/10] w-full rounded-[3px] ring-1 ring-inset ring-foreground/10"
+                    mediaClassName="transition-transform duration-700 group-hover/cell:scale-[1.04] motion-reduce:transform-none"
+                  />
+                  <div className="mt-5 flex items-start justify-between gap-4">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                      {meta.kicker}
+                    </span>
+                    {path.featured ? (
+                      <span className="inline-flex items-center rounded-full border border-border-strong px-2.5 py-1 text-right font-mono text-xs uppercase tracking-[0.1em] text-foreground">
+                        Most common starting point
                       </span>
-                      {path.featured ? (
-                        <span className="inline-flex items-center rounded-full border border-border-strong px-2.5 py-1 font-mono text-xs uppercase tracking-[0.1em] text-foreground">
-                          Most common starting point
-                        </span>
-                      ) : null}
-                    </div>
+                    ) : null}
                   </div>
 
                   <button

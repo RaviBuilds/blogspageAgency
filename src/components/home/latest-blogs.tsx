@@ -65,23 +65,16 @@ export async function LatestBlogs() {
         </Rise>
 
         <ul className="mt-16 border-t border-border-strong lg:mt-24">
-          {posts.map((post, index) => (
+          {posts.map((post) => (
             <li key={post._id} className="border-b border-border-strong">
               <Link
                 href={`/blogs/${post.slug}`}
-                className="focus-ring group relative grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 gap-y-3 py-9 sm:gap-x-8 lg:grid-cols-[7rem_10rem_1fr_auto] lg:py-14"
+                className="focus-ring group relative grid grid-cols-[1fr_auto] items-baseline gap-x-5 gap-y-3 py-9 sm:gap-x-8 lg:grid-cols-[10rem_1fr_auto] lg:py-14"
               >
-                <span
-                  aria-hidden
-                  className="font-mono text-xs tabular-nums tracking-[0.14em] text-muted-foreground"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
                 {post.publishedAt ? (
                   <time
                     dateTime={post.publishedAt}
-                    className="order-last col-span-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground tabular-nums lg:order-none lg:col-span-1"
+                    className="order-last col-span-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground tabular-nums lg:order-none lg:col-span-1"
                   >
                     {formatDate(post.publishedAt)}
                   </time>

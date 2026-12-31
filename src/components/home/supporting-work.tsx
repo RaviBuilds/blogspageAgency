@@ -62,7 +62,7 @@ export function SupportingWork() {
         >
           {supporting.map((project, index) => (
             <Rise key={project.id} delay={index * 0.08}>
-              <SupportingCard project={project} index={index} />
+              <SupportingCard project={project} />
             </Rise>
           ))}
         </div>
@@ -73,20 +73,15 @@ export function SupportingWork() {
 
 function SupportingCard({
   project,
-  index,
 }: {
   project: FeaturedProject;
-  index: number;
 }) {
   const cardClassName =
     "focus-ring group relative flex h-full flex-col border-t border-border pt-5";
 
   const body = (
     <>
-      <div className="mb-5 flex items-baseline justify-between gap-4">
-        <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground tabular-nums">
-          {String(index + 1).padStart(2, "0")}
-        </span>
+      <div className="mb-5 flex items-baseline justify-end gap-4">
         <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           {project.tag}
         </span>
