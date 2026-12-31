@@ -149,3 +149,50 @@ export const RISE_TIGHT = 16;
  * Use this only where the block genuinely is the moment.
  */
 export const RISE_DISPLAY = 40;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   WARM GALLERY STUDIO
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/**
+ * The studio easing: a soft expo-out. Use for every fixed-duration transition
+ * (reveals, rolls, hairline draws). Mirrors `--ease-out` in globals.css.
+ */
+export const EASE_STUDIO = [0.22, 1, 0.36, 1] as const;
+
+/** Standard durations, in seconds. */
+export const DURATION = {
+  fast: 0.25,
+  base: 0.5,
+  slow: 0.8,
+  draw: 0.7,
+} as const;
+
+/** Fixed-duration tween on the studio easing. */
+export const TWEEN_STUDIO = {
+  duration: DURATION.base,
+  ease: EASE_STUDIO,
+} as const;
+
+/** Viewport options for once-only scroll reveals. */
+export const VIEWPORT_ONCE = { once: true, margin: "-10% 0px" } as const;
+
+/** Standard rise-and-fade reveal variants, parameterised by distance. */
+export const revealVariants = (distance: number = RISE_DEFAULT) =>
+  ({
+    hidden: { opacity: 0, y: distance },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: DURATION.slow, ease: EASE_STUDIO },
+    },
+  }) as const;
+
+/** Hairline that draws from the left. */
+export const hairlineVariants = {
+  hidden: { scaleX: 0 },
+  visible: {
+    scaleX: 1,
+    transition: { duration: DURATION.draw, ease: EASE_STUDIO },
+  },
+} as const;
