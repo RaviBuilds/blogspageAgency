@@ -31,17 +31,17 @@ const fadeUp: Variants = {
  * evolve with the R2.1 copy. Real crawlable `<Link>` anchors wrapped by
  * `Button` with `asChild`; `trackEvent` requires a client component.
  *
- * R2.1 FINAL polish: the primary stays a plain white button — the strongest
- * clickable element precisely because it is not decorated — with only an
- * arrow that travels a few pixels on hover and the site-wide active press.
- * The signal on the CTA is the `glow-border` halo, not a gradient fill.
+ * The primary action carries the same cyan → blue → violet signal used by
+ * the headline and operating-system visual, so the conversion point belongs
+ * to the composition instead of reading as a generic white button. The
+ * secondary action stays quiet and gains only a directional arrow on hover.
  */
 export function HeroCtas() {
   return (
-    <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row">
+    <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
       <Button
         size="lg"
-        className="glow-border h-11 w-full bg-white px-6 text-black transition-transform hover:bg-white/90 active:scale-[0.98] sm:w-auto"
+        className="group relative h-12 w-full overflow-hidden rounded-full border border-white/20 bg-[linear-gradient(110deg,#67E8F9_0%,#828FFF_52%,#A78BFA_100%)] px-7 font-semibold text-[#05060a] shadow-[0_16px_40px_-18px_rgba(130,143,255,0.9)] transition-[transform,filter,box-shadow] duration-300 hover:scale-[1.015] hover:brightness-110 hover:shadow-[0_20px_48px_-16px_rgba(130,143,255,0.95)] active:scale-[0.98] sm:w-auto"
         asChild
       >
         <Link
@@ -61,8 +61,8 @@ export function HeroCtas() {
       </Button>
       <Button
         size="lg"
-        variant="outline"
-        className="h-11 w-full border-white/[0.08] bg-white/2 px-6 text-muted-foreground transition-colors hover:bg-white/6 hover:text-foreground sm:w-auto"
+        variant="ghost"
+        className="group h-12 w-full rounded-full px-5 text-muted-foreground transition-colors hover:bg-white/[0.045] hover:text-foreground sm:w-auto"
         asChild
       >
         <Link
@@ -76,6 +76,7 @@ export function HeroCtas() {
           }
         >
           See What We&apos;ve Built
+          <ArrowRight className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-1" />
         </Link>
       </Button>
     </div>
