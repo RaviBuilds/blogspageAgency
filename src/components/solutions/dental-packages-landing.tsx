@@ -1215,7 +1215,7 @@ export function DentalPackagesLanding({
             variants={staggerParent}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: true, amount: 0.05 }}
             className="mt-12 grid items-start gap-5 lg:grid-cols-3"
           >
             {FEATURED_PLANS.map((plan) => {

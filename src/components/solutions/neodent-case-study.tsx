@@ -118,7 +118,7 @@ export function NeodentCaseStudy() {
         variants={reveal}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: "-100px" }}
+        viewport={{ once: true, amount: 0.05 }}
         className="mt-10"
       >
         <div className="relative overflow-hidden rounded-md border border-border bg-card p-8 lg:p-10">

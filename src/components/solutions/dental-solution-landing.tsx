@@ -310,7 +310,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
             <h2 id={headingIds["From single-chair clinics to multi-specialty dental hospitals."]} className="mt-3 text-3xl font-semibold tracking-tight">From single-chair clinics to multi-specialty dental hospitals.</h2>
             <p className="mt-4 max-w-3xl text-muted-foreground">The same system scales from a dentist&apos;s first website to a hospital&apos;s full digital presence. What changes is the architecture: how many treatment pages, how many doctors, how many locations, and how much of the front desk runs itself.</p>
           </FadeUp>
-          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-12 grid gap-4 lg:grid-cols-3">
+          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} className="mt-12 grid gap-4 lg:grid-cols-3">
             {WHO_THIS_IS_FOR.map((card) => { const Icon = card.icon; return (
               <motion.div key={card.title} variants={staggerChild} className="flex flex-col rounded-md border border-border bg-card p-6">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border bg-primary/10"><Icon className="size-5 text-primary" /></span>
@@ -344,7 +344,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
             <p className="text-sm font-medium text-primary">The Transformation</p>
             <h2 id={headingIds["From invisible to fully booked."]} className="mt-3 text-3xl font-semibold tracking-tight">From invisible to fully booked.</h2>
           </FadeUp>
-          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="mt-12 grid gap-5 lg:grid-cols-2">
+          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} className="mt-12 grid gap-5 lg:grid-cols-2">
             <motion.div variants={staggerChild} className="relative overflow-hidden rounded-md border border-border bg-card p-8">
               <div className="relative">
                 <div className="flex size-11 items-center justify-center rounded-md border border-red-500/20 bg-red-500/10"><XCircle className="size-5 text-red-400" /></div>
@@ -374,7 +374,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
             <h2 id={headingIds["Everything a premium dental clinic needs online."]} className="mt-3 text-3xl font-semibold tracking-tight">Everything a premium dental clinic needs online.</h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">A complete digital presence built for one purpose: turning local searchers into booked appointments.</p>
           </FadeUp>
-          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {BENEFITS.map((b) => { const Icon = b.icon; return (
               <motion.div key={b.title} variants={staggerChild} className="flex flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-border-strong hover:bg-accent">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border bg-primary/10"><Icon className="size-5 text-primary" /></span>
@@ -468,7 +468,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
             <h2 id={headingIds["Packages that fit your clinic and your budget."]} className="mt-3 text-3xl font-semibold tracking-tight">Packages that fit your clinic and your budget.</h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">Four packages, from a premium storytelling landing page to a fully automated AI practice. Here are the three clinics most often start with.</p>
           </FadeUp>
-          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-12 grid items-start gap-4 lg:grid-cols-3">
+          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} className="mt-12 grid items-start gap-4 lg:grid-cols-3">
             {PACKAGE_TEASERS.map((pkg) => (
               <motion.div key={pkg.name} variants={staggerChild} className={`flex h-full flex-col rounded-md border p-6 transition-colors ${pkg.popular ? "border-primary/40 bg-primary/[0.04]" : "border-border bg-card hover:border-border-strong"}`}>
                 {pkg.popular && (<span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"><Sparkles className="size-3" />Most popular</span>)}
@@ -505,7 +505,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
       {faq.length > 0 && (
         <section className="border-t border-border-subtle py-20 lg:py-24">
           <div className="mx-auto max-w-3xl px-6 lg:px-8">
-            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}>
+            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }}>
               <h2 id={headingIds["Questions dental clinics ask before starting."]} className="text-3xl font-semibold tracking-tight">Questions dental clinics ask before starting.</h2>
               <div className="mt-8">{faq.map((item, i) => (<FaqItem key={i} item={item} defaultOpen={i === 0} />))}</div>
             </motion.div>
@@ -517,7 +517,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
       {relatedPosts.length > 0 && (
         <section className="border-t border-border-subtle py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}>
+            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }}>
               <h2 id={headingIds["Related reading"]} className="text-3xl font-semibold tracking-tight">Related reading</h2>
               <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {relatedPosts.map((post) => (<li key={post._id}><Link href={`/blogs/${post.slug}`} className="group flex h-full flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-border-strong"><p className="text-xs text-muted-foreground">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : null}</p><h3 className="mt-2 font-medium tracking-tight transition-colors group-hover:text-primary">{post.title}</h3></Link></li>))}

@@ -38,7 +38,7 @@ import { EASE_STUDIO, RISE_TIGHT } from "@/lib/motion";
  *
  * ```tsx
  * initial={shouldReduceMotion ? "show" : "hidden"}
- * whileInView="show"
+ * viewport-triggered animation label="show"
  * ```
  *
  * `useReducedMotion()` returns `false` on the server, so `initial` resolved to

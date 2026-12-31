@@ -25,7 +25,7 @@ export function FadeUp({ children, delay = 0, className }: FadeUpProps) {
       className={className}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.6, delay, ease: EASE_STUDIO }}
     >
       {children}
