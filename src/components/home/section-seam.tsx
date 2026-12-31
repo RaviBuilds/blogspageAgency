@@ -39,14 +39,14 @@ import { cn } from "@/lib/utils";
 /**
  * The homepage's three section surfaces, as literal tones.
  *
- * Mirrors `globals.css`: `page` / `subtle` are the light `--background` and
- * `--background-subtle`; `island` is the dark-scope `--background` shared by
- * the Real Work and Supporting Work sections.
+ * Mirrors the Warm Gallery Studio tokens in `globals.css`: `page` is paper
+ * (`--background`), `subtle` is stone, `island` is the obsidian dark canvas
+ * shared by the Real Work and Supporting Work sections.
  */
 export const SEAM_SURFACE = {
-  page: "#F7F8FA",
-  subtle: "#EDF1F6",
-  island: "#0B0E14",
+  page: "#F5F2EB",
+  subtle: "#EAE5DA",
+  island: "#0F1011",
 } as const;
 
 export type SeamSurface = keyof typeof SEAM_SURFACE;

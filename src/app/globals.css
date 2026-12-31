@@ -452,8 +452,9 @@
  * are pinned to the dark canvas palette (#0F1011 / #F3EFE6 / #A39E93) so the
  * hero stays dark regardless of any ancestor scope. The rules are unlayered
  * on purpose: unlayered declarations outrank layered ones, and
- * `.dark .hero-island` (0,2,0) beats `.dark` (0,1,0).
+ * `.dark.hero-island` (0,2,0, same element) and `.dark .hero-island` (descendant) beat `.dark` (0,1,0).
  */
+.dark.hero-island,
 .dark .hero-island {
   --background: #0F1011;
   --foreground: #F3EFE6;
@@ -466,6 +467,7 @@
 }
 
 /* Hero text-gradient pins to a flat paper tone on the dark canvas. */
+.dark.hero-island .text-gradient,
 .dark .hero-island .text-gradient {
   background-image: linear-gradient(90deg, #F3EFE6 0%, #F3EFE6 100%);
 }

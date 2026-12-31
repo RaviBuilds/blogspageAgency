@@ -55,9 +55,9 @@ export const revalidate = 300;
  * `contact-form.tsx`; only the order around it moved.
  *
  * Protected contracts honoured here: the `webSiteNode` JSON-LD stays rendered
- * on this page; every section keeps its anchor id; ComparisonSection is
- * retired from the composition (zero inbound `#comparison` links verified at
- * plan time; the file stays in the repo, deprecated, not deleted).
+ * on this page; every section keeps its anchor id; the unreferenced
+ * ComparisonSection and BusinessOutcomes files were removed in the visual
+ * overhaul (zero inbound `#comparison` links verified at plan time).
  */
 export default function HomePage() {
   return (
