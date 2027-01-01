@@ -80,7 +80,7 @@ const CHAIN_ICONS = {
 /** The website artefact: a small browser window with a clean business page. */
 function WebsiteArtefact() {
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card">
+    <div className="overflow-hidden rounded-md border border-border bg-card">
       <MockNav accent={BLUE} />
       <div className="flex gap-3 px-3 pb-3.5 pt-1">
         <span className="flex flex-[3] flex-col gap-1.5">
@@ -109,9 +109,9 @@ function WebsiteArtefact() {
 /** The local result artefact: a local pack row plus a business profile panel. */
 function LocalResultArtefact() {
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card p-3">
+    <div className="overflow-hidden rounded-md border border-border bg-card p-3">
       <span className="flex h-6 items-center gap-2 rounded-full border border-border bg-background-subtle px-2.5">
-        <Search className="size-2.5 text-text-disabled" aria-hidden />
+        <Search className="size-2.5 text-muted-foreground" aria-hidden />
         <Line w="w-1/2" h="h-1.5" tone="muted" />
       </span>
 
@@ -150,7 +150,7 @@ function LocalResultArtefact() {
           <span
             className="h-6 w-full rounded"
             style={{
-              background: `linear-gradient(120deg, ${alpha(CYAN, 0.2)}, ${alpha(BLUE, 0.1)})`,
+              background: "none",
             }}
           />
           <Line w="w-3/4" h="h-1.5" tone="strong" />
@@ -170,7 +170,7 @@ function LocalResultArtefact() {
 /** A small caption above an artefact, so the artwork is not unattributed. */
 function ArtefactCaption({ children }: { children: string }) {
   return (
-    <span className="block text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-text-disabled">
+    <span className="block text-[0.6875rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
       {children}
     </span>
   );

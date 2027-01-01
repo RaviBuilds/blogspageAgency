@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { CAPABILITY_MEDIA, OFFICE_MEDIA } from "@/lib/studio-media";
 
 import { WEB_DESIGN_INDUSTRY_ROUTER } from "@/lib/web-design-data";
 import { INDUSTRY_GOAL } from "@/lib/web-design-plain-language";
@@ -7,8 +9,7 @@ import { industryVisual } from "@/lib/web-design-visual-system";
 import { TYPE_MICRO } from "@/lib/brand-type";
 import { ScrollReveal } from "@/components/home/scroll-reveal";
 
-import { BrowserChrome, alpha } from "./visuals/frames";
-import { SiteMock } from "./visuals/site-mock";
+import { alpha } from "./visuals/frames";
 import { SectionHeading } from "./visuals/section-shell";
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -94,6 +95,19 @@ function GoalBeats({
   );
 }
 
+const ARCHETYPE_PLATE = {
+  clinical: OFFICE_MEDIA["Dental clinic"],
+  athletic: OFFICE_MEDIA.Gym,
+  learning: OFFICE_MEDIA.School,
+  corporate: OFFICE_MEDIA["Professional office"],
+  hospitality: OFFICE_MEDIA.physical,
+  storefront: CAPABILITY_MEDIA["brand-digital-presence"],
+  care: OFFICE_MEDIA["Dental clinic"],
+  commerce: CAPABILITY_MEDIA["brand-digital-presence"],
+  dashboard: CAPABILITY_MEDIA["applications-software"],
+  editorial: OFFICE_MEDIA.digital,
+} as const;
+
 export function IndustryShowcaseSection() {
   const { eyebrow, h2, lead, supportingCopy, industries } =
     WEB_DESIGN_INDUSTRY_ROUTER;
@@ -122,31 +136,17 @@ export function IndustryShowcaseSection() {
               <ScrollReveal key={item.id} delay={(index % 3) * 0.05}>
                 <Link
                   href={item.route}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card outline-none transition-all duration-300 hover:-translate-y-1 hover:border-border-strong hover:shadow-[0_28px_60px_-40px_rgb(14_21_36/0.45)] focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                  className="group relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-card outline-none transition-all duration-300 hover:-translate-y-1 hover:border-border-strong focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                   {/* THE PREVIEW. Fixed aspect so the ten tiles align, with the
                       accent wash behind the frame giving each vertical its own
                       light before the frame is even read. */}
-                  <div
-                    aria-hidden
-                    className="relative overflow-hidden border-b border-border-subtle p-4 pb-0"
-                    style={{ backgroundColor: visual.wash }}
-                  >
-                    <div
-                      className="overflow-hidden rounded-t-lg border border-b-0 border-border bg-card shadow-[0_14px_30px_-22px_rgb(14_21_36/0.5)] transition-transform duration-500 group-hover:-translate-y-0.5"
-                      style={{
-                        borderColor: alpha(visual.accent, 0.18),
-                      }}
-                    >
-                      <BrowserChrome tone={visual.inked ? "ink" : "paper"} />
-                      <div className="h-[132px] sm:h-[146px]">
-                        <SiteMock
-                          archetype={visual.archetype}
-                          accent={visual.accent}
-                        />
-                      </div>
-                    </div>
-                  </div>
+                  <EditorialMedia
+                    asset={ARCHETYPE_PLATE[visual.archetype as keyof typeof ARCHETYPE_PLATE] ?? ARCHETYPE_PLATE.corporate}
+                    alt={`${item.name} editorial environment`}
+                    className="aspect-[16/10] border-b border-border"
+                    mediaClassName="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
 
                   {/* THE COPY. */}
                   <div className="flex flex-1 flex-col p-6">

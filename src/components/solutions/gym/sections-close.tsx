@@ -86,9 +86,7 @@ export function ProcessSection({ hid }: { hid: HeadingId }) {
           <ol className="relative grid gap-10 md:grid-cols-4 md:gap-8">
             {PROCESS_STEPS.map((step, i) => (
               <li key={step.index} className="gym-rise relative" style={d(i * 140)}>
-                <span className="relative inline-flex bg-[#f7f8fa] pr-4 font-mono text-[2.75rem] font-medium leading-none tabular-nums tracking-tight text-primary">
-                  {step.index}
-                </span>
+                <span aria-hidden className="relative inline-flex size-3 rounded-full bg-primary ring-8 ring-[#F5F2EB]" />
                 <h3 className="mt-5 text-xl font-semibold tracking-tight">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.text}</p>
                 {i === 0 ? (
@@ -129,7 +127,6 @@ export function ProcessSection({ hid }: { hid: HeadingId }) {
 export function FinalCtaSection({ hid }: { hid: HeadingId }) {
   return (
     <GymSection id={FINAL_CTA_ID} rhythm="chapter" className="scroll-mt-10 overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 -z-0 size-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(94,106,210,0.22),transparent_62%)] blur-2xl" />
       <div className="relative grid items-center gap-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
         <ScrollReveal>
           <Kicker className="text-foreground/60">Your gym, your members, your goals</Kicker>
@@ -160,13 +157,13 @@ export function FinalCtaSection({ hid }: { hid: HeadingId }) {
         </ScrollReveal>
 
         <ScrollReveal delay={0.1}>
-          <div aria-hidden className="mx-auto max-w-sm overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0b141a] shadow-[0_50px_120px_-40px_rgba(0,0,0,0.95)]">
+          <div aria-hidden className="mx-auto max-w-sm overflow-hidden rounded-md border border-white/10 bg-[#0b141a]">
             <WhatsAppHeader title="BLOGSPAGE" subtitle="WhatsApp" />
             <div className="flex flex-col gap-2 p-4">
               <Bubble from="member">{GYM_QUOTE_MESSAGE}</Bubble>
             </div>
           </div>
-          <p aria-hidden className="mt-4 text-center font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/45">
+          <p aria-hidden className="mt-4 text-center font-mono text-xs uppercase tracking-[0.2em] text-foreground/60">
             Your first message, already written
           </p>
         </ScrollReveal>

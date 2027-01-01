@@ -54,8 +54,7 @@ export function GymSolutionLanding({ cityLabel, breadcrumb, faq = [], headingIds
   const hid = (text: string) => headingIds[text];
 
   return (
-    <div className="dark relative overflow-x-clip bg-[#050505]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[720px] bg-[radial-gradient(ellipse_60%_50%_at_70%_20%,rgba(94,106,210,0.16),transparent_70%)]" />
+    <div className="dark relative overflow-x-clip bg-[#0F1011]">
 
       {breadcrumb}
 
@@ -70,7 +69,7 @@ export function GymSolutionLanding({ cityLabel, breadcrumb, faq = [], headingIds
 
             <h1 className="max-w-[15ch] text-[clamp(2.6rem,6.4vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.03em] text-balance xl:max-w-none">
               Before they walk into your gym,{" "}
-              <span className="text-gradient">they&apos;ve already started evaluating it.</span>
+              <span className="serif-em">they&apos;ve already started evaluating it.</span>
             </h1>
 
             <p className="mt-8 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">

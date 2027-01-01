@@ -1,174 +1,59 @@
 "use client";
 
 import Link from "next/link";
-import { motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 import { trackEvent } from "@/lib/analytics";
 import { FINAL_CTA } from "@/lib/homepage-data";
-import {
-  BRAND_TEXT_GRADIENT,
-  TYPE_DISPLAY,
-  TYPE_LEAD,
-  TYPE_META,
-  TYPE_MICRO_LABEL,
-} from "@/lib/brand-type";
-import { RHYTHM_CHAPTER } from "@/lib/section-rhythm";
-import { RISE_DISPLAY, SPRING, STAGGER_COPY } from "@/lib/motion";
-import { useStaggerReveal } from "@/components/home/scroll-reveal";
-import { cn } from "@/lib/utils";
+import { MaskedLine, Rise, Rule } from "@/components/home/studio-motion";
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   MOVEMENT 7 — Final conversion (Blueprint §20)
+/* MOVEMENT 7: Final conversion (Blueprint §20). Linen surface.
 
    "Tell us where you want your business to go." with four understandable
-   starting paths. Replaces the marquee + magnetic-button section: the
-   perpetual marquee animation is retired (motion rules) and the old
-   "scale without headcount / deploy your AI system" voice is replaced by
-   the business-owner narrative.
+   starting paths, set as dramatic full-width typographic rows. On hover or
+   keyboard focus an ink highlight sweeps across the row from the left
+   (transform only) and the arrow rolls out and back in. The rows keep their
+   click behavior: each is a real link to `#contact?need=<need>`, which
+   `ConversationExperience` parses out of the hash, and fires the same
+   `contact_cta_click` event.
 
-   Each choice navigates to the conversation section carrying its context
-   (`#contact?need=…`), which the ConversationExperience parses out of the
-   hash. Nobody is forced into the chat; every path is a real link.
+   The page ends on linen rather than going dark: the footer directly below is
+   already a dark island, and a dark ending here would merge into it. */
 
-   ## The closing frame
-
-   This is the last thing on the page, and it used to be a centered `max-w-4xl`
-   block above a 2×2 of rounded cards — visually indistinguishable from the nine
-   other card sections above it. The page's closing argument read as one more
-   conversion component, so the page didn't end so much as stop.
-
-   It is now composed as the page's second bookend, deliberately mirroring the
-   Manifesto:
-
-   - `TYPE_DISPLAY`, the tier used in exactly these two places.
-   - The same left-inset 12-column field and the same opening accent hairline,
-     so the beginning and the end of the argument are recognisably one gesture.
-   - `RHYTHM_CHAPTER`, the widest spacing on the page.
-   - The four paths as hairline-ruled rows rather than cards, because a card
-     grid is the language the rest of the page already exhausted.
-
-   The section stays on `background-subtle` rather than going dark: the Footer
-   directly below it is already a `.dark` surface, so a dark ending here would
-   merge the closing statement into the footer chrome and lose the boundary
-   entirely. The light surface plus the rising brand-blue field is what makes
-   the dark footer read as *after* the page rather than part of it.
-   ───────────────────────────────────────────────────────────────────────────── */
-
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: STAGGER_COPY } },
-};
-
-/* `hidden` is instant: it arms after hydration (see `useStaggerReveal`), so a
-   timed hidden transition would animate *away* from the painted server
-   composition. Only `show` carries the spring. */
-/* RISE_DISPLAY: this section and the Manifesto are the page's two DISPLAY-scale
-   moments, and at that type size the default 24px rise is nearly imperceptible.
-   The longer travel is what gives the closing statement a real arrival. */
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: RISE_DISPLAY, transition: { duration: 0 } },
-  show: { opacity: 1, y: 0, transition: SPRING },
-};
-
-/**
- * Section heading treatment — parity with the other homepage sections: the
- * neutral headline stays neutral; the meaningful final phrase carries the
- * restrained brand text sweep. No data change — the phrase is sliced from
- * the existing `FINAL_CTA.heading` string, with a safe whole-heading fallback.
- */
 const HEADING_TEXT = FINAL_CTA.heading;
 const HEADING_ACCENT = "your business to go.";
-const HEADING_MAIN = HEADING_TEXT.endsWith(HEADING_ACCENT)
+const HAS_ACCENT = HEADING_TEXT.endsWith(HEADING_ACCENT);
+const HEADING_MAIN = HAS_ACCENT
   ? HEADING_TEXT.slice(0, HEADING_TEXT.length - HEADING_ACCENT.length)
-  : "";
+  : HEADING_TEXT;
 
 export function FinalCTA() {
-  /* SSR-safe reveal gate — the prerendered HTML carries the settled, readable
-     composition; the hidden state arms only after hydration. */
-  const reveal = useStaggerReveal();
-
   return (
-    <section
-      className={cn(
-        "relative overflow-hidden border-t border-border-subtle bg-background-subtle",
-        RHYTHM_CHAPTER,
-      )}
-    >
-      {/* Closing light. One soft field rising from the bottom of the page, in
-          the brand's own blue-violet, so the last frame has a source of light
-          instead of being flat paper. Static, decorative, aria-hidden. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[32rem]"
-        style={{
-          background:
-            "radial-gradient(60% 100% at 50% 118%, rgba(67, 83, 201, 0.09), transparent 72%), radial-gradient(40% 80% at 72% 108%, rgba(124, 58, 237, 0.06), transparent 74%)",
-        }}
-      />
+    <section className="relative overflow-hidden bg-linen">
+      <Rule className="bg-foreground/20" />
+      <div className="mx-auto max-w-7xl px-6 pb-24 pt-24 lg:px-8 lg:pb-36 lg:pt-40">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+          {FINAL_CTA.eyebrow}
+        </p>
+        <h2 className="mt-8 max-w-[18ch] text-[clamp(3rem,8.4vw,8rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
+          <MaskedLine>{HEADING_MAIN}</MaskedLine>
+          {HAS_ACCENT ? (
+            <MaskedLine delay={0.1}>
+              <em>{HEADING_ACCENT}</em>
+            </MaskedLine>
+          ) : null}
+        </h2>
+        <Rise delay={0.1}>
+          <p className="body-copy mt-10 max-w-xl text-muted-foreground">
+            {FINAL_CTA.sub}
+          </p>
+        </Rise>
 
-      <motion.div
-        variants={container}
-        {...reveal}
-        className="relative z-10 mx-auto max-w-6xl px-6 lg:px-8"
-      >
-        {/* The statement. Left-aligned and inset one column, mirroring the
-            manifesto's composition so the page's two bookends are visibly the
-            same gesture — the argument opened here and closes here. */}
-        <div className="lg:grid lg:grid-cols-12">
-          <div className="lg:col-span-11 lg:col-start-2">
-            <motion.span
-              variants={fadeUp}
-              aria-hidden
-              className="block h-px w-16 bg-gradient-to-r from-primary/70 to-transparent"
-            />
-
-            <motion.p variants={fadeUp} className={`mt-10 ${TYPE_MICRO_LABEL}`}>
-              {FINAL_CTA.eyebrow}
-            </motion.p>
-
-            {/* DISPLAY tier — the page's closing argument, and one of only two
-                uses on the page (the other is the manifesto). */}
-            <motion.h2
-              variants={fadeUp}
-              className={`mt-6 max-w-[20ch] ${TYPE_DISPLAY}`}
-            >
-              {HEADING_MAIN || FINAL_CTA.heading}
-              {HEADING_MAIN && (
-                <span style={BRAND_TEXT_GRADIENT}>{HEADING_ACCENT}</span>
-              )}
-            </motion.h2>
-
-            <motion.p
-              variants={fadeUp}
-              className={`mt-10 max-w-xl ${TYPE_LEAD}`}
-            >
-              {FINAL_CTA.sub}
-            </motion.p>
-          </div>
-        </div>
-
-        {/*
-          The four paths as a ruled register, not a card grid.
-
-          These were four `rounded-xl` bordered cards in a 2×2 — the exact
-          component language the page had already spent on services, pathways,
-          industries, benefits and the work archive. Reusing it for the final
-          gesture made the ending read as one more UI block to evaluate.
-
-          A ruled list reads as a set of choices instead: hairline-separated
-          rows, the label carrying each row at a real size, the arrow as the
-          only affordance. It also scales honestly to a phone, where a 2×2 grid
-          of cards collapses into four stacked boxes anyway.
-        */}
-        <div className="mt-20 lg:grid lg:grid-cols-12">
-          <ul className="border-t border-border lg:col-span-10 lg:col-start-3">
+        {/* The four paths: oversized rows, ink sweep on hover. */}
+        <Rise className="mt-20 lg:mt-28" delay={0.1}>
+          <ul className="border-t border-foreground">
             {FINAL_CTA.choices.map((choice) => (
-              <motion.li
-                key={choice.need}
-                variants={fadeUp}
-                className="border-b border-border"
-              >
+              <li key={choice.need} className="border-b border-border-strong">
                 <Link
                   href={`#contact?need=${choice.need}`}
                   onClick={() =>
@@ -178,30 +63,37 @@ export function FinalCTA() {
                       destination: `#contact?need=${choice.need}`,
                     })
                   }
-                  className="group flex items-center justify-between gap-6 py-6 transition-colors duration-300 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="focus-ring group relative flex items-center gap-6 overflow-hidden px-2 py-8 transition-colors duration-500 ease-out sm:gap-10 sm:px-6 lg:py-12"
                 >
-                  <span className="text-xl font-semibold tracking-tight text-foreground transition-colors duration-300 group-hover:text-primary sm:text-2xl">
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 origin-left scale-x-0 bg-foreground transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+                  />
+                  <span className="relative z-10 flex-1 text-[clamp(1.75rem,4.8vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-foreground transition-[color,transform] duration-500 ease-out group-hover:translate-x-2 group-hover:text-background group-focus-visible:translate-x-2 group-focus-visible:text-background motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
                     {choice.label}
                   </span>
-                  <ArrowRight className="size-5 shrink-0 text-text-subtle transition-transform duration-300 group-hover:translate-x-1.5 group-hover:text-primary" />
+                  {/* Directional arrow: rolls out to the right while a second
+                      one arrives from the left. */}
+                  <span
+                    aria-hidden
+                    className="relative z-10 block size-8 shrink-0 overflow-hidden text-foreground transition-colors duration-500 group-hover:text-background group-focus-visible:text-background sm:size-12"
+                  >
+                    <ArrowRight className="absolute inset-0 size-full transition-transform duration-500 ease-out group-hover:translate-x-full group-focus-visible:translate-x-full motion-reduce:transition-none" />
+                    <ArrowRight className="absolute inset-0 size-full -translate-x-full transition-transform duration-500 ease-out group-hover:translate-x-0 group-focus-visible:translate-x-0 motion-reduce:transition-none" />
+                  </span>
                 </Link>
-              </motion.li>
+              </li>
             ))}
           </ul>
-        </div>
+        </Rise>
 
-        {/* The footnote, set as metadata rather than another paragraph. This is
-            the last text on the page before the footer; it should read as a
-            closing note, not a final pitch. */}
-        <div className="mt-12 lg:grid lg:grid-cols-12">
-          <motion.p
-            variants={fadeUp}
-            className={`max-w-sm lg:col-span-10 lg:col-start-3 ${TYPE_META}`}
-          >
+        {/* The footnote, set as metadata: the last text before the footer. */}
+        <Rise delay={0.1}>
+          <p className="mt-12 max-w-sm font-mono text-xs uppercase leading-relaxed tracking-[0.1em] text-muted-foreground">
             {FINAL_CTA.footnote}
-          </motion.p>
-        </div>
-      </motion.div>
+          </p>
+        </Rise>
+      </div>
     </section>
   );
 }

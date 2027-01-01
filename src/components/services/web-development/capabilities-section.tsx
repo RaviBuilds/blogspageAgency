@@ -51,7 +51,7 @@ export function CapabilitiesSection() {
         </ScrollReveal>
 
         <ScrollReveal delay={0.06}>
-          <div className="mt-14 overflow-hidden rounded-2xl border border-border-subtle bg-card">
+          <div className="mt-14 overflow-hidden rounded-md border border-border-subtle bg-card">
             <div className="grid divide-y divide-border-subtle lg:grid-cols-5 lg:divide-x lg:divide-y-0">
               {groups.map((group, i) => {
                 const accentKey = CAPABILITY_GROUP_ACCENT[group.id] ?? "blue";
@@ -69,10 +69,10 @@ export function CapabilitiesSection() {
                     <h3 className="flex items-baseline gap-2 text-sm font-semibold uppercase tracking-[0.12em]">
                       <span
                         aria-hidden
-                        className="text-[0.625rem] font-medium tabular-nums"
+                        className="text-xs font-medium tabular-nums"
                         style={{ color: alpha(accent, 0.65) }}
                       >
-                        {String(i + 1).padStart(2, "0")}
+                        •
                       </span>
                       <span style={{ color: accent }}>{group.title}</span>
                     </h3>
@@ -89,7 +89,7 @@ export function CapabilitiesSection() {
                     </ul>
 
                     {group.note ? (
-                      <p className="mt-5 border-t border-border-subtle pt-3 text-xs leading-relaxed text-text-disabled">
+                      <p className="mt-5 border-t border-border-subtle pt-3 text-xs leading-relaxed text-muted-foreground">
                         {group.note}
                       </p>
                     ) : null}
@@ -102,7 +102,7 @@ export function CapabilitiesSection() {
 
         {/* ── ONE CONTEXTUAL HAND-OFF ─────────────────────────────────────── */}
         <ScrollReveal delay={0.1}>
-          <p className="mt-8 max-w-2xl border-l-2 border-accent-violet/40 pl-5 text-sm leading-relaxed text-text-subtle">
+          <p className="mt-8 max-w-2xl border-l-2 border-primary/40 pl-5 text-sm leading-relaxed text-text-subtle">
             {aiLinkContext}{" "}
             <Link
               href={aiLinkRoute}

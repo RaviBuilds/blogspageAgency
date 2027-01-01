@@ -41,10 +41,10 @@ export function GrowSection({ hid }: { hid: HeadingId }) {
         <ol className="relative mt-10 grid gap-3 lg:mt-0 lg:grid-cols-5 lg:items-start">
           {/* day one | later divider */}
           <span aria-hidden className="absolute -bottom-4 top-0 left-[40%] hidden border-l border-dashed border-white/25 lg:block" />
-          <span aria-hidden className="absolute -bottom-10 left-[40%] hidden -translate-x-[calc(100%+0.75rem)] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-primary lg:block">
+          <span aria-hidden className="absolute -bottom-10 left-[40%] hidden -translate-x-[calc(100%+0.75rem)] font-mono text-xs uppercase tracking-[0.2em] text-primary lg:block">
             Day one
           </span>
-          <span aria-hidden className="absolute -bottom-10 left-[40%] hidden translate-x-3 font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/45 lg:block">
+          <span aria-hidden className="absolute -bottom-10 left-[40%] hidden translate-x-3 font-mono text-xs uppercase tracking-[0.2em] text-foreground/60 lg:block">
             When you&apos;re ready
           </span>
 
@@ -54,18 +54,18 @@ export function GrowSection({ hid }: { hid: HeadingId }) {
               <li
                 key={step.phase}
                 className={cn(
-                  "gym-rise relative flex flex-col rounded-2xl border p-5",
+                  "gym-rise relative flex flex-col rounded-md border p-5",
                   RISE[i],
-                  now ? "border-primary/45 bg-[#121530]" : "border-dashed border-white/20 bg-[#0b0e14]",
+                  now ? "border-primary/45 bg-[#121530]" : "border-dashed border-white/20 bg-[#0F1011]",
                 )}
                 style={d(i * 150)}
               >
                 <div className="flex flex-col items-start gap-2.5">
-                  <span className={cn("whitespace-nowrap font-mono text-[0.6875rem] uppercase tracking-[0.2em]", now ? "text-primary" : "text-foreground/50")}>
-                    {String(i + 1).padStart(2, "0")} · {step.phase}
+                  <span className={cn("whitespace-nowrap font-mono text-xs uppercase tracking-[0.2em]", now ? "text-primary" : "text-foreground/60")}>
+                    {step.phase}
                   </span>
                   {i === 0 ? (
-                    <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.1em] text-black">
+                    <span className="whitespace-nowrap rounded-full bg-white px-2.5 py-0.5 text-xs font-semibold uppercase tracking-[0.1em] text-black">
                       Start here
                     </span>
                   ) : !now ? (

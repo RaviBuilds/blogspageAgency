@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
        */
       {
         source:
-          "/:slug((?!blogs|studio|solutions|contact|privacy|terms|api|_next|favicon\\.ico|robots\\.txt|sitemap\\.xml|about|services|og|llms\\.txt|services\\.json|feed\\.xml)(?!.*\\.(?:jpg|jpeg|png|gif|svg|webp|avif|ico|bmp|js|css|json|txt|xml|woff2?|ttf|otf|map|mp4|webm|pdf)$).+)",
+          "/:slug((?!blogs|studio|solutions|contact|privacy|terms|api|_next|favicon\\.ico|robots\\.txt|sitemap\\.xml|about|services|process|og|llms\\.txt|services\\.json|feed\\.xml)(?!.*\\.(?:jpg|jpeg|png|gif|svg|webp|avif|ico|bmp|js|css|json|txt|xml|woff2?|ttf|otf|map|mp4|webm|pdf)$).+)",
         destination: "/blogs/:slug",
         permanent: true,
       },

@@ -12,23 +12,17 @@ import {
   type PostCard,
 } from "@/sanity/lib/queries";
 import { portableTextToPlain } from "@/lib/blog";
-import { DESCRIPTION_MIN, buildMetadata, clampDescription } from "@/lib/seo";
+import { buildAuthorDescription } from "@/lib/author-description";
+import { PAGE_SIZE } from "@/lib/blog-constants";
+import { buildMetadata } from "@/lib/seo";
 import { personNode } from "@/lib/structured-data";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { JsonLd } from "@/components/seo/json-ld";
+import { BlogHeader } from "@/components/blogs/blog-header";
 import { PostListing } from "@/components/blogs/post-listing";
 import { Pagination } from "@/components/blogs/pagination";
 
 export const revalidate = 300; // Index-like route; updates more often than individual posts.
-
-// Matches PostListing's "at most 12 entries per page" contract, which
-// Requirement 7.6 requires for the author archive specifically ("at most 12
-// post entries per page"). Requirement 8.1's "at minimum the 20 most recent"
-// floor is satisfied across the paginated route family rather than on this
-// page alone: an author with more than 12 live posts reaches their 13th
-// through 20th most recent by following the crawlable page-2 link
-// `Pagination` renders below, not by raising this constant past 12.
-export const PAGE_SIZE = 12;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -59,34 +53,6 @@ async function getAuthorPosts(
   end: number,
 ): Promise<PostCard[]> {
   return client.fetch<PostCard[]>(AUTHOR_POSTS_QUERY, { slug, start, end });
-}
-
-/**
- * A meta description inside the 120-160 character window (Requirement 4.5).
- *
- * Preference order mirrors `resolveDescription` in `src/lib/blog.ts`: use the
- * author's own bio text when it is already long enough, otherwise fall back
- * to a generic sentence naming the author, then extend that generic sentence
- * with further generic text until `clampDescription` has enough length to
- * land inside the window. Never truncates to a placeholder — a persistently
- * short bio still produces a description at least `DESCRIPTION_MIN` long
- * because the fallback sentences are fixed, non-empty text.
- */
-export function buildAuthorDescription(author: AuthorProfile): string {
-  const name = author.name ?? "This author";
-  const bioText = portableTextToPlain(author.bio);
-
-  if (bioText.length >= DESCRIPTION_MIN) {
-    return clampDescription(bioText);
-  }
-
-  const base = `${name}${author.jobTitle ? `, ${author.jobTitle},` : ""} writes on the Blogspage journal covering AI automation, engineering, and product delivery.`;
-  if (base.length >= DESCRIPTION_MIN) {
-    return clampDescription(base);
-  }
-
-  const extended = `${base} Explore their published articles on the Blogspage journal for practical, production-grade engineering and AI automation insights.`;
-  return clampDescription(extended);
 }
 
 export async function generateStaticParams() {
@@ -140,8 +106,8 @@ export default async function AuthorProfilePage({ params }: Props) {
     <>
       <JsonLd nodes={[person]} />
 
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
+      <BlogHeader
+        breadcrumb={
           <Breadcrumb
             trail={[
               { name: "Blog", path: "/blogs" },
@@ -151,23 +117,20 @@ export default async function AuthorProfilePage({ params }: Props) {
               },
             ]}
           />
-          <h1 className="mt-6 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            {author.name ?? "Author"}
-          </h1>
-          {author.jobTitle ? (
-            <p className="mt-3 text-lg text-muted-foreground">
-              {author.jobTitle}
-            </p>
-          ) : null}
-          {author.bio ? (
-            <div className="prose prose-invert mt-6 max-w-2xl">
-              <PortableText value={author.bio} />
-            </div>
-          ) : null}
-        </div>
-      </section>
+        }
+        title={author.name ?? "Author"}
+        description={
+          author.jobTitle ? <p>{author.jobTitle}</p> : undefined
+        }
+      >
+        {author.bio ? (
+          <div className="prose max-w-[65ch] prose-p:text-ink-2">
+            <PortableText value={author.bio} />
+          </div>
+        ) : null}
+      </BlogHeader>
 
-      <section className="mx-auto max-w-6xl bg-background px-6 py-16 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-6xl bg-background px-6 py-12 lg:px-8 lg:py-20">
         <PostListing posts={posts} />
         <Pagination
           currentPage={1}

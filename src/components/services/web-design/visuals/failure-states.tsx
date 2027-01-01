@@ -49,7 +49,7 @@ function CrossedPlaceholder({ className }: { className?: string }) {
  */
 export function TemplateFailure() {
   return (
-    <div className="relative overflow-hidden rounded-lg border border-border bg-card p-3">
+    <div className="relative overflow-hidden rounded-md border border-border bg-card p-3">
       {/* Nav that could belong to anyone. */}
       <div className="flex items-center gap-2 border-b border-border-subtle pb-2.5">
         <CrossedPlaceholder className="size-4" />
@@ -102,7 +102,7 @@ export function TemplateFailure() {
  */
 export function InvisibleFailure() {
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card p-3">
+    <div className="overflow-hidden rounded-md border border-border bg-card p-3">
       {/* Search rail. */}
       <span className="flex h-6 items-center gap-2 rounded-full border border-border bg-background-subtle px-2.5">
         <span className="size-2 rounded-full bg-border-strong" />
@@ -114,7 +114,7 @@ export function InvisibleFailure() {
         className="relative mt-2.5 h-14 overflow-hidden rounded border border-border-subtle"
         style={{
           background:
-            "linear-gradient(120deg, #EDF1F6 0%, #F7F8FA 50%, #EDF1F6 100%)",
+            "#EAE5DA",
         }}
       >
         {/* Abstract street lines. */}
@@ -129,7 +129,7 @@ export function InvisibleFailure() {
           <span
             key={i}
             className="absolute size-2 rounded-full ring-2 ring-white"
-            style={{ ...pos, backgroundColor: "#0E7490" }}
+            style={{ ...pos, backgroundColor: "#3F3D39" }}
           />
         ))}
         {/* The business: a hollow pin that never resolved. */}
@@ -181,7 +181,7 @@ export function InvisibleFailure() {
 export function FrictionFailure() {
   return (
     <div className="flex items-start justify-center">
-      <div className="relative w-[148px] overflow-hidden rounded-[1.4rem] border border-border bg-card p-2 shadow-sm">
+      <div className="relative w-[148px] overflow-hidden rounded-md border border-border bg-card p-2 shadow-sm">
         {/* Cluttered header: too many items, none prioritised. */}
         <div className="flex items-center justify-between">
           <Line w="w-8" h="h-1.5" tone="strong" />
@@ -230,7 +230,7 @@ export function FrictionFailure() {
           <span className="flex justify-end">
             <span
               className="rounded px-1.5 py-0.5 text-[0.5rem] font-medium"
-              style={{ color: "#5D6B7E", border: "1px solid #DDE3EC" }}
+              style={{ color: "#66625B", border: "1px solid #EAE5DA" }}
             >
               Contact
             </span>

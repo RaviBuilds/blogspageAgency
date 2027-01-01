@@ -11,26 +11,36 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { EASE_STUDIO } from "@/lib/motion";
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   MOTION — design system §5
+   MOTION: studio easing, short tweens (see DESIGN_SYSTEM.md)
    ───────────────────────────────────────────────────────────────────────────── */
-const SPRING = { type: "spring", stiffness: 100, damping: 20, mass: 1 } as const;
+const TWEEN = { duration: 0.5, ease: EASE_STUDIO } as const;
 
 const navLinks = [
   { href: "/", label: "Home" },
-  { href: "/#services", label: "Services" },
+  { href: "/services", label: "Services" },
   { href: "/solutions", label: "Solutions" },
-  { href: "/#process", label: "Process" },
+  { href: "/process", label: "Process" },
   { href: "/blogs", label: "Blogs" },
 ];
+
+function StartProjectLabel() {
+  return (
+    <>
+      <span className="btn-roll-label" data-label="Start a Project">
+        <span>Start a Project</span>
+      </span>
+      <ArrowRight className="btn-roll-arrow size-3.5" aria-hidden="true" />
+    </>
+  );
+}
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
-  // Presentational theme state for the pill: dark-glass over the hero (page
-  // top), light glass once the page has scrolled. Derived inside the existing
-  // scroll handler below — no additional listeners or observers.
+  // Hairline under the masthead appears once the page has scrolled.
   const [scrolled, setScrolled] = useState(false);
 
   // Track scroll direction
@@ -38,9 +48,7 @@ export function Navbar() {
   const lastScrollY = useRef(0);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    // Reuses the same 100px constant as the hide behaviour: the flip happens
-    // while the pill is hidden on down-scroll, so the boundary never flickers.
-    setScrolled(latest > 100);
+    setScrolled(latest > 8);
     const direction = latest > lastScrollY.current ? "down" : "up";
     // Only hide after scrolling past 100px, and only when going down
     if (direction === "down" && latest > 100) {
@@ -61,25 +69,21 @@ export function Navbar() {
     <motion.header
       initial={{ y: 0, opacity: 1 }}
       animate={{
-        y: hidden ? "-150%" : "0%",
+        y: hidden ? "-100%" : "0%",
         opacity: hidden ? 0 : 1,
       }}
-      transition={SPRING}
+      transition={TWEEN}
       className={cn(
-        "fixed left-1/2 top-4 z-50 w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2",
-        "rounded-full border border-border backdrop-blur-md shadow-2xl shadow-black/20",
-        "transition-colors duration-300",
-        // Over the hero the pill carries the `dark` scope itself, so every
-        // semantic class below resolves the approved dark palette; scrolled,
-        // the same classes resolve the approved light palette.
-        scrolled ? "bg-card/85" : "dark bg-background/70",
+        "fixed inset-x-0 top-0 z-50 border-b bg-background text-foreground",
+        "transition-[border-color] duration-500",
+        scrolled ? "border-border" : "border-transparent",
       )}
     >
-      <div className="flex h-14 items-center justify-between px-5">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
         {/* Brand */}
         <Link
           href="/"
-          className="flex items-center"
+          className="focus-ring flex min-h-11 items-center"
           aria-label="Blogspage — home"
           onClick={() => setOpen(false)}
         >
@@ -95,33 +99,30 @@ export function Navbar() {
             height={96}
             priority
             quality={90}
-            className="h-11 w-auto rounded-xl"
+            className="h-10 w-auto rounded-sm"
           />
         </Link>
 
-        {/* Desktop nav links — centered */}
-        <nav className="hidden items-center gap-0.5 md:flex">
+        {/* Desktop nav links */}
+        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors duration-200 hover:bg-accent hover:text-foreground"
+              className="focus-ring link-draw inline-flex min-h-11 items-center text-sm font-medium text-ink-2 transition-colors duration-300 hover:text-foreground"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Right side — CTA + mobile toggle */}
+        {/* Right side: CTA + mobile toggle */}
         <div className="flex items-center gap-2">
           <button
             onClick={openChat}
-            className={cn(
-              "hidden items-center gap-1.5 rounded-full bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-all duration-200 hover:bg-foreground/90 sm:inline-flex",
-            )}
+            className="focus-ring btn-roll hidden min-h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-linen transition-colors duration-300 hover:bg-vermilion sm:inline-flex"
           >
-            Start a Project
-            <ArrowRight className="size-3" />
+            <StartProjectLabel />
           </button>
 
           <button
@@ -129,40 +130,39 @@ export function Navbar() {
             aria-label="Toggle navigation menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="flex size-8 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground md:hidden"
+            className="focus-ring flex size-11 items-center justify-center rounded-sm border border-border text-ink-2 transition-colors hover:text-foreground md:hidden"
           >
-            {open ? <X className="size-3.5" /> : <Menu className="size-3.5" />}
+            {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile overlay */}
+      {/* Mobile drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={SPRING}
-            className="overflow-hidden border-t border-border-subtle md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={TWEEN}
+            className="overflow-hidden border-t border-border bg-background md:hidden"
           >
-            <nav className="flex flex-col gap-1 px-4 py-3">
+            <nav aria-label="Mobile" className="flex flex-col px-6 py-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  className="focus-ring flex min-h-12 items-center border-b border-border font-display text-3xl tracking-tight text-foreground transition-colors hover:text-vermilion"
                 >
                   {link.label}
                 </Link>
               ))}
               <button
                 onClick={openChat}
-                className="mt-2 inline-flex items-center justify-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-xs font-semibold text-background transition-colors hover:bg-foreground/90"
+                className="focus-ring btn-roll mt-5 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-linen transition-colors hover:bg-vermilion"
               >
-                Start a Project
-                <ArrowRight className="size-3" />
+                <StartProjectLabel />
               </button>
             </nav>
           </motion.div>

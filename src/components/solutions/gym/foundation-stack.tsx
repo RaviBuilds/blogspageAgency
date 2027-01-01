@@ -30,13 +30,6 @@ const BAND: Record<LayerId, string> = {
   growth: "border-dashed border-white/20 bg-transparent",
 };
 
-const INDEX_TINT: Record<LayerId, string> = {
-  foundation: "text-foreground",
-  discovery: "text-primary",
-  conversion: "text-[#7ee2a8]",
-  growth: "text-foreground/50",
-};
-
 const LAYER_NOTE: Partial<Record<LayerId, string>> = {
   foundation: "Without these, there is no website.",
   discovery: "Not technically required. Highly valuable for a local gym.",
@@ -56,13 +49,12 @@ export function FoundationStack() {
           <section
             key={layer.id}
             aria-labelledby={`gym-layer-${layer.id}`}
-            className={cn("gym-rise grid rounded-3xl border lg:grid-cols-[17rem_minmax(0,1fr)]", BAND[layer.id])}
+            className={cn("gym-rise grid rounded-md border lg:grid-cols-[17rem_minmax(0,1fr)]", BAND[layer.id])}
             style={d(li * 140)}
           >
             {/* layer label */}
             <div className="border-b border-white/[0.08] p-6 lg:border-b-0 lg:border-r lg:p-7">
-              <p className={cn("font-mono text-xs tabular-nums", INDEX_TINT[layer.id])}>Layer {layer.index}</p>
-              <h3 id={`gym-layer-${layer.id}`} className="mt-2 text-xl font-semibold tracking-tight">
+              <h3 id={`gym-layer-${layer.id}`} className="text-xl font-semibold tracking-tight">
                 {layer.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{layer.summary}</p>
@@ -108,7 +100,7 @@ export function FoundationStack() {
 
       {/* how the layers relate */}
       <div className="gym-rise pt-10" style={d(600)}>
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-foreground/50">How the layers work together</p>
+        <p className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/60">How the layers work together</p>
         <ol className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-3">
           {FOUNDATION_FLOW.map((step, i) => (
             <li key={step} className="flex items-center gap-2">
@@ -120,7 +112,7 @@ export function FoundationStack() {
               >
                 {step}
               </span>
-              {i < FOUNDATION_FLOW.length - 1 ? <ArrowRight aria-hidden className="size-4 text-foreground/35" /> : null}
+              {i < FOUNDATION_FLOW.length - 1 ? <ArrowRight aria-hidden className="size-4 text-foreground/60" /> : null}
             </li>
           ))}
         </ol>
@@ -149,7 +141,7 @@ function Item({
         <StatusBadge status={status} className="max-w-full whitespace-normal" />
       </div>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{reason}</p>
-      {note ? <p className="mt-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-foreground/45">{note}</p> : null}
+      {note ? <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-foreground/60">{note}</p> : null}
     </div>
   );
 }

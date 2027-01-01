@@ -34,11 +34,11 @@ function EntryNode({
 }) {
   return (
     <div
-      className={cn("gym-rise rounded-2xl border border-white/10 bg-[#11141b] p-4 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]", className)}
+      className={cn("gym-rise rounded-md border border-white/10 bg-[#18191B] p-4", className)}
       style={style}
     >
       <div className="flex items-center gap-2.5">
-        <span className={cn("flex size-8 items-center justify-center rounded-lg", tint)}>
+        <span className={cn("flex size-8 items-center justify-center rounded-md", tint)}>
           <Icon className="size-4" />
         </span>
         <dt className="font-semibold tracking-tight">{channel.name}</dt>
@@ -53,13 +53,13 @@ function Hub({ className, style }: { className?: string; style?: React.CSSProper
   return (
     <div
       className={cn(
-        "gym-pop rounded-3xl border border-primary/50 bg-[linear-gradient(180deg,#171a33,#0e1020)] p-5 shadow-[0_0_0_1px_rgba(130,143,255,0.12),0_30px_90px_-30px_rgba(94,106,210,0.7)] lg:p-6",
+        "gym-pop rounded-md border border-primary/50 bg-[#18191B] p-5 lg:p-6",
         className,
       )}
       style={style}
     >
       <div className="flex items-center gap-2.5">
-        <span className="flex size-9 items-center justify-center rounded-xl bg-primary/20 text-primary">
+        <span className="flex size-9 items-center justify-center rounded-md bg-primary/20 text-primary">
           <Globe className="size-[1.125rem]" />
         </span>
         <dt className="text-lg font-semibold tracking-tight">{CHANNELS.website.name}</dt>
@@ -99,10 +99,10 @@ function Pill({
       className={cn(
         "gym-rise flex items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium",
         tone === "team"
-          ? "border-white bg-white text-black shadow-[0_0_40px_-8px_rgba(255,255,255,0.45)]"
+          ? "border-white bg-white text-black"
           : tone === "whatsapp"
             ? "border-[#25d366]/40 bg-[#0f2a1d] text-[#9ff0c0]"
-            : "border-white/15 bg-[#11141b] text-foreground/85",
+            : "border-white/15 bg-[#18191B] text-foreground/85",
         className,
       )}
       style={style}
@@ -115,8 +115,6 @@ function Pill({
 
 const d = (ms: number) => ({ ["--d" as string]: `${ms}ms` }) as React.CSSProperties;
 
-const SIGNAL_PATH = "M220 92 C 300 92, 300 176, 372 176 L 628 220 L 1000 220";
-
 export function ChannelsDiagram() {
   return (
     <>
@@ -128,32 +126,17 @@ export function ChannelsDiagram() {
 
       {/* Desktop canvas */}
       <InView className="relative hidden aspect-[1100/440] w-full lg:block" threshold={0.3}>
-        <svg aria-hidden className="absolute inset-0 size-full" viewBox="0 0 1100 440" fill="none" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="gym-ch-in" x1="0" x2="1">
-              <stop offset="0" stopColor="rgb(255 255 255 / 0.2)" />
-              <stop offset="1" stopColor="rgb(130 143 255 / 0.85)" />
-            </linearGradient>
-            <linearGradient id="gym-ch-out" x1="628" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor="rgb(130 143 255 / 0.85)" />
-              <stop offset="0.6" stopColor="rgb(37 211 102 / 0.7)" />
-              <stop offset="1" stopColor="rgb(255 255 255 / 0.9)" />
-            </linearGradient>
-          </defs>
-          <g strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke">
-            <path className="gym-draw" pathLength={1} style={d(150)} d="M220 92 C 300 92, 300 176, 372 176" stroke="url(#gym-ch-in)" />
-            <path className="gym-draw" pathLength={1} style={d(250)} d="M220 348 C 300 348, 300 264, 372 264" stroke="url(#gym-ch-in)" />
-            <path className="gym-light" style={d(350)} d="M200 220 L 372 220" stroke="rgb(255 255 255 / 0.25)" strokeDasharray="4 6" />
-            <path className="gym-draw" pathLength={1} style={d(600)} d="M628 220 L 1000 220" stroke="url(#gym-ch-out)" />
-          </g>
-          <circle className="gym-signal" r="5" fill="#c4caff" style={{ ...d(1100), offsetPath: `path("${SIGNAL_PATH}")` }} />
-        </svg>
+        <div aria-hidden className="absolute left-[18%] right-[8%] top-1/2 h-px bg-white/15">
+          <span className="gym-grow-x absolute inset-y-0 left-0 w-[56%] bg-primary/70" style={d(200)} />
+          <span className="gym-grow-x absolute inset-y-0 right-0 w-[40%] bg-primary/70" style={d(600)} />
+        </div>
+        <div aria-hidden className="gym-grow-y absolute left-[27%] top-[20%] h-[60%] w-px bg-primary/55" style={d(260)} />
 
         <dl className="contents">
           <EntryNode
             icon={Instagram}
             channel={CHANNELS.instagram}
-            tint="bg-gradient-to-tr from-[#f58529]/30 via-[#dd2a7b]/30 to-[#8134af]/30 text-[#f7a8d4]"
+            tint="bg-[#66625B]/30 text-[#F3EFE6]"
             className="absolute left-0 top-[2%] w-[20%]"
             style={d(0)}
           />
@@ -168,7 +151,7 @@ export function ChannelsDiagram() {
         </dl>
         <div
           aria-hidden
-          className="gym-rise absolute left-[3%] top-1/2 flex -translate-y-1/2 items-center gap-1.5 rounded-full border border-dashed border-white/20 bg-[#0b0e14] px-3 py-1.5 text-xs text-foreground/60"
+          className="gym-rise absolute left-[3%] top-1/2 flex -translate-y-1/2 items-center gap-1.5 rounded-full border border-dashed border-white/20 bg-[#0F1011] px-3 py-1.5 text-xs text-foreground/60"
           style={d(200)}
         >
           <Link2 className="size-3.5" /> Direct / shared link
@@ -186,11 +169,11 @@ export function ChannelsDiagram() {
 
         <p
           aria-hidden
-          className="absolute left-0 top-[-2.25rem] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/45"
+          className="absolute left-0 top-[-2.25rem] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/60"
         >
           Entry points
         </p>
-        <p aria-hidden className="absolute left-[60%] top-[-2.25rem] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/45">
+        <p aria-hidden className="absolute left-[60%] top-[-2.25rem] font-mono text-[0.625rem] uppercase tracking-[0.2em] text-foreground/60">
           The conversation
         </p>
       </InView>
@@ -201,17 +184,12 @@ export function ChannelsDiagram() {
           <EntryNode
             icon={Instagram}
             channel={CHANNELS.instagram}
-            tint="bg-gradient-to-tr from-[#f58529]/30 via-[#dd2a7b]/30 to-[#8134af]/30 text-[#f7a8d4]"
+            tint="bg-[#66625B]/30 text-[#F3EFE6]"
             style={d(0)}
           />
           <EntryNode icon={MapPin} channel={CHANNELS.google} tint="bg-[#ea4335]/15 text-[#f28b82]" style={d(100)} />
-          <div aria-hidden className="col-span-2 -my-1">
-            <svg className="mx-auto block h-12 w-full" viewBox="0 0 300 48" fill="none" preserveAspectRatio="none">
-              <g stroke="rgb(130 143 255 / 0.7)" strokeWidth="1.5" vectorEffect="non-scaling-stroke">
-                <path className="gym-draw" pathLength={1} style={d(200)} d="M75 0 C 75 30, 150 18, 150 48" />
-                <path className="gym-draw" pathLength={1} style={d(250)} d="M225 0 C 225 30, 150 18, 150 48" />
-              </g>
-            </svg>
+          <div aria-hidden className="col-span-2 -my-1 flex h-12 justify-center">
+            <span className="gym-grow-y h-full w-px bg-primary/70" style={d(220)} />
           </div>
           <Hub className="col-span-2" style={d(350)} />
         </dl>
@@ -222,7 +200,7 @@ export function ChannelsDiagram() {
             { icon: Users, label: "Gym team", tone: "team" as const },
           ].map((p, i) => (
             <div key={p.label} className="flex flex-col items-center">
-              <span className="gym-grow-y block h-7 w-px bg-gradient-to-b from-primary/70 to-[#25d366]/60" style={d(450 + i * 120)} />
+              <span className="gym-grow-y block h-7 w-px bg-primary/70" style={d(450 + i * 120)} />
               <Pill icon={p.icon} label={p.label} tone={p.tone} className="min-w-[11rem]" style={d(500 + i * 120)} />
             </div>
           ))}

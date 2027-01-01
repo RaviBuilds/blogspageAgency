@@ -30,9 +30,9 @@
 /* -------------------------------------------------------------------------- */
 
 export const SYSTEM_TONE = {
-  blue: "#4353C9",
-  violet: "#7C3AED",
-  cyan: "#0E7490",
+  blue: "#C94A29",
+  violet: "#3F3D39",
+  cyan: "#66625B",
 } as const;
 
 export type SystemAccent = keyof typeof SYSTEM_TONE;
@@ -43,16 +43,16 @@ export type SystemAccent = keyof typeof SYSTEM_TONE;
  * Not a fourth palette: these are the exact stops `BRAND_TEXT_GRADIENT_ISLAND`
  * in `brand-type.ts` already uses for a brand phrase on ink. They exist here
  * because the paper values measure far too dark against `--surface-dark` —
- * #0E7490 on #0B0E14 is barely a border, let alone a readable label — and a
+ * #66625B on #0F1011 is barely a border, let alone a readable label — and a
  * diagram whose lines cannot be seen is not a diagram.
  *
  * Keyed identically to `SYSTEM_TONE`, so a consumer switches surface by
  * swapping the table rather than by re-mapping every layer id.
  */
 export const SYSTEM_TONE_ON_DARK: Record<SystemAccent, string> = {
-  blue: "#828FFF",
-  violet: "#A78BFA",
-  cyan: "#67E8F9",
+  blue: "#C94A29",
+  violet: "#A39E93",
+  cyan: "#A39E93",
 };
 
 /* -------------------------------------------------------------------------- */
@@ -101,9 +101,9 @@ export const PROOF_MOTIF: Record<string, ProofMotif> = {
 };
 
 export const PROOF_ACCENT: Record<string, string> = {
-  arogyadiet: "#0F766E",
-  nextinn: "#7C3AED",
-  "phixl-ai": "#4353C9",
+  arogyadiet: "#66625B",
+  nextinn: "#3F3D39",
+  "phixl-ai": "#C94A29",
 };
 
 /* -------------------------------------------------------------------------- */

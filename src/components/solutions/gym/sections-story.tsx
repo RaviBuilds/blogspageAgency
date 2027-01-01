@@ -29,11 +29,11 @@ export function DiscoverySection({ hid }: { hid: HeadingId }) {
       {/* then vs now, as type */}
       <InView className="mt-14 grid gap-8 border-y border-white/[0.07] py-10 lg:mt-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end lg:gap-16">
         <div className="gym-rise">
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-foreground/45">It used to go like this</p>
-          <p className="mt-3 text-xl text-foreground/40 line-through decoration-white/30 decoration-1 sm:text-2xl">{OLD_WAY}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-foreground/60">It used to go like this</p>
+          <p className="mt-3 text-xl text-foreground/60 line-through decoration-white/30 decoration-1 sm:text-2xl">{OLD_WAY}</p>
         </div>
         <div>
-          <p className="gym-rise font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-primary" style={d(120)}>
+          <p className="gym-rise font-mono text-xs uppercase tracking-[0.2em] text-primary" style={d(120)}>
             Now
           </p>
           <p className="mt-3 text-[clamp(2.25rem,5.4vw,4.25rem)] font-semibold leading-[0.98] tracking-[-0.02em]">
@@ -82,7 +82,7 @@ export function QuestionsSection({ hid }: { hid: HeadingId }) {
       <InView className="mt-16 grid gap-x-12 gap-y-14 lg:mt-24 lg:grid-cols-12" threshold={0.15}>
         {THEMES.map((theme, ti) => (
           <div key={theme.key} className={cn("gym-rise", CLUSTER_LAYOUT[theme.key])} style={d(ti * 140)}>
-            <p className="flex items-center gap-2.5 font-mono text-[0.6875rem] uppercase tracking-[0.2em] text-foreground/50">
+            <p className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-foreground/60">
               <span aria-hidden className="size-1.5 rounded-full bg-primary" />
               {theme.label}
             </p>
@@ -94,7 +94,7 @@ export function QuestionsSection({ hid }: { hid: HeadingId }) {
                       key={q.text}
                       className="flex min-h-11 items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.03] px-4 py-2 text-sm text-foreground/70"
                     >
-                      <Search aria-hidden className="size-3.5 text-foreground/45" />
+                      <Search aria-hidden className="size-3.5 text-foreground/60" />
                       {q.text.toLowerCase().replace("?", "")}
                     </li>
                   );
@@ -102,7 +102,7 @@ export function QuestionsSection({ hid }: { hid: HeadingId }) {
                 if (theme.key === "start" && q.weight === "md") {
                   return (
                     <li key={q.text} className="flex">
-                      <span className="rounded-2xl rounded-tl-sm border border-white/10 bg-[#161a22] px-4 py-2.5 text-base text-foreground/80">
+                      <span className="rounded-md rounded-tl-sm border border-white/10 bg-[#161a22] px-4 py-2.5 text-base text-foreground/80">
                         {q.text}
                       </span>
                     </li>
@@ -131,13 +131,13 @@ export function QuestionsSection({ hid }: { hid: HeadingId }) {
 
       {/* the punchline */}
       <ScrollReveal className="mt-24 lg:mt-32">
-        <div className="grid items-center gap-8 rounded-3xl border border-white/[0.07] bg-[#0a0b0e] p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-14 lg:p-12">
+        <div className="grid items-center gap-8 rounded-md border border-white/[0.07] bg-[#0F1011] p-6 sm:p-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:gap-14 lg:p-12">
           <p className="text-2xl font-medium leading-snug tracking-tight text-balance sm:text-3xl">
             When those answers are hard to find, the conversation often starts like this:
           </p>
           <div>
-            <div aria-hidden className="flex flex-col rounded-2xl bg-[#0b141a] p-4">
-              <p className="mb-3 flex items-center gap-1.5 text-[0.6875rem] text-[#8696a0]">
+            <div aria-hidden className="flex flex-col rounded-md bg-[#0b141a] p-4">
+              <p className="mb-3 flex items-center gap-1.5 text-xs text-[#8696a0]">
                 <MessageCircle className="size-3.5 text-[#25d366]" /> New message
               </p>
               <Bubble from="member" className="text-base">

@@ -49,7 +49,7 @@ export function BrandingPillarSection() {
         className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/2"
         style={{
           background:
-            "radial-gradient(60% 55% at 0% 40%, rgba(124, 58, 237, 0.10), transparent 72%)",
+            "none",
         }}
       />
 
@@ -77,7 +77,7 @@ export function BrandingPillarSection() {
             2x2 can carry them (one right rule on the left column, one bottom
             rule under the first row). */}
         <ScrollReveal delay={0.08}>
-          <div className="mt-14 overflow-hidden rounded-2xl border border-border bg-card shadow-[0_34px_80px_-52px_rgb(14_21_36/0.34)]">
+          <div className="mt-14 overflow-hidden rounded-md border border-border bg-card">
             {/* ── THE SHEET HEADER ────────────────────────────────────────
                 What turns a container of four cards into a guideline artefact: a
                 document header. Marker on the left, the section's whole argument
@@ -90,7 +90,7 @@ export function BrandingPillarSection() {
                 creation. */}
             <div className="flex flex-col gap-6 border-b border-border p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
               <div className="min-w-0">
-                <span className={`${TYPE_MICRO} text-accent-violet`}>
+                <span className={`${TYPE_MICRO} text-primary`}>
                   {BRAND_SHEET.label}
                 </span>
                 <p className="mt-3.5 max-w-[26ch] text-xl font-semibold leading-tight tracking-tighter text-foreground sm:text-2xl text-balance">
@@ -100,7 +100,7 @@ export function BrandingPillarSection() {
 
               <div className="shrink-0 lg:w-56">
                 <span
-                  className={`${TYPE_MICRO} block text-text-disabled`}
+                  className={`${TYPE_MICRO} block text-muted-foreground`}
                 >
                   {BRAND_SHEET.spacingLabel}
                 </span>
@@ -132,13 +132,13 @@ export function BrandingPillarSection() {
                     <div className="flex items-center gap-3">
                       <span
                         aria-hidden
-                        className="font-mono text-xs text-text-disabled"
+                        className="font-mono text-xs text-muted-foreground"
                       >
-                        {String(index + 1).padStart(2, "0")}
+                        •
                       </span>
                       <span
                         aria-hidden
-                        className="h-px w-6 bg-accent-violet/40"
+                        className="h-px w-6 bg-primary/40"
                       />
                     </div>
 
@@ -154,7 +154,7 @@ export function BrandingPillarSection() {
                     {Artwork ? (
                       <div
                         aria-hidden
-                        className="mt-6 rounded-xl border border-border-subtle bg-background-subtle/60 p-4 sm:p-5"
+                        className="mt-6 rounded-md border border-border-subtle bg-background-subtle/60 p-4 sm:p-5"
                       >
                         <Artwork />
                       </div>

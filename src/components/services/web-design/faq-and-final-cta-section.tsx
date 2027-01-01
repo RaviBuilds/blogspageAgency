@@ -56,7 +56,7 @@ import { SectionHeading } from "./visuals/section-shell";
    ancestor owns them; there is no word-level animation here, so there is no layer
    to fight and a single clip is correct. `.hero-brand-word` carries the
    `@supports` fallback for engines that cannot clip a background to text at all —
-   #828FFF, which is the contrast-safe value on this surface and is already
+   #A39E93, which is the contrast-safe value on this surface and is already
    proven on it by the Home hero.
 
    The conversion mechanism is unchanged — `WebDesignChatTrigger` dispatching the
@@ -119,7 +119,7 @@ export function FAQAndFinalCTASection() {
                   actually answers them, rather than being left to guess
                   from the FAQ prose alone. */}
               <ScrollReveal delay={0.06}>
-                <p className="mt-6 max-w-md border-l-2 border-accent-blue/40 pl-4 text-sm leading-relaxed text-text-subtle">
+                <p className="mt-6 max-w-md border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-text-subtle">
                   Need logins, bookings, payments or a custom dashboard, not
                   just a visual presence?{" "}
                   <Link
@@ -154,7 +154,7 @@ export function FAQAndFinalCTASection() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(60% 60% at 50% 110%, rgba(130, 143, 255, 0.20), transparent 68%), radial-gradient(45% 45% at 12% 8%, rgba(103, 232, 249, 0.12), transparent 70%), radial-gradient(45% 45% at 88% 12%, rgba(167, 139, 250, 0.14), transparent 70%)",
+              "none",
           }}
         />
         <div
@@ -162,7 +162,7 @@ export function FAQAndFinalCTASection() {
           className="pointer-events-none absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
-              "linear-gradient(to right, #EEF1F6 1px, transparent 1px), linear-gradient(to bottom, #EEF1F6 1px, transparent 1px)",
+              "linear-gradient(to right, #EAE5DA 1px, transparent 1px), linear-gradient(to bottom, #EAE5DA 1px, transparent 1px)",
             backgroundSize: "64px 64px",
             maskImage:
               "radial-gradient(60% 70% at 50% 100%, black, transparent 78%)",
@@ -175,9 +175,9 @@ export function FAQAndFinalCTASection() {
           <div className="mx-auto max-w-4xl text-center">
             <ScrollReveal>
               <span
-                className={`${TYPE_MICRO} inline-flex items-center gap-2.5 text-accent-cyan`}
+                className={`${TYPE_MICRO} inline-flex items-center gap-2.5 text-primary`}
               >
-                <span aria-hidden className="h-px w-8 bg-accent-cyan/40" />
+                <span aria-hidden className="h-px w-8 bg-primary/40" />
                 NEXT STEPS
               </span>
             </ScrollReveal>
@@ -213,7 +213,7 @@ export function FAQAndFinalCTASection() {
                   variant="card"
                   showSparkle
                 />
-                <p className="text-xs text-white/40">{microcopy}</p>
+                <p className="text-xs text-white/65">{microcopy}</p>
               </div>
             </ScrollReveal>
           </div>

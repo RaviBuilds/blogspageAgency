@@ -13,19 +13,19 @@ export const metadata: Metadata = buildMetadata({
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-24 lg:px-8 lg:py-32">
+    <div className="mx-auto max-w-6xl px-6 pb-24 pt-16 lg:px-8 lg:pb-32 lg:pt-24">
       <Breadcrumb trail={[{ name: "Privacy Policy", path: "/privacy" }]} />
-      <p className="mt-6 text-sm font-medium text-primary">Legal</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+      <p className="mono-index mt-10">Legal</p>
+      <h1 className="display-lg mt-4 text-foreground">
         Privacy Policy
       </h1>
-      <p className="mt-4 text-sm text-text-subtle">
+      <p className="mt-4 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
         Last updated: June 17, 2025
       </p>
 
-      <article className="prose-policy mt-12 space-y-8 text-sm leading-relaxed text-muted-foreground">
+      <article className="prose-policy mt-12 max-w-[65ch] space-y-10 text-base leading-[1.62] text-ink-2 [&_p+p]:mt-4 [&_p]:mt-3 [&>section]:border-t [&>section]:border-border [&>section]:pt-8">
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             1. Introduction
           </h2>
           <p>
@@ -44,13 +44,13 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             2. Information We Collect
           </h2>
-          <h3 className="mt-4 font-medium text-foreground">
+          <h3 className="mt-6 font-semibold text-foreground">
             2.1 Information You Provide
           </h3>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               Name, email address, phone number, and business details submitted
               through our contact forms or AI chat widget.
@@ -65,10 +65,10 @@ export default function PrivacyPage() {
             </li>
           </ul>
 
-          <h3 className="mt-4 font-medium text-foreground">
+          <h3 className="mt-6 font-semibold text-foreground">
             2.2 Information Collected Automatically
           </h3>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               Device information (browser type, operating system, screen
               resolution).
@@ -84,7 +84,7 @@ export default function PrivacyPage() {
             <li>Cookies and similar tracking technologies (see Section 7).</li>
           </ul>
 
-          <h3 className="mt-4 font-medium text-foreground">
+          <h3 className="mt-6 font-semibold text-foreground">
             2.3 Information from AI Interactions
           </h3>
           <p>
@@ -98,10 +98,10 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             3. How We Use Your Information
           </h2>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>To provide, operate, and maintain our services.</li>
             <li>To respond to inquiries and qualify potential projects.</li>
             <li>
@@ -126,14 +126,14 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             4. AI Processing &amp; Third-Party LLM Integrations
           </h2>
           <p>
             Our services leverage third-party AI and machine learning
             providers to deliver intelligent automation. Specifically:
           </p>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               <strong>OpenAI:</strong> Powers our conversational AI agent. User
               messages are transmitted via API to OpenAI&apos;s servers for
@@ -164,14 +164,14 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             5. Data Sharing &amp; Disclosure
           </h2>
           <p>
             We do not sell your personal information. We may share data in the
             following circumstances:
           </p>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               With service providers and sub-processors necessary to deliver
               our services (hosting, AI inference, payment processing).
@@ -192,7 +192,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             6. Data Retention
           </h2>
           <p>
@@ -200,7 +200,7 @@ export default function PrivacyPage() {
             the purposes outlined in this policy, or as required by law.
             Specifically:
           </p>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               Lead and contact data: retained for up to 3 years after last
               interaction.
@@ -217,11 +217,11 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             7. Cookies &amp; Tracking Technologies
           </h2>
           <p>We use the following cookies and tracking technologies:</p>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               <strong>Essential cookies:</strong> Required for site
               functionality (session management, security).
@@ -242,13 +242,13 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             8. Your Rights (GDPR &amp; CCPA)
           </h2>
           <p>
             Depending on your jurisdiction, you may have the following rights:
           </p>
-          <ul className="list-disc space-y-1 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-muted-foreground">
             <li>
               <strong>Right of Access:</strong> Request a copy of the personal
               data we hold about you.
@@ -283,7 +283,7 @@ export default function PrivacyPage() {
             To exercise any of these rights, contact us at{" "}
             <a
               href="mailto:ravi@blogspage.com"
-              className="text-primary hover:underline"
+              className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-vermilion-hover"
             >
               ravi@blogspage.com
             </a>
@@ -292,7 +292,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             9. Data Security
           </h2>
           <p>
@@ -305,7 +305,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             10. International Data Transfers
           </h2>
           <p>
@@ -317,7 +317,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             11. Children&apos;s Privacy
           </h2>
           <p>
@@ -329,7 +329,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             12. Changes to This Policy
           </h2>
           <p>
@@ -341,14 +341,14 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="text-lg font-semibold text-foreground">
+          <h2 className="text-xl font-semibold tracking-[-0.02em] text-foreground">
             13. Contact Us Regarding Privacy
           </h2>
           <p>
             If you have questions or concerns about this Privacy Policy or our
             data practices, contact us at:
           </p>
-          <div className="mt-3 rounded-xl border border-border bg-card p-4 text-foreground">
+          <div className="mt-3 rounded-md border border-border bg-card p-5 text-foreground">
             <p className="font-medium">{NAP.legalName}</p>
             <p>{NAP.streetAddress}</p>
             <p>
@@ -359,7 +359,7 @@ export default function PrivacyPage() {
               Email:{" "}
               <a
                 href={NAP.emailHref}
-                className="text-primary hover:underline"
+                className="font-medium text-foreground underline decoration-primary underline-offset-4 hover:text-vermilion-hover"
               >
                 {NAP.email}
               </a>

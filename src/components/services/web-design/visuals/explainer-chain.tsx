@@ -50,7 +50,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { useRef, type ReactNode } from "react";
 
 import { useMotionReady } from "@/components/home/progress-reveal";
-import { EASE } from "@/lib/motion";
+import { EASE_STUDIO } from "@/lib/motion";
 import type { ChainNode } from "@/lib/web-design-plain-language";
 import { cn } from "@/lib/utils";
 
@@ -109,7 +109,7 @@ function LinkAcross({
         initial={false}
         animate={{ scaleX: drawn ? 1 : 0 }}
         transition={
-          settled ? { duration: 0 } : { duration: 0.42, delay, ease: EASE }
+          settled ? { duration: 0 } : { duration: 0.42, delay, ease: EASE_STUDIO }
         }
       />
       <motion.span
@@ -119,7 +119,7 @@ function LinkAcross({
         transition={
           settled
             ? { duration: 0 }
-            : { duration: 0.25, delay: delay + 0.3, ease: EASE }
+            : { duration: 0.25, delay: delay + 0.3, ease: EASE_STUDIO }
         }
       >
         <ChevronRight className="size-3.5" style={{ color: alpha(tone, 0.8) }} />
@@ -152,7 +152,7 @@ function LinkDown({
         initial={false}
         animate={{ scaleY: drawn ? 1 : 0 }}
         transition={
-          settled ? { duration: 0 } : { duration: 0.32, delay, ease: EASE }
+          settled ? { duration: 0 } : { duration: 0.32, delay, ease: EASE_STUDIO }
         }
       />
       <motion.span
@@ -161,7 +161,7 @@ function LinkDown({
         transition={
           settled
             ? { duration: 0 }
-            : { duration: 0.25, delay: delay + 0.22, ease: EASE }
+            : { duration: 0.25, delay: delay + 0.22, ease: EASE_STUDIO }
         }
       >
         <ChevronDown className="size-3.5" style={{ color: alpha(tone, 0.8) }} />
@@ -236,7 +236,7 @@ export function ExplainerChain({
         >
           <div
             className={cn(
-              "flex min-w-0 flex-col justify-center rounded-xl border",
+              "flex min-w-0 flex-col justify-center rounded-md border",
               feature ? "px-4 py-3.5 sm:px-5 sm:py-4" : "px-3 py-2.5",
             )}
             style={nodeStyle(accent, step.emphasis, dark)}
@@ -270,7 +270,7 @@ export function ExplainerChain({
               <span
                 className={cn(
                   "mt-1 block text-[0.6875rem] leading-snug",
-                  dark ? "text-white/40" : "text-text-disabled",
+                  dark ? "text-white/65" : "text-muted-foreground",
                 )}
               >
                 {step.note}
@@ -339,11 +339,11 @@ export function NapFan({
       : { scaleX: drawn ? 1 : 0 },
     transition: settled
       ? { duration: 0 }
-      : { duration: 0.4, delay: 0.14 + index * 0.1, ease: EASE },
+      : { duration: 0.4, delay: 0.14 + index * 0.1, ease: EASE_STUDIO },
   });
 
   const cell = cn(
-    "rounded-lg border px-3 py-2 text-xs font-medium leading-snug tracking-tight",
+    "rounded-md border px-3 py-2 text-xs font-medium leading-snug tracking-tight",
     dark ? "text-white/80" : "text-foreground/85",
   );
   const cellStyle = {
@@ -352,7 +352,7 @@ export function NapFan({
   };
   const groupLabel = cn(
     "block text-[0.6875rem] font-medium uppercase tracking-[0.14em]",
-    dark ? "text-white/40" : "text-text-disabled",
+    dark ? "text-white/65" : "text-muted-foreground",
   );
 
   return (
@@ -402,7 +402,7 @@ export function NapFan({
                 transition={
                   settled
                     ? { duration: 0 }
-                    : { duration: 0.24, delay: 0.7 + i * 0.08, ease: EASE }
+                    : { duration: 0.24, delay: 0.7 + i * 0.08, ease: EASE_STUDIO }
                 }
               >
                 <ChevronDown
@@ -430,7 +430,7 @@ export function NapFan({
       {/* THE CONCLUSION. The one line the whole diagram exists to deliver, so
           it is the only accented type in it. */}
       <p
-        className="mt-5 rounded-lg border px-3.5 py-2.5 text-center text-sm font-semibold tracking-tight"
+        className="mt-5 rounded-md border px-3.5 py-2.5 text-center text-sm font-semibold tracking-tight"
         style={{
           borderColor: alpha(accent, dark ? 0.5 : 0.35),
           backgroundColor: alpha(accent, dark ? 0.12 : 0.07),

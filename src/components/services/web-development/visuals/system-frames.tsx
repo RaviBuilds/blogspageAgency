@@ -111,11 +111,11 @@ export function AppWindow({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border",
-        ink ? "border-white/10 bg-[#0B0E14]" : "border-border bg-card",
-        elevation === "raised" && "shadow-[0_18px_40px_-28px_rgb(14_21_36/0.45)]",
+        "overflow-hidden rounded-md border",
+        ink ? "border-white/10 bg-[#0F1011]" : "border-border bg-card",
+        elevation === "raised" && "",
         elevation === "hero" &&
-          "shadow-[0_44px_90px_-40px_rgb(14_21_36/0.42),0_10px_24px_-14px_rgb(14_21_36/0.20)]",
+          "",
         className,
       )}
     >
@@ -195,8 +195,8 @@ export function ArtefactCard({
     <div
       aria-hidden
       className={cn(
-        "rounded-xl border border-border-subtle bg-card/70 p-4",
-        "shadow-[0_18px_40px_-34px_rgb(14_21_36/0.4)]",
+        "rounded-md border border-border-subtle bg-card/70 p-4",
+        "",
         className,
       )}
     >

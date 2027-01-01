@@ -9,6 +9,8 @@ import { serviceNode } from "@/lib/structured-data";
 import { NICHES } from "@/lib/niches";
 import { solutionRoutes } from "@/lib/routes";
 import { findApprovedCity } from "@/lib/cities";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { ROUTE_MEDIA } from "@/lib/studio-media";
 
 export const metadata: Metadata = buildMetadata({
   path: "/solutions",
@@ -58,20 +60,28 @@ export default function SolutionsPage() {
 
       {/* Hero */}
       <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6 pb-14 pt-10 lg:px-8 lg:pb-20 lg:pt-14">
           <Breadcrumb trail={[{ name: "Solutions", path: "/solutions" }]} />
-          <p className="mt-6 text-sm font-medium tracking-wide text-primary">
-            Solutions
-          </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            AI-powered business solutions, by industry.
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            Eleven production-grade business solution websites, each engineered
-            around the specific problems that vertical faces: commission
-            drain, booking friction, churn, or a fragmented pipeline. Pick
-            your industry to see the full build.
-          </p>
+          <div className="mt-10 grid gap-x-10 gap-y-8 border-t border-border pt-8 lg:grid-cols-12">
+            <p className="mono-index lg:col-span-2">Solutions</p>
+            <div className="lg:col-span-10">
+              <h1 className="display-xl max-w-4xl text-foreground">
+                AI-powered business solutions, by industry.
+              </h1>
+              <p className="body-copy mt-6 text-muted-foreground">
+                Eleven production-grade business solution websites, each engineered
+                around the specific problems that vertical faces: commission
+                drain, booking friction, churn, or a fragmented pipeline. Pick
+                your industry to see the full build.
+              </p>
+            </div>
+          </div>
+          <EditorialMedia
+            asset={ROUTE_MEDIA.solutions}
+            alt="Refined consulting atelier"
+            priority
+            className="mt-12 aspect-[5/2] rounded-sm border border-border"
+          />
         </div>
       </section>
 
@@ -92,16 +102,16 @@ export default function SolutionsPage() {
               <Link
                 key={route.path}
                 href={route.path}
-                className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-primary/40"
+                className="group flex flex-col rounded-md border border-border bg-card p-6 transition-colors hover:border-foreground/40"
               >
-                <div className="flex size-10 items-center justify-center rounded-xl border border-border bg-muted">
-                  <Icon className="size-4 text-primary" aria-hidden />
+                <div className="flex size-10 items-center justify-center rounded-sm border border-border bg-stone">
+                  <Icon className="size-4 text-foreground" aria-hidden />
                 </div>
-                <h2 className="mt-4 text-lg font-semibold tracking-tight">
+                <h2 className="mt-5 text-xl font-semibold tracking-[-0.02em] text-foreground">
                   {niche.title}
                   {city ? ` in ${city.displayName}` : ""}
                 </h2>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                <p className="mt-2 flex-1 text-base leading-relaxed text-muted-foreground">
                   {niche.description}
                 </p>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">

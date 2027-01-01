@@ -11,6 +11,7 @@ import {
   resolveBookingConfig,
   type BookingConfig,
 } from "@/lib/booking";
+import { EASE_STUDIO } from "@/lib/motion";
 
 /**
  * A booking call-to-action that adapts to whatever scheduling provider is
@@ -22,7 +23,6 @@ import {
  * component owns behaviour, never appearance.
  */
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 type BookingCtaProps = {
   /** Where to send the visitor when no provider is configured. */
@@ -62,8 +62,8 @@ function BookingModal({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.2, ease: EASE }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      transition={{ duration: 0.2, ease: EASE_STUDIO }}
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1011]/80 p-4"
       role="dialog"
       aria-modal="true"
       aria-label={frameTitle}
@@ -73,8 +73,8 @@ function BookingModal({
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 16 }}
-        transition={{ duration: 0.24, ease: EASE }}
-        className="relative flex h-[min(760px,90vh)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-border bg-card"
+        transition={{ duration: 0.24, ease: EASE_STUDIO }}
+        className="relative flex h-[min(760px,90vh)] w-full max-w-3xl flex-col overflow-hidden rounded-md border border-border bg-card"
         onClick={(event) => event.stopPropagation()}
       >
         <button

@@ -23,19 +23,19 @@ import { BookingCta } from "@/components/booking/booking-cta";
 import { FadeUp } from "@/components/solutions/fade-up";
 import { PACKAGE_FAQS, FAIR_USE_NOTE } from "@/components/solutions/dental-packages-faqs";
 import type { FaqPair } from "@/lib/structured-data";
+import { EASE_STUDIO } from "@/lib/motion";
 
 /* -------------------------------------------------------------------------- */
 /*  Motion primitives — design system §5 (mirrors dental-solution-landing)     */
 /* -------------------------------------------------------------------------- */
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay, ease: EASE },
+    transition: { duration: 0.6, delay, ease: EASE_STUDIO },
   }),
 };
 
@@ -46,7 +46,7 @@ const staggerParent: Variants = {
 
 const staggerChild: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_STUDIO } },
 };
 
 const CONTACT_HREF = "/#contact?niche=dental-medical&city=hyderabad";
@@ -854,7 +854,7 @@ function FaqItem({
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: EASE }}
+            transition={{ duration: 0.2, ease: EASE_STUDIO }}
             className="overflow-hidden"
           >
             <p className="pb-5 text-sm leading-relaxed text-muted-foreground">
@@ -928,10 +928,10 @@ function StructureBlock({ plan }: { plan: Plan }) {
   if (!plan.structure) return null;
 
   return (
-    <div className="mt-5 rounded-xl border border-border-subtle bg-background-subtle p-4">
+    <div className="mt-5 rounded-md border border-border-subtle bg-background-subtle p-4">
       {plan.structure.map((option) => (
         <div key={option.label} className="mt-3 first:mt-0">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70">
+          <p className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground/70">
             {option.label}
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -975,14 +975,14 @@ function PlanAccordionItem({ plan }: { plan: Plan }) {
   const Icon = plan.icon;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card">
+    <div className="overflow-hidden rounded-md border border-border bg-card">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         className="flex w-full items-center gap-4 p-5 text-left transition-colors hover:bg-accent"
       >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-primary/10">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border bg-primary/10">
           <Icon className="size-5 text-primary" />
         </span>
         <span className="min-w-0 flex-1">
@@ -1007,7 +1007,7 @@ function PlanAccordionItem({ plan }: { plan: Plan }) {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.24, ease: EASE }}
+            transition={{ duration: 0.24, ease: EASE_STUDIO }}
             className="overflow-hidden"
           >
             <div className="border-t border-border-subtle p-5">
@@ -1075,8 +1075,7 @@ export function DentalPackagesLanding({
     <div className="relative overflow-hidden">
       {/* SECTION 1: HERO */}
       <section className="relative isolate overflow-hidden">
-        <div className="gradient-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--background)_72%)]" />
+        <div className=" pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]" />
         <div className="mx-auto max-w-6xl px-6 pb-16 pt-16 lg:px-8 lg:pb-20 lg:pt-24">
           <div className="max-w-3xl">
             <motion.div
@@ -1123,7 +1122,7 @@ export function DentalPackagesLanding({
               <BookingCta
                 fallbackHref={CONTACT_HREF}
                 size="lg"
-                className="glow-border h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]"
+                className="h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]"
                 frameTitle="Book a free clinic audit"
               >
                 Book a Free Clinic Audit
@@ -1156,7 +1155,7 @@ export function DentalPackagesLanding({
               What your website is built with
             </h2>
             <div className="mt-8 grid gap-5 md:grid-cols-2">
-              <div className="rounded-2xl border border-border bg-card p-6">
+              <div className="rounded-md border border-border bg-card p-6">
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">
                   Technology
                 </p>
@@ -1171,7 +1170,7 @@ export function DentalPackagesLanding({
                   ))}
                 </ul>
               </div>
-              <div className="rounded-2xl border border-border bg-card p-6">
+              <div className="rounded-md border border-border bg-card p-6">
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">
                   Skills behind the build
                 </p>
@@ -1216,7 +1215,7 @@ export function DentalPackagesLanding({
             variants={staggerParent}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
+            viewport={{ once: true, amount: 0.05 }}
             className="mt-12 grid items-start gap-5 lg:grid-cols-3"
           >
             {FEATURED_PLANS.map((plan) => {
@@ -1225,7 +1224,7 @@ export function DentalPackagesLanding({
                 <motion.article
                   key={plan.id}
                   variants={staggerChild}
-                  className={`relative flex h-full flex-col overflow-hidden rounded-2xl border p-7 backdrop-blur-md transition-colors ${
+                  className={`relative flex h-full flex-col overflow-hidden rounded-md border p-7 transition-colors ${
                     plan.popular
                       ? "border-primary/40 bg-primary/[0.04]"
                       : "border-border bg-card hover:border-border-strong"
@@ -1233,7 +1232,6 @@ export function DentalPackagesLanding({
                 >
                   {plan.popular && (
                     <>
-                      <div className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-primary/20 blur-3xl" />
                       <span className="relative mb-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
                         <Sparkles className="size-3" />
                         Most popular
@@ -1241,7 +1239,7 @@ export function DentalPackagesLanding({
                     </>
                   )}
                   <div className="relative flex flex-1 flex-col">
-                    <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-primary/10">
+                    <span className="flex size-11 items-center justify-center rounded-md border border-border bg-primary/10">
                       <Icon className="size-5 text-primary" />
                     </span>
                     <h3 className="mt-5 text-xl font-semibold tracking-tight">
@@ -1287,7 +1285,7 @@ export function DentalPackagesLanding({
                       variant={plan.popular ? "default" : "outline"}
                       className={
                         plan.popular
-                          ? "glow-border mt-7 h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]"
+                          ? "mt-7 h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]"
                           : "mt-7 h-11 px-6"
                       }
                       frameTitle={`Schedule a consultation about ${plan.name}`}
@@ -1343,7 +1341,7 @@ export function DentalPackagesLanding({
             </h2>
           </FadeUp>
           <FadeUp delay={0.08}>
-            <div className="mt-10 overflow-x-auto rounded-2xl border border-border bg-card">
+            <div className="mt-10 overflow-x-auto rounded-md border border-border bg-card">
               <table className="w-full min-w-[900px] border-collapse text-sm">
                 <caption className="sr-only">
                   Dental website plan comparison: specifications and features by
@@ -1365,7 +1363,7 @@ export function DentalPackagesLanding({
                       >
                         {plan.name}
                         {plan.popular && (
-                          <span className="mt-1 block text-[10px] font-normal uppercase tracking-wider text-primary/70">
+                          <span className="mt-1 block text-xs font-normal uppercase tracking-wider text-primary">
                             Most popular
                           </span>
                         )}
@@ -1390,7 +1388,7 @@ export function DentalPackagesLanding({
                           key={`${row.label}-${PUBLIC_PLANS[i].id}`}
                           className={`px-5 py-4 ${
                             value === "—"
-                              ? "text-muted-foreground/40"
+                              ? "text-muted-foreground"
                               : PLANS[i].popular
                                 ? "text-foreground"
                                 : "text-foreground/80"
@@ -1430,10 +1428,9 @@ export function DentalPackagesLanding({
 
           <div className="mt-12 grid gap-5 lg:grid-cols-2">
             <FadeUp>
-              <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-8 backdrop-blur-md">
-                <div className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-indigo-500/15 blur-3xl" />
+              <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-card p-8">
                 <div className="relative">
-                  <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-primary/10">
+                  <span className="flex size-11 items-center justify-center rounded-md border border-border bg-primary/10">
                     <AI_CHATBOT.icon className="size-5 text-primary" />
                   </span>
                   <h3 className="mt-5 text-xl font-semibold tracking-tight">
@@ -1461,11 +1458,9 @@ export function DentalPackagesLanding({
             </FadeUp>
 
             <FadeUp delay={0.08}>
-              <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-8 backdrop-blur-md">
-                <div className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-primary/20 blur-3xl" />
-                <div className="pointer-events-none absolute -bottom-24 -left-24 size-56 rounded-full bg-emerald-500/10 blur-3xl" />
+              <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-card p-8">
                 <div className="relative">
-                  <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-primary/10">
+                  <span className="flex size-11 items-center justify-center rounded-md border border-border bg-primary/10">
                     <AI_RECEPTIONIST.icon className="size-5 text-primary" />
                   </span>
                   <h3 className="mt-5 text-xl font-semibold tracking-tight">
@@ -1533,7 +1528,7 @@ export function DentalPackagesLanding({
           </div>
 
           <FadeUp delay={0.12}>
-            <div className="mt-5 rounded-2xl border border-primary/25 bg-primary/[0.04] p-7">
+            <div className="mt-5 rounded-md border border-primary/25 bg-primary/[0.04] p-7">
               <p className="flex items-center gap-2 text-sm font-medium text-primary">
                 <Crown className="size-4" />
                 Included in Signature AI Practice
@@ -1569,7 +1564,7 @@ export function DentalPackagesLanding({
             </p>
           </FadeUp>
           <FadeUp delay={0.08}>
-            <div className="mt-10 overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="mt-10 overflow-hidden rounded-md border border-border bg-card">
               <table className="w-full border-collapse text-sm">
                 <caption className="sr-only">
                   Optional add-on services and investment
@@ -1636,7 +1631,7 @@ export function DentalPackagesLanding({
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {PAYMENT_TERMS.map((term, i) => (
               <FadeUp key={term.share} delay={i * 0.08}>
-                <div className="h-full rounded-xl border border-border bg-card p-6">
+                <div className="h-full rounded-md border border-border bg-card p-6">
                   <p className="text-4xl font-semibold tracking-tight text-primary">
                     {term.share}
                   </p>
@@ -1685,7 +1680,7 @@ export function DentalPackagesLanding({
             </div>
           </FadeUp>
           <FadeUp delay={0.08}>
-            <div className="mt-8 rounded-2xl border border-primary/25 bg-primary/[0.04] p-7">
+            <div className="mt-8 rounded-md border border-primary/25 bg-primary/[0.04] p-7">
               <p className="font-medium tracking-tight">
                 When a package isn&apos;t enough
               </p>
@@ -1736,8 +1731,7 @@ export function DentalPackagesLanding({
       <section className="border-t border-border-subtle py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <FadeUp>
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-10 text-center lg:p-14">
-              <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-primary/20 blur-3xl" />
+            <div className="relative overflow-hidden rounded-md border border-border bg-card p-10 text-center lg:p-14">
               <div className="relative mx-auto max-w-2xl">
                 <h2
                   id={headingIds["Not sure which plan fits your clinic?"]}
@@ -1755,7 +1749,7 @@ export function DentalPackagesLanding({
                   <BookingCta
                     fallbackHref={CONTACT_HREF}
                     size="lg"
-                    className="glow-border h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]"
+                    className="h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]"
                     frameTitle="Book a free clinic audit"
                   >
                     Book a Free Clinic Audit

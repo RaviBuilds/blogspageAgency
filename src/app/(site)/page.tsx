@@ -55,9 +55,9 @@ export const revalidate = 300;
  * `contact-form.tsx`; only the order around it moved.
  *
  * Protected contracts honoured here: the `webSiteNode` JSON-LD stays rendered
- * on this page; every section keeps its anchor id; ComparisonSection is
- * retired from the composition (zero inbound `#comparison` links verified at
- * plan time; the file stays in the repo, deprecated, not deleted).
+ * on this page; every section keeps its anchor id; the unreferenced
+ * ComparisonSection and BusinessOutcomes files were removed in the visual
+ * overhaul (zero inbound `#comparison` links verified at plan time).
  */
 export default function HomePage() {
   return (
@@ -67,8 +67,8 @@ export default function HomePage() {
         Hero island isolation: `.dark` scopes the approved dark island
         palette onto the Hero's subtree, while `.hero-island` — defined in
         `globals.css` — pins the exact values the Hero's subtree resolves.
-        The Active Blueprint (`hero-system/**`) is module-scoped and sits
-        inside the same boundary, untouched.
+        The hero stage sits inside the same boundary. `hero-system/` now holds
+        only the engine and topology modules covered by unit tests.
       */}
       <div className="dark hero-island">
         <Hero />

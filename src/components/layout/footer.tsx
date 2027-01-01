@@ -2,15 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Github, Linkedin, Twitter, type LucideIcon } from "lucide-react";
 import { SOCIAL_PROFILES } from "@/lib/site";
 import { serviceRoutes, STATIC_ROUTES } from "@/lib/routes";
-
-/* ─────────────────────────────────────────────────────────────────────────────
-   MOTION PRIMITIVES
-   ───────────────────────────────────────────────────────────────────────────── */
-const SPRING = { type: "spring", stiffness: 150, damping: 18, mass: 0.8 } as const;
 
 /* ─────────────────────────────────────────────────────────────────────────────
    DATA
@@ -40,6 +34,7 @@ if (!webDevelopmentRoute) {
 
 const footerLinks = {
   Services: [
+    { label: "All Services", href: "/services" },
     { label: webDesignRoute.label, href: webDesignRoute.path },
     { label: webDevelopmentRoute.label, href: webDevelopmentRoute.path },
     ...serviceRoutes().map((route) => ({
@@ -49,7 +44,7 @@ const footerLinks = {
   ],
   Company: [
     { label: "About", href: "/about" },
-    { label: "Process", href: "/#process" },
+    { label: "Process", href: "/process" },
     { label: "Solutions", href: "/solutions" },
     { label: "Blog", href: "/blogs" },
     { label: "Contact", href: "/contact" },
@@ -70,37 +65,17 @@ const SOCIAL_ICONS: Record<string, LucideIcon> = {
 };
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   ANIMATED FOOTER LINK
-   Line animates in from left on hover; text shifts right slightly.
+   FOOTER LINK
+   Underline draws in from the left on hover and focus (CSS, `.link-draw`).
    ───────────────────────────────────────────────────────────────────────────── */
 function FooterLink({ href, label }: { href: string; label: string }) {
   return (
-    <motion.div initial="rest" whileHover="hover" animate="rest">
-      <Link
-        href={href}
-        className="group relative inline-flex items-center text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        {/* Underline from left */}
-        <motion.span
-          className="absolute -bottom-0.5 left-0 h-px bg-muted-foreground"
-          variants={{
-            rest: { width: "0%" },
-            hover: { width: "100%" },
-          }}
-          transition={SPRING}
-        />
-        <motion.span
-          className="inline-block"
-          variants={{
-            rest: { x: 0 },
-            hover: { x: 4 },
-          }}
-          transition={SPRING}
-        >
-          {label}
-        </motion.span>
-      </Link>
-    </motion.div>
+    <Link
+      href={href}
+      className="focus-ring link-draw inline-flex min-h-8 items-center text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
+    >
+      {label}
+    </Link>
   );
 }
 
@@ -109,14 +84,14 @@ function FooterLink({ href, label }: { href: string; label: string }) {
    ───────────────────────────────────────────────────────────────────────────── */
 export function Footer() {
   return (
-    <footer className="dark border-t border-border bg-background">
-      <div className="mx-auto max-w-6xl px-6 py-16 lg:px-8">
+    <footer className="dark film-grain overflow-hidden border-t border-border bg-background text-foreground">
+      <div className="relative z-[2] mx-auto max-w-7xl px-6 pt-20 lg:px-10">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-5">
           {/* Brand column */}
           <div className="lg:col-span-2">
             <Link
               href="/"
-              className="inline-flex items-center"
+              className="focus-ring inline-flex items-center"
               aria-label="Blogspage — home"
             >
               {/* Footer mark is always below the fold, so it stays lazy (no
@@ -131,17 +106,14 @@ export function Footer() {
                 className="h-10 w-auto"
               />
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-text-subtle">
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
               Premium AI automation &amp; product engineering. We build
               intelligent systems that sell, qualify, and scale — so ambitious
               founders can grow without the headcount.
             </p>
-            <p className="mt-4 text-xs tracking-wide text-text-subtle">
-              Engineering globally · Based in Hyderabad, India
-            </p>
 
             {/* Social */}
-            <div className="mt-6 flex gap-3">
+            <div className="mt-8 flex gap-3">
               {SOCIAL_PROFILES.map(({ label, href }) => {
                 const Icon = SOCIAL_ICONS[label];
                 return (
@@ -151,7 +123,7 @@ export function Footer() {
                     aria-label={label}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex size-9 items-center justify-center rounded-lg border border-border text-text-subtle transition-colors duration-200 hover:border-border-strong hover:text-foreground"
+                    className="focus-ring flex size-11 items-center justify-center rounded-sm border border-border text-muted-foreground transition-colors duration-300 hover:border-border-strong hover:text-foreground"
                   >
                     <Icon className="size-4" />
                   </Link>
@@ -163,10 +135,8 @@ export function Footer() {
           {/* Link columns */}
           {Object.entries(footerLinks).map(([category, links]) => (
             <div key={category}>
-              <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                {category}
-              </h3>
-              <ul className="mt-4 space-y-3">
+              <h3 className="mono-index">{category}</h3>
+              <ul className="mt-5 space-y-1">
                 {links.map((link) => (
                   <li key={link.label}>
                     <FooterLink href={link.href} label={link.label} />
@@ -178,14 +148,27 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border-subtle pt-8 sm:flex-row">
-          <p className="text-xs text-text-subtle">
+        <div className="mt-20 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 sm:flex-row sm:items-center">
+          <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} Blogspage. All rights reserved.
           </p>
-          <p className="text-xs text-text-subtle">
+          <p className="mono-index normal-case tracking-wide">
+            Engineering globally · Based in Hyderabad, India
+          </p>
+          <p className="text-xs text-muted-foreground">
             Designed &amp; engineered with obsessive attention to detail.
           </p>
         </div>
+      </div>
+
+      {/* Fluid live-text wordmark stays inside padded bounds at every viewport. */}
+      <div className="relative z-[2] mx-auto mt-10 w-full max-w-[1920px] overflow-hidden px-[clamp(1.5rem,3vw,3.5rem)] pb-[clamp(1.25rem,2.5vw,2.5rem)] [container-type:inline-size]">
+        <p
+          aria-hidden="true"
+          className="whitespace-nowrap text-center font-display text-[clamp(3.35rem,13.2cqw,15.5rem)] italic leading-[0.75] tracking-[-0.055em] text-foreground"
+        >
+          BLOGSPAGE AI
+        </p>
       </div>
     </footer>
   );

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
-import { Sparkles, Send, X, CheckCircle2 } from "lucide-react";
+import { MessageCircle, Send, X, CheckCircle2 } from "lucide-react";
 
 const QUICK_REPLIES = [
   "I need an AI agent",
@@ -63,19 +63,19 @@ export default function ChatWidget() {
   return (
     <div className="dark fixed bottom-6 right-6 z-50 flex flex-col items-end">
       {isOpen && (
-        <div className="mb-4 flex h-[540px] w-[380px] max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-2xl border border-border bg-popover/95 shadow-2xl shadow-black/50 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4">
+        <div className="film-grain mb-4 flex h-[540px] w-[380px] max-w-[calc(100vw-3rem)] flex-col overflow-hidden rounded-md border border-border-strong bg-background text-foreground animate-in fade-in slide-in-from-bottom-4 motion-reduce:animate-none">
           {/* ─── Header ─── */}
-          <div className="flex items-center justify-between border-b border-border-subtle px-5 py-4">
+          <div className="relative z-[2] flex items-center justify-between border-b border-border px-5 py-4">
             <div className="flex items-center gap-3">
-              <div className="relative flex size-9 items-center justify-center rounded-full border border-accent-blue/20 bg-accent-blue/10">
-                <Sparkles className="size-4 text-accent-blue" />
-                <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-popover bg-success" />
+              <div className="relative flex size-9 items-center justify-center rounded-sm border border-border bg-card">
+                <MessageCircle className="size-4 text-foreground" />
+                <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-background bg-sage" />
               </div>
               <div>
-                <h3 className="text-sm font-semibold leading-tight text-foreground">
+                <h3 className="font-display text-xl leading-tight tracking-tight text-foreground">
                   Sweety
                 </h3>
-                <p className="text-[11px] text-text-subtle">
+                <p className="mono-index text-xs normal-case tracking-wide">
                   AI Sales Agent · Online
                 </p>
               </div>
@@ -83,7 +83,7 @@ export default function ChatWidget() {
             <button
               onClick={() => setIsOpen(false)}
               aria-label="Close chat"
-              className="flex size-7 items-center justify-center rounded-full border border-border-subtle text-text-subtle transition-colors hover:border-border-strong hover:text-foreground"
+              className="focus-ring flex size-11 items-center justify-center rounded-sm border border-border text-muted-foreground transition-colors duration-300 hover:border-border-strong hover:text-foreground"
             >
               <X className="size-3.5" />
             </button>
@@ -92,11 +92,11 @@ export default function ChatWidget() {
           {/* ─── Messages Area ─── */}
           <div
             ref={scrollRef}
-            className="flex-1 space-y-4 overflow-y-auto px-4 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="relative z-[2] flex-1 space-y-4 overflow-y-auto px-4 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {/* Welcome message */}
             <div className="flex justify-start">
-              <div className="max-w-[88%] rounded-2xl rounded-tl-sm border-l-2 border-accent-blue/50 bg-card/60 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
+              <div className="max-w-[88%] rounded-md rounded-tl-none border-l-2 border-vermilion bg-card px-4 py-3 text-sm leading-relaxed text-muted-foreground">
                 {WELCOME}
               </div>
             </div>
@@ -108,7 +108,7 @@ export default function ChatWidget() {
                   <button
                     key={q}
                     onClick={() => send(q)}
-                    className="rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-all duration-200 hover:border-accent-blue/30 hover:bg-accent-blue/10 hover:text-foreground"
+                    className="focus-ring min-h-9 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground transition-colors duration-300 hover:border-vermilion hover:text-foreground"
                   >
                     {q}
                   </button>
@@ -133,10 +133,10 @@ export default function ChatWidget() {
                   className={`flex ${isUser ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                    className={`max-w-[88%] whitespace-pre-wrap rounded-md px-4 py-3 text-sm leading-relaxed ${
                       isUser
-                        ? "rounded-tr-sm bg-card text-foreground"
-                        : "rounded-tl-sm border-l-2 border-accent-blue/50 bg-card/60 text-muted-foreground"
+                        ? "rounded-tr-none bg-foreground text-background"
+                        : "rounded-tl-none border-l-2 border-vermilion bg-card text-muted-foreground"
                     }`}
                   >
                     {text}
@@ -147,7 +147,7 @@ export default function ChatWidget() {
 
             {/* Lead captured indicator */}
             {leadCaptured && (
-              <div className="flex items-center justify-center gap-2 py-2 text-xs text-success">
+              <div className="flex items-center justify-center gap-2 py-2 text-xs text-sage">
                 <CheckCircle2 className="size-3.5" />
                 Details captured — our team will reach out soon.
               </div>
@@ -156,10 +156,10 @@ export default function ChatWidget() {
             {/* Loading dots */}
             {isLoading && (
               <div className="flex justify-start">
-                <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-sm border-l-2 border-accent-blue/50 bg-card/60 px-4 py-3">
-                  <span className="size-1.5 animate-bounce rounded-full bg-text-disabled [animation-delay:-0.3s]" />
-                  <span className="size-1.5 animate-bounce rounded-full bg-text-disabled [animation-delay:-0.15s]" />
-                  <span className="size-1.5 animate-bounce rounded-full bg-text-disabled" />
+                <div className="flex items-center gap-1.5 rounded-md rounded-tl-none border-l-2 border-vermilion bg-card px-4 py-3">
+                  <span className="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-text-disabled [animation-delay:-0.3s]" />
+                  <span className="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-text-disabled [animation-delay:-0.15s]" />
+                  <span className="size-1.5 animate-bounce motion-reduce:animate-none rounded-full bg-text-disabled" />
                 </div>
               </div>
             )}
@@ -168,19 +168,19 @@ export default function ChatWidget() {
           {/* ─── Input Form ─── */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-border-subtle px-4 py-3"
+            className="relative z-[2] flex items-center gap-2 border-t border-border px-4 py-3"
           >
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type your message…"
-              className="flex-1 rounded-full border border-border bg-card px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-200 focus:border-border-strong focus:bg-popover"
+              className="min-h-11 flex-1 rounded-sm border border-border bg-card px-4 text-sm text-foreground placeholder:text-muted-foreground outline-none transition-colors duration-300 focus:border-vermilion"
             />
             <button
               type="submit"
               disabled={isLoading || !input.trim()}
               aria-label="Send message"
-              className="flex size-9 items-center justify-center rounded-full bg-accent-blue/80 text-primary-foreground transition-all duration-200 hover:bg-accent-blue disabled:opacity-40 disabled:hover:bg-accent-blue/80"
+              className="focus-ring flex size-11 items-center justify-center rounded-full bg-vermilion text-primary-foreground transition-colors duration-300 hover:bg-vermilion-hover disabled:opacity-40 disabled:hover:bg-vermilion"
             >
               <Send className="size-3.5" />
             </button>
@@ -192,9 +192,9 @@ export default function ChatWidget() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         aria-label={isOpen ? "Close chat" : "Chat with Sweety"}
-        className="flex size-14 items-center justify-center rounded-full border border-border bg-popover/90 text-accent-blue shadow-2xl shadow-accent-blue/20 backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-accent-blue/30 hover:shadow-accent-blue/30"
+        className="focus-ring flex size-14 items-center justify-center rounded-md border border-border-strong bg-background text-foreground transition-colors duration-300 hover:border-vermilion hover:text-vermilion"
       >
-        {isOpen ? <X className="size-5" /> : <Sparkles className="size-5" />}
+        {isOpen ? <X className="size-5" /> : <MessageCircle className="size-5" />}
       </button>
     </div>
   );

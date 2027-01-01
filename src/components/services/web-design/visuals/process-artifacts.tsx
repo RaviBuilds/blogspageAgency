@@ -38,7 +38,7 @@ function Plate({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-border bg-card p-3.5 ${className ?? ""}`}
+      className={`overflow-hidden rounded-md border border-border bg-card p-3.5 ${className ?? ""}`}
       style={style}
     >
       {children}
@@ -100,7 +100,7 @@ export function WireframeArtifact() {
             <span className="mt-0.5 h-4 w-16 rounded-full border border-border-strong" />
           </span>
           <span className="flex flex-[2] items-center justify-center border border-dashed border-border-strong">
-            <span className="text-[0.5rem] font-medium uppercase tracking-[0.1em] text-text-disabled">
+            <span className="text-[0.5rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
               Media
             </span>
           </span>
@@ -129,7 +129,7 @@ export function UiArtifact() {
       <div
         className="flex gap-2.5 px-3.5 pb-3.5 pt-1"
         style={{
-          background: `linear-gradient(150deg, ${alpha(BLUE, 0.09)} 0%, transparent 65%)`,
+          background: "none",
         }}
       >
         <span className="flex flex-[3] flex-col gap-1.5">
@@ -141,7 +141,7 @@ export function UiArtifact() {
         <span
           className="flex flex-[2] items-center justify-center rounded"
           style={{
-            background: `linear-gradient(135deg, ${alpha(VIOLET, 0.22)}, ${alpha(CYAN, 0.12)})`,
+            background: "none",
           }}
         />
       </div>
@@ -209,14 +209,14 @@ export function ReviewArtifact() {
 /** 05 — Launch: the finished page inside a browser window, plus a status rail. */
 export function LaunchArtifact() {
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_18px_40px_-28px_rgb(14_21_36/0.45)]">
+    <div className="overflow-hidden rounded-md border border-border bg-card">
       <BrowserChrome />
       <div>
         <MockNav accent={BLUE} />
         <div
           className="flex gap-2.5 px-3.5 pb-3 pt-1"
           style={{
-            background: `linear-gradient(150deg, ${alpha(BLUE, 0.1)} 0%, transparent 62%)`,
+            background: "none",
           }}
         >
           <span className="flex flex-[3] flex-col gap-1.5">
@@ -228,7 +228,7 @@ export function LaunchArtifact() {
           <span
             className="flex flex-[2] rounded"
             style={{
-              background: `linear-gradient(135deg, ${alpha(CYAN, 0.2)}, ${alpha(BLUE, 0.12)})`,
+              background: "none",
             }}
           />
         </div>

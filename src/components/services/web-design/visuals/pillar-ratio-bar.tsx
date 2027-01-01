@@ -27,7 +27,7 @@ import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 
 import { useMotionReady } from "@/components/home/progress-reveal";
-import { EASE } from "@/lib/motion";
+import { EASE_STUDIO } from "@/lib/motion";
 import { PILLAR_TONE, type PillarAccent } from "@/lib/web-design-visual-system";
 import { cn } from "@/lib/utils";
 
@@ -101,7 +101,7 @@ export function PillarRatioBar({
                 transition={
                   settled
                     ? { duration: 0 }
-                    : { duration: 0.9, delay: 0.1 + i * 0.12, ease: EASE }
+                    : { duration: 0.9, delay: 0.1 + i * 0.12, ease: EASE_STUDIO }
                 }
               />
             </span>
@@ -157,7 +157,7 @@ export function PillarRatioBar({
                 </span>
                 <span
                   className={cn(
-                    "mt-0.5 block leading-snug text-text-disabled",
+                    "mt-0.5 block leading-snug text-muted-foreground",
                     display ? "text-xs sm:text-sm" : "text-[0.625rem] sm:text-[0.6875rem]",
                   )}
                 >

@@ -71,7 +71,7 @@ export function ProcessSection() {
                       {/* NODE — carries the phase number as real text, so the
                           sequence survives without the spine. */}
                       <span
-                        className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border bg-card text-sm font-semibold tracking-tight tabular-nums shadow-[0_6px_16px_-10px_rgb(14_21_36/0.5)]"
+                        className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border bg-card text-sm font-semibold tracking-tight tabular-nums"
                         style={{ borderColor: alpha(accent, 0.35), color: accent }}
                       >
                         {phase.step}
@@ -91,7 +91,7 @@ export function ProcessSection() {
                               <span className={`${TYPE_MICRO}`} style={{ color: accent }}>
                                 Phase {phase.step}
                               </span>
-                              <span aria-hidden className="text-text-disabled">
+                              <span aria-hidden className="text-muted-foreground">
                                 ·
                               </span>
                               <span className="text-sm font-medium leading-snug tracking-tight text-text-subtle">
@@ -119,7 +119,7 @@ export function ProcessSection() {
 
                           {/* ── WHAT YOU GET ────────────────────────────── */}
                           <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                            <span className={`${TYPE_MICRO} text-text-disabled`}>
+                            <span className={`${TYPE_MICRO} text-muted-foreground`}>
                               What you get
                             </span>
                             <span className="max-w-[48ch] text-sm font-medium leading-snug text-foreground">

@@ -103,7 +103,7 @@ export function WebDevelopmentHero() {
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "radial-gradient(60% 55% at 12% -6%, rgba(67, 83, 201, 0.11), transparent 68%), radial-gradient(45% 45% at 92% 10%, rgba(124, 58, 237, 0.06), transparent 70%)",
+            "none",
         }}
       />
       {/* A hairline grid — the page's "blueprint" signature. Slightly tighter
@@ -114,7 +114,7 @@ export function WebDevelopmentHero() {
         className="pointer-events-none absolute inset-0 -z-10 opacity-[0.04]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #0E1524 1px, transparent 1px), linear-gradient(to bottom, #0E1524 1px, transparent 1px)",
+            "linear-gradient(to right, #18191B 1px, transparent 1px), linear-gradient(to bottom, #18191B 1px, transparent 1px)",
           backgroundSize: "56px 56px",
           maskImage: "radial-gradient(75% 55% at 50% 0%, black 10%, transparent 75%)",
           WebkitMaskImage: "radial-gradient(75% 55% at 50% 0%, black 10%, transparent 75%)",
@@ -125,16 +125,21 @@ export function WebDevelopmentHero() {
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-12">
           {/* ── COPY ─────────────────────────────────────────────────────── */}
           <div className="lg:col-span-7">
+            <div className="flex items-end gap-5 border-t border-border pt-5">
+              <span aria-hidden className="font-mono text-6xl leading-none tracking-tight text-foreground tabular">
+                01
+              </span>
+            </div>
             <p className={`${TYPE_MICRO} flex items-start gap-2.5 text-text-subtle`}>
               <span
                 aria-hidden
-                className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent-violet"
+                className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-primary"
               />
               <span className="max-w-[38ch] leading-relaxed">{eyebrow}</span>
             </p>
 
             <h1
-              className="mt-7 text-[clamp(2.375rem,5.4vw,4.5rem)] font-semibold leading-[0.95] tracking-tighter text-foreground text-balance"
+              className="display-lg mt-7 text-foreground"
               style={{ opacity: 1 }}
             >
               <BrandRevealWords text={h1} brandFromWord={brandFromWord} />
@@ -160,7 +165,7 @@ export function WebDevelopmentHero() {
                 variant="outline"
                 size="lg"
                 asChild
-                className="h-12 rounded-full border-border bg-card/70 px-6 text-sm font-semibold text-foreground backdrop-blur-sm transition-all duration-200 hover:border-border-strong hover:bg-card"
+                className="h-12 rounded-full border-border bg-transparent px-6 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-foreground/40 hover:bg-card"
               >
                 <Link href="#proof">
                   <span>{secondaryCtaLabel}</span>
@@ -169,7 +174,7 @@ export function WebDevelopmentHero() {
               </Button>
             </div>
 
-            <p className="mt-5 max-w-[48ch] text-xs leading-relaxed text-text-disabled">
+            <p className="mt-5 max-w-[48ch] text-sm leading-relaxed text-muted-foreground">
               {microcopy}
             </p>
           </div>

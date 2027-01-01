@@ -5,9 +5,10 @@ import { client } from "@/sanity/lib/client";
 import { POSTS_PAGE_QUERY, POSTS_COUNT_QUERY, type PostCard } from "@/sanity/lib/queries";
 import { buildMetadata } from "@/lib/seo";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
+import { BlogHeader } from "@/components/blogs/blog-header";
 import { PostListing } from "@/components/blogs/post-listing";
 import { Pagination } from "@/components/blogs/pagination";
-import { PAGE_SIZE } from "@/app/(site)/blogs/page";
+import { PAGE_SIZE } from "@/lib/blog-constants";
 
 export const revalidate = 300; // Index updates more often than individual posts.
 
@@ -68,30 +69,32 @@ export default async function BlogsPagedPage({ params }: Props) {
 
   return (
     <>
-      {/* Hero */}
-      <section className="border-b border-border bg-background">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8 lg:py-28">
+      <BlogHeader
+        poster={true}
+        breadcrumb={
           <Breadcrumb
             trail={[
               { name: "Blog", path: "/blogs" },
               { name: `Page ${page}`, path: `/blogs/page/${page}` },
             ]}
           />
-          <p className="mt-6 text-sm font-medium tracking-wide text-primary">
-            Journal
-          </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Insights &amp; Engineering
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        }
+        eyebrow="Journal"
+        title={
+          <>
+            Insights &amp; <span className="serif-em">Engineering</span>
+          </>
+        }
+        description={
+          <p>
             Technical deep-dives and web architecture — engineering playbooks,
             AI automation, and the systems behind scalable digital products.
           </p>
-        </div>
-      </section>
+        }
+      />
 
       {/* Post grid */}
-      <section className="mx-auto max-w-6xl bg-background px-6 py-16 lg:px-8 lg:py-24">
+      <section className="mx-auto max-w-6xl bg-background px-6 py-12 lg:px-8 lg:py-20">
         <PostListing posts={posts} />
         <Pagination currentPage={page} totalPages={totalPages} basePath="/blogs" />
       </section>

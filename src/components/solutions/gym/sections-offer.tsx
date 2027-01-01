@@ -1,4 +1,4 @@
-import { ArrowRight, Bot, MessageCircle, UserRound } from "lucide-react";
+import { Bot, MessageCircle, UserRound } from "lucide-react";
 
 import { ScrollReveal } from "@/components/home/scroll-reveal";
 import { cn } from "@/lib/utils";
@@ -102,11 +102,11 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
         {/* the conversation */}
         <div>
           <Kicker className="text-[#8696a0]">Illustrative example</Kicker>
-          <div aria-hidden className="mt-3 overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#0b141a] shadow-[0_50px_120px_-40px_rgba(0,0,0,0.95)]">
+          <div aria-hidden className="mt-3 overflow-hidden rounded-md border border-white/10 bg-[#0b141a]">
             <WhatsAppHeader title="Gym team" subtitle="WhatsApp · Example gym" />
-            <div className="relative flex min-h-[19rem] flex-col justify-end gap-3 bg-[radial-gradient(circle_at_20%_10%,rgba(255,255,255,0.03),transparent_60%)] p-4 sm:p-6">
-              <span className="self-center rounded-md bg-[#182229] px-2.5 py-1 text-[0.6875rem] text-[#8696a0]">Today</span>
-              <span className="gym-typing absolute bottom-6 right-6 flex gap-1 rounded-xl bg-[#005c4b] px-3.5 py-3" style={d(0)}>
+            <div className="relative flex min-h-[19rem] flex-col justify-end gap-3  p-4 sm:p-6">
+              <span className="self-center rounded-md bg-[#182229] px-2.5 py-1 text-xs text-[#8696a0]">Today</span>
+              <span className="gym-typing absolute bottom-6 right-6 flex gap-1 rounded-md bg-[#005c4b] px-3.5 py-3" style={d(0)}>
                 {[0, 1, 2].map((n) => (
                   <span key={n} className="size-1.5 rounded-full bg-white/70" />
                 ))}
@@ -126,7 +126,7 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
 
         {/* what the team knows */}
         <div className="relative lg:pl-10">
-          <span aria-hidden className="absolute left-0 top-6 hidden h-[calc(100%-3rem)] w-px bg-gradient-to-b from-[#25d366]/60 via-white/15 to-transparent lg:block" />
+          <span aria-hidden className="absolute left-0 top-6 hidden h-[calc(100%-3rem)] w-px bg-[#25d366]/60 lg:block" />
           <p className="gym-rise text-sm font-medium uppercase tracking-[0.16em] text-[#7ee2a8]" style={d(1200)}>
             What your team knows before replying
           </p>
@@ -134,16 +134,16 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
             {ENQUIRY_CONTEXT.map((c, i) => (
               <div
                 key={c.label}
-                className="gym-rise flex items-baseline gap-4 rounded-2xl border border-white/10 bg-white/[0.035] px-5 py-3.5"
+                className="gym-rise flex items-baseline gap-4 rounded-md border border-white/10 bg-white/[0.035] px-5 py-3.5"
                 style={d(1300 + i * 120)}
               >
-                <dt className="w-24 shrink-0 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-foreground/50">{c.label}</dt>
+                <dt className="w-24 shrink-0 font-mono text-xs uppercase tracking-[0.16em] text-foreground/60">{c.label}</dt>
                 <dd className="text-lg font-medium tracking-tight">{c.value}</dd>
               </div>
             ))}
           </dl>
           <p className="gym-rise mt-8 text-lg tracking-tight text-foreground/80" style={d(1900)}>
-            Not <span className="text-foreground/45 line-through decoration-white/40">&ldquo;{BARE_ENQUIRY}&rdquo;</span>
+            Not <span className="text-foreground/60 line-through decoration-white/40">&ldquo;{BARE_ENQUIRY}&rdquo;</span>
           </p>
           <p className="gym-rise mt-2 text-sm leading-relaxed text-muted-foreground" style={d(1950)}>
             The team starts with the visitor&apos;s goal, their experience level and the program they looked at, not a bare
@@ -155,7 +155,7 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
       {/* the handoff strip */}
       <InView className="mt-20 lg:mt-24" threshold={0.4}>
         <ol className="relative grid gap-6 md:grid-cols-4 md:gap-4">
-          <span aria-hidden className="gym-grow-x absolute left-[12.5%] right-[12.5%] top-5 hidden h-px bg-gradient-to-r from-primary/60 via-[#25d366]/60 to-white/80 md:block" />
+          <span aria-hidden className="gym-grow-x absolute left-[12.5%] right-[12.5%] top-5 hidden h-px bg-primary/60 md:block" />
           {HANDOFF.map((step, i) => {
             const last = i === HANDOFF.length - 1;
             return (
@@ -166,7 +166,7 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
                     last ? "border-white bg-white text-black" : "border-[#25d366]/40 bg-[#0a1115] text-[#7ee2a8]",
                   )}
                 >
-                  {last ? <UserRound className="size-4" /> : String(i + 1).padStart(2, "0")}
+                  {last ? <UserRound className="size-4" /> : <span aria-hidden className="size-1.5 rounded-full bg-current" />}
                 </span>
                 <span>
                   <span className="block text-lg font-semibold tracking-tight">{step.title}</span>
@@ -180,11 +180,11 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
 
       {/* where AI fits: an add-on that covers gaps and hands over */}
       <ScrollReveal className="mt-20 lg:mt-24">
-        <div className="rounded-3xl border border-dashed border-amber-200/20 bg-[#0d1114] p-6 sm:p-10">
+        <div className="rounded-md border border-dashed border-border bg-[#0F1011] p-6 sm:p-10">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
             <div>
               <div className="flex flex-wrap items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-amber-200/10 text-amber-200">
+                <span className="flex size-9 items-center justify-center rounded-md bg-foreground/5 text-muted-foreground">
                   <Bot className="size-[1.125rem]" />
                 </span>
                 <StatusBadge status="add-on" />
@@ -199,7 +199,7 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
               <ul className="mt-6 space-y-2.5 text-sm text-foreground/85">
                 {AI_JOBS.map((job) => (
                   <li key={job} className="flex gap-3">
-                    <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-amber-200" />
+                    <span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-foreground/5" />
                     {job}
                   </li>
                 ))}
@@ -214,7 +214,7 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
                 captured, and the conversation is handed to a person on your team.
               </p>
               <InView aria-hidden className="relative" threshold={0.4}>
-                <span className="gym-grow-y absolute bottom-8 left-5 top-8 w-px bg-gradient-to-b from-amber-200/40 via-white/20 to-white/80" />
+                <span className="gym-grow-y absolute bottom-8 left-5 top-8 w-px bg-border" />
                 <ol className="space-y-3">
                   {AI_ROUTE.map((step, i) => {
                     const last = i === AI_ROUTE.length - 1;
@@ -223,14 +223,14 @@ export function EnquirySection({ hid }: { hid: HeadingId }) {
                         <span
                           className={cn(
                             "relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full border",
-                            last ? "border-white bg-white text-black" : "border-amber-200/30 bg-[#161a1d] text-amber-200/90",
+                            last ? "border-white bg-white text-black" : "border-border bg-[#161a1d] text-muted-foreground",
                           )}
                         >
                           {last ? <UserRound className="size-4" /> : i === 0 ? <MessageCircle className="size-4" /> : <Bot className="size-4" />}
                         </span>
                         <span
                           className={cn(
-                            "flex flex-1 items-center justify-between gap-3 rounded-2xl border px-4 py-3",
+                            "flex flex-1 items-center justify-between gap-3 rounded-md border px-4 py-3",
                             last ? "border-white/30 bg-white/[0.06]" : "border-white/[0.08] bg-white/[0.02]",
                           )}
                         >

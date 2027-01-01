@@ -38,7 +38,7 @@ function ArtboardLabel({ name, width }: { name: string; width: string }) {
       <span className="text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-text-subtle">
         {name}
       </span>
-      <span className="font-mono text-[0.625rem] text-text-disabled">{width}</span>
+      <span className="font-mono text-[0.625rem] text-muted-foreground">{width}</span>
     </div>
   );
 }
@@ -46,13 +46,13 @@ function ArtboardLabel({ name, width }: { name: string; width: string }) {
 /** The desktop artboard's page design — the fullest of the three. */
 function DesktopArtboard() {
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card">
+    <div className="overflow-hidden rounded-md border border-border bg-card">
       <MockNav accent={BLUE} />
 
       <div
         className="flex gap-4 px-4 pb-5 pt-4"
         style={{
-          background: `linear-gradient(150deg, ${alpha(BLUE, 0.08)} 0%, transparent 62%)`,
+          background: "none",
         }}
       >
         <div className="flex flex-[3] flex-col gap-2">
@@ -64,7 +64,7 @@ function DesktopArtboard() {
             <span className="h-5 w-16 rounded-full border border-border-strong" />
           </span>
         </div>
-        <div className="flex flex-[2] flex-col gap-1.5 rounded-lg border border-border bg-card p-2.5 shadow-sm">
+        <div className="flex flex-[2] flex-col gap-1.5 rounded-md border border-border bg-card p-2.5 shadow-sm">
           <Line w="w-1/2" h="h-1.5" tone="strong" />
           {[0, 1, 2].map((i) => (
             <span
@@ -125,7 +125,7 @@ function DesktopArtboard() {
 /** The tablet artboard — the same design at a middle measure. */
 function TabletArtboard() {
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card">
+    <div className="overflow-hidden rounded-md border border-border bg-card">
       <MockNav accent={BLUE} />
       <div className="flex flex-col gap-2 px-3 pb-3 pt-2">
         <Line w="w-full" h="h-2.5" tone="ink" />
@@ -152,7 +152,7 @@ function TabletArtboard() {
 /** The mobile artboard, with the thumb-zone action pinned to the bottom. */
 function MobileArtboard() {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card">
+    <div className="flex h-full flex-col overflow-hidden rounded-md border border-border bg-card">
       <div className="flex items-center justify-between px-2.5 py-2">
         <span
           className="size-2.5 rounded-[0.2rem]"
@@ -182,7 +182,7 @@ function MobileArtboard() {
         ))}
         <span className="mt-auto flex flex-col gap-1">
           <span className="flex items-center justify-between">
-            <span className="text-[0.5rem] font-medium uppercase tracking-[0.1em] text-text-disabled">
+            <span className="text-[0.5rem] font-medium uppercase tracking-[0.1em] text-muted-foreground">
               Thumb zone
             </span>
             <span
@@ -203,11 +203,11 @@ function StateStrip() {
     <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-border-subtle px-4 py-4 sm:px-6">
       {[
         { label: "Default", ring: "none", bg: BLUE },
-        { label: "Hover", ring: "none", bg: "#3645AE" },
+        { label: "Hover", ring: "none", bg: "#A83B1F" },
         { label: "Focus", ring: "ring", bg: BLUE },
       ].map((state) => (
         <span key={state.label} className="flex flex-col gap-1.5">
-          <span className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-text-disabled">
+          <span className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">
             {state.label}
           </span>
           <span
@@ -222,7 +222,7 @@ function StateStrip() {
       ))}
 
       <span className="flex flex-col gap-1.5">
-        <span className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-text-disabled">
+        <span className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">
           Field
         </span>
         <span
@@ -234,7 +234,7 @@ function StateStrip() {
       </span>
 
       <span className="flex flex-col gap-1.5">
-        <span className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-text-disabled">
+        <span className="text-[0.5625rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">
           Spacing
         </span>
         <span className="flex items-center gap-1">
@@ -254,7 +254,7 @@ function StateStrip() {
 export function DesignShowcase() {
   return (
     <div
-      className="relative overflow-hidden rounded-2xl border border-border bg-background-subtle shadow-[0_40px_90px_-56px_rgb(14_21_36/0.4)]"
+      className="relative overflow-hidden rounded-md border border-border bg-background-subtle"
       style={{
         backgroundImage:
           "radial-gradient(rgba(14, 21, 36, 0.07) 1px, transparent 1px)",
@@ -262,7 +262,7 @@ export function DesignShowcase() {
       }}
     >
       {/* Canvas toolbar. Abstract: a file mark, a frame count rail, a zoom pill. */}
-      <div className="flex items-center gap-3 border-b border-border bg-card/80 px-4 py-2.5 backdrop-blur-sm sm:px-6">
+      <div className="flex items-center gap-3 border-b border-border bg-card/80 px-4 py-2.5 sm:px-6">
         <span
           className="size-3.5 rounded-[0.25rem]"
           style={{ backgroundColor: alpha(VIOLET, 0.8) }}

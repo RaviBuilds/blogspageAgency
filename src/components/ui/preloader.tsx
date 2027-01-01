@@ -140,12 +140,6 @@ export function Preloader() {
           aria-hidden="true"
           className="dark fixed inset-0 z-[99] flex flex-col items-center justify-center bg-background"
         >
-          {/* Subtle background glow */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(130,143,255,0.08),transparent_60%)] blur-[80px]"
-          />
-
           {/* Counter — text written by the RAF loop through `counterRef` */}
           <div className="relative flex flex-col items-center gap-6">
             <p
@@ -163,7 +157,7 @@ export function Preloader() {
             <div className="h-px w-48 overflow-hidden rounded-full bg-border-subtle">
               <div
                 ref={barRef}
-                className="h-full bg-gradient-to-r from-accent-blue to-accent-violet transition-[width] duration-100 ease-out"
+                className="h-full bg-vermilion transition-[width] duration-100 ease-out"
                 style={{ width: "0%" }}
               />
             </div>

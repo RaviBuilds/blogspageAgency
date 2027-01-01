@@ -40,7 +40,7 @@ export function BoundaryStack({ className }: { className?: string }) {
       {/* ── THE DESIGN LAYER ───────────────────────────────────────────────
           A page surface, drawn with Web Design's own atoms. Ends on a form,
           because the form is where the two layers meet. */}
-      <div className="overflow-hidden rounded-t-xl border border-b-0 border-border bg-card shadow-[0_18px_40px_-34px_rgb(14_21_36/0.4)]">
+      <div className="overflow-hidden rounded-t-xl border border-b-0 border-border bg-card">
         <MockNav accent={design} />
         <div className="border-t border-border-subtle px-4 pb-4 pt-4">
           <Line w="w-2/3" h="h-2.5" tone="ink" />
@@ -67,7 +67,7 @@ export function BoundaryStack({ className }: { className?: string }) {
       <div
         className="relative border-x border-border bg-background-subtle px-4 py-3"
         style={{
-          backgroundImage: `linear-gradient(180deg, ${alpha(design, 0.05)}, ${alpha(system, 0.06)})`,
+          backgroundImage: "none",
         }}
       >
         <div className="flex items-center justify-between gap-3 text-[0.625rem] font-semibold uppercase tracking-[0.12em]">

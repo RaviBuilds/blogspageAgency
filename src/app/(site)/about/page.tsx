@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { buildMetadata } from "@/lib/seo";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { ROUTE_MEDIA } from "@/lib/studio-media";
 import { Breadcrumb } from "@/components/seo/breadcrumb";
 import { NICHES } from "@/lib/niches";
 import { DELIVERY_MODELS } from "@/components/home/delivery-models";
@@ -24,26 +26,34 @@ export default function AboutPage() {
   const mirroredProjects = projects.slice(0, MIRRORED_PROJECT_COUNT);
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-24 lg:px-8 lg:py-32">
+    <div className="mx-auto max-w-6xl px-6 pb-24 pt-16 lg:px-8 lg:pb-32 lg:pt-24">
       <Breadcrumb trail={[{ name: "About", path: "/about" }]} />
 
       {/* Hero / intro */}
-      <p className="mt-6 text-sm font-medium text-primary">About</p>
-      <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-        Blogspage is a digital partner built to ship, not just advise.
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        Blogspage, also known as Blogspage AI, designs brands and builds
-        websites and web applications for growing businesses, with AI
-        automation available as an add-on.
-      </p>
+      <div className="mt-10 grid gap-x-10 gap-y-6 lg:grid-cols-12">
+        <p className="mono-index lg:col-span-12">About</p>
+        <h1 className="display-lg max-w-[20ch] text-foreground lg:col-span-9">
+          Blogspage is a digital partner built to <span className="serif-em">ship</span>, not just advise.
+        </h1>
+        <p className="body-copy text-ink-2 lg:col-span-6">
+          Blogspage, also known as Blogspage AI, designs brands and builds
+          websites and web applications for growing businesses, with AI
+          automation available as an add-on.
+        </p>
+      </div>
+      <EditorialMedia
+        asset={ROUTE_MEDIA.about}
+        alt="Warm creative studio in architectural daylight"
+        priority
+        className="mt-12 aspect-[5/2] rounded-[4px] ring-1 ring-inset ring-[#111110]/10"
+      />
 
       {/* Service categories */}
-      <section className="mt-16">
-        <h2 className="text-2xl font-semibold tracking-tight">
+      <section className="mt-20 border-t border-border pt-10">
+        <h2 className="font-display text-4xl leading-[1.1] tracking-[-0.025em] text-foreground">
           What we build
         </h2>
-        <p className="mt-2 text-muted-foreground">
+        <p className="mt-3 max-w-[60ch] text-base leading-[1.62] text-ink-2">
           Ten service categories, each engineered around a specific business
           problem.
         </p>
@@ -51,10 +61,10 @@ export default function AboutPage() {
           {NICHES.map((niche) => (
             <li
               key={niche.id}
-              className="rounded-2xl border border-border bg-card p-5"
+              className="rounded-md border border-border bg-card p-6"
             >
               <h3 className="font-semibold text-foreground">{niche.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-sm leading-[1.62] text-ink-2">
                 {niche.description}
               </p>
             </li>
@@ -63,11 +73,11 @@ export default function AboutPage() {
       </section>
 
       {/* Delivery models */}
-      <section className="mt-16">
-        <h2 className="text-2xl font-semibold tracking-tight">
+      <section className="mt-20 border-t border-border pt-10">
+        <h2 className="font-display text-4xl leading-[1.1] tracking-[-0.025em] text-foreground">
           How we work
         </h2>
-        <p className="mt-2 text-muted-foreground">
+        <p className="mt-3 max-w-[60ch] text-base leading-[1.62] text-ink-2">
           Two engagement models, chosen to match your risk, timeline, and
           business model.
         </p>
@@ -75,13 +85,13 @@ export default function AboutPage() {
           {DELIVERY_MODELS.map((model) => (
             <li
               key={model.title}
-              className="rounded-2xl border border-border bg-card p-5"
+              className="rounded-md border border-border bg-card p-6"
             >
-              <p className="text-xs font-medium uppercase tracking-wide text-primary">
+              <p className="mono-index">
                 {model.eyebrow}
               </p>
               <h3 className="mt-2 font-semibold text-foreground">{model.title}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-sm leading-[1.62] text-ink-2">
                 {model.description}
               </p>
             </li>
@@ -90,11 +100,11 @@ export default function AboutPage() {
       </section>
 
       {/* Delivered project case references */}
-      <section className="mt-16">
-        <h2 className="text-2xl font-semibold tracking-tight">
+      <section className="mt-20 border-t border-border pt-10">
+        <h2 className="font-display text-4xl leading-[1.1] tracking-[-0.025em] text-foreground">
           Delivered projects
         </h2>
-        <p className="mt-2 text-muted-foreground">
+        <p className="mt-3 max-w-[60ch] text-base leading-[1.62] text-ink-2">
           Real, shipped systems, with the technology used and the outcome we
           track for each.
         </p>
@@ -102,17 +112,17 @@ export default function AboutPage() {
           {mirroredProjects.map((project) => (
             <li
               key={project.id}
-              className="rounded-2xl border border-border bg-card p-5"
+              className="rounded-md border border-border bg-card p-6"
             >
               <h3 className="font-semibold text-foreground">{project.headline}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+              <p className="mt-1 text-sm leading-[1.62] text-ink-2">
                 {project.description}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {project.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-border-subtle bg-muted px-3 py-1 text-[10px] font-medium uppercase tracking-wider text-text-subtle"
+                    className="rounded-full border border-border bg-stone px-3 py-1 font-mono text-xs font-medium uppercase tracking-[0.08em] text-ink-2"
                   >
                     {tech}
                   </span>
@@ -120,10 +130,10 @@ export default function AboutPage() {
               </div>
               <ul className="mt-3 flex flex-col gap-1">
                 {project.metrics.map((metric) => (
-                  <li key={metric.label} className="text-xs text-muted-foreground">
+                  <li key={metric.label} className="font-mono text-xs text-muted-foreground">
                     {metric.label}:{" "}
                     <span className="text-foreground">{metric.value}</span>{" "}
-                    <span className="text-text-subtle">({metric.basis})</span>
+                    <span className="text-muted-foreground">({metric.basis})</span>
                   </li>
                 ))}
               </ul>

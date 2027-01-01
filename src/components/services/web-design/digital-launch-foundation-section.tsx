@@ -93,7 +93,7 @@ const ICONS: Record<string, LucideIcon> = {
 };
 
 /* The island's accent. `PILLAR_TONE_ISLAND` is the lifted set — the light-scope
-   cyan (#0E7490) measures far too dark against `--surface-dark` to draw a
+   cyan (#3F3D39) measures far too dark against `--surface-dark` to draw a
    connector line with. */
 const CYAN = PILLAR_TONE_ISLAND.cyan;
 
@@ -119,7 +119,7 @@ export function DigitalLaunchFoundationSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(65% 55% at 82% 0%, rgba(103, 232, 249, 0.10), transparent 68%), radial-gradient(50% 45% at 12% 100%, rgba(130, 143, 255, 0.09), transparent 70%)",
+            "none",
         }}
       />
       <div
@@ -127,7 +127,7 @@ export function DigitalLaunchFoundationSection() {
         className="pointer-events-none absolute inset-0 opacity-[0.06]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #EEF1F6 1px, transparent 1px), linear-gradient(to bottom, #EEF1F6 1px, transparent 1px)",
+            "linear-gradient(to right, #EAE5DA 1px, transparent 1px), linear-gradient(to bottom, #EAE5DA 1px, transparent 1px)",
           backgroundSize: "56px 56px",
           maskImage: "radial-gradient(70% 60% at 50% 40%, black, transparent 80%)",
           WebkitMaskImage:
@@ -161,7 +161,7 @@ export function DigitalLaunchFoundationSection() {
         {/* ── THE RACK ─────────────────────────────────────────────────────
             One surface, five units, a rail down the left. */}
         <ScrollReveal delay={0.08}>
-          <div className="relative mt-16 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-[2px]">
+          <div className="relative mt-16 overflow-hidden rounded-md border border-white/10 bg-white/[0.02]">
             {stack.map((item, index) => {
               const Icon = ICONS[item.id];
               const plain = LAUNCH_PLAIN[item.id];
@@ -173,12 +173,12 @@ export function DigitalLaunchFoundationSection() {
                 >
                   {/* Unit index + rail node. */}
                   <div className="flex shrink-0 items-center gap-4 sm:w-20 sm:flex-col sm:items-start sm:gap-3">
-                    <span className="font-mono text-xs text-white/35">
-                      {String(index + 1).padStart(2, "0")}
+                    <span aria-hidden className="font-mono text-xs text-white/65">
+                      •
                     </span>
                     <span
                       aria-hidden
-                      className="flex size-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-accent-cyan transition-colors duration-300 group-hover:border-accent-cyan/40"
+                      className="flex size-9 items-center justify-center rounded-md border border-white/10 bg-white/[0.04] text-primary transition-colors duration-300 group-hover:border-primary/40"
                     >
                       {Icon ? <Icon className="size-4" /> : null}
                     </span>
@@ -194,7 +194,7 @@ export function DigitalLaunchFoundationSection() {
                       </span>
                       {plain ? (
                         <span
-                          className={`${TYPE_MICRO} mt-2.5 block text-white/35`}
+                          className={`${TYPE_MICRO} mt-2.5 block text-white/65`}
                         >
                           {item.title}
                         </span>
@@ -207,7 +207,7 @@ export function DigitalLaunchFoundationSection() {
                       </p>
                     ) : null}
 
-                    <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-white/45">
+                    <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-white/65">
                       {item.description}
                     </p>
 
@@ -233,10 +233,10 @@ export function DigitalLaunchFoundationSection() {
         {ownership ? (
           <ScrollReveal delay={0.06}>
             <div
-              className="mt-6 overflow-hidden rounded-2xl border border-accent-cyan/25 p-7 sm:p-10"
+              className="mt-6 overflow-hidden rounded-md border border-primary/25 p-7 sm:p-10"
               style={{
                 background:
-                  "linear-gradient(120deg, rgba(103, 232, 249, 0.10) 0%, rgba(130, 143, 255, 0.07) 45%, rgba(255,255,255,0.02) 100%)",
+                  "none",
               }}
             >
               <div className="lg:grid lg:grid-cols-12 lg:items-start lg:gap-10">
@@ -249,7 +249,7 @@ export function DigitalLaunchFoundationSection() {
                       work as a marker. */}
                   <h3>
                     <span
-                      className={`${TYPE_MICRO} flex items-center gap-2.5 text-accent-cyan`}
+                      className={`${TYPE_MICRO} flex items-center gap-2.5 text-primary`}
                     >
                       {OwnershipIcon ? (
                         <OwnershipIcon className="size-3.5" aria-hidden />
@@ -267,7 +267,7 @@ export function DigitalLaunchFoundationSection() {
                 </div>
 
                 <div className="mt-7 lg:col-span-5 lg:mt-0">
-                  <p className="border-l-2 border-white/15 pl-5 text-sm leading-relaxed text-white/50">
+                  <p className="border-l-2 border-white/15 pl-5 text-sm leading-relaxed text-white/65">
                     {ownershipNote}
                   </p>
                 </div>

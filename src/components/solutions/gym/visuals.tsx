@@ -44,11 +44,11 @@ export function PhoneShell({
     <div
       aria-hidden
       className={cn(
-        "relative mx-auto w-[248px] rounded-[2.2rem] border border-white/[0.14] bg-[#0b0b0d] p-2 shadow-[0_40px_100px_-40px_rgba(94,106,210,0.55)]",
+        "relative mx-auto w-[248px] rounded-md border border-white/[0.14] bg-[#0b0b0d] p-2",
         className,
       )}
     >
-      <div className={cn("relative overflow-hidden rounded-[1.7rem] border border-white/[0.06] bg-[#0f1011]", screenClassName)}>
+      <div className={cn("relative overflow-hidden rounded-md border border-white/[0.06] bg-[#0f1011]", screenClassName)}>
         <div className="flex justify-center pt-2">
           <span className="h-1 w-12 rounded-full bg-white/15" />
         </div>
@@ -65,7 +65,7 @@ export function PhoneShell({
 export function WhatsAppHeader({ title = "Gym team", subtitle = "WhatsApp" }: { title?: string; subtitle?: string }) {
   return (
     <div className="flex items-center gap-3 border-b border-white/[0.06] bg-[#202c33] px-4 py-3">
-      <span className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-[#5e6ad2] to-[#9333ea]">
+      <span className="flex size-8 items-center justify-center rounded-full bg-[#C94A29]">
         <Dumbbell className="size-4 text-white" />
       </span>
       <div className="min-w-0">
@@ -94,7 +94,7 @@ export function Bubble({
     <div
       style={style}
       className={cn(
-        "max-w-[88%] rounded-xl px-3.5 py-2.5 text-[0.875rem] leading-snug text-white/92 shadow-[0_1px_0_rgba(0,0,0,0.3)]",
+        "max-w-[88%] rounded-md px-3.5 py-2.5 text-[0.875rem] leading-snug text-white/92",
         from === "member" ? "self-end rounded-tr-sm bg-[#005c4b]" : "self-start rounded-tl-sm bg-[#202c33]",
         className,
       )}
@@ -112,16 +112,15 @@ function Stars({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-0.5", className)}>
       {[0, 1, 2, 3, 4].map((n) => (
-        <Star key={n} className="size-3 fill-amber-300/80 text-amber-300/80" />
+        <Star key={n} className="size-3 fill-primary/60 text-muted-foreground" />
       ))}
     </span>
   );
 }
 
-function StepTag({ n, children }: { n: string; children: ReactNode }) {
+function StepTag({ children }: { n?: string; children: ReactNode }) {
   return (
-    <span className="mb-2 flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/45">
-      <span className="text-primary">{n}</span>
+    <span className="mb-2 flex items-center font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
       {children}
     </span>
   );
@@ -131,8 +130,8 @@ function SearchFragment() {
   return (
     <div>
       <StepTag n="01">Search</StepTag>
-      <div className="flex items-center gap-2.5 rounded-full border border-white/12 bg-[#15171c] px-4 py-2.5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.9)]">
-        <Search className="size-4 text-white/50" />
+      <div className="flex items-center gap-2.5 rounded-full border border-white/12 bg-[#18191B] px-4 py-2.5">
+        <Search className="size-4 text-white/65" />
         <span className="text-sm text-white/85">{HERO_SEARCH_QUERY}</span>
         <span className="ml-auto h-4 w-px bg-primary/80" />
       </div>
@@ -144,19 +143,19 @@ function MapsFragment() {
   return (
     <div>
       <StepTag n="02">Maps & reviews</StepTag>
-      <div className="rounded-2xl border border-white/10 bg-[#15171c] p-3.5 shadow-[0_18px_40px_-20px_rgba(0,0,0,0.9)]">
+      <div className="rounded-md border border-white/10 bg-[#18191B] p-3.5">
         <div className="flex items-start gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#ea4335]/15">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-[#ea4335]/15">
             <MapPin className="size-4 text-[#f28b82]" />
           </span>
           <div className="min-w-0">
             <p className="text-sm font-medium text-white/90">Example Gym</p>
             <Stars className="mt-1" />
-            <p className="mt-1 text-[0.6875rem] text-white/50">Gym · Open now</p>
+            <p className="mt-1 text-[0.6875rem] text-white/65">Gym · Open now</p>
           </div>
         </div>
         <div className="mt-3 flex gap-1.5 text-[0.6875rem]">
-          <span className="flex items-center gap-1 rounded-full bg-[#8ab4f8]/15 px-2.5 py-1 text-[#aecbfa]">
+          <span className="flex items-center gap-1 rounded-full bg-[#A39E93]/15 px-2.5 py-1 text-[#A39E93]">
             <Navigation className="size-3" /> Directions
           </span>
           <span className="flex items-center gap-1 rounded-full border border-white/10 px-2.5 py-1 text-white/60">
@@ -172,24 +171,24 @@ function InstagramFragment() {
   return (
     <div>
       <StepTag n="03">Instagram</StepTag>
-      <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#15171c] shadow-[0_18px_40px_-20px_rgba(0,0,0,0.9)]">
+      <div className="overflow-hidden rounded-md border border-white/10 bg-[#18191B]">
         <div className="flex items-center gap-2 px-3 py-2">
-          <span className="size-5 rounded-full bg-gradient-to-tr from-[#f58529] via-[#dd2a7b] to-[#8134af] p-[1.5px]">
-            <span className="block size-full rounded-full bg-[#15171c]" />
+          <span className="size-5 rounded-full bg-[#66625B] p-[1.5px]">
+            <span className="block size-full rounded-full bg-[#18191B]" />
           </span>
           <span className="text-[0.6875rem] font-medium text-white/75">examplegym</span>
-          <Instagram className="ml-auto size-3.5 text-white/40" />
+          <Instagram className="ml-auto size-3.5 text-white/65" />
         </div>
         <div className="grid grid-cols-3 gap-0.5">
           {[
-            "from-[#5e6ad2]/50 to-[#9333ea]/30",
-            "from-[#f58529]/30 to-[#dd2a7b]/30",
-            "from-white/15 to-white/5",
-            "from-white/10 to-white/[0.03]",
-            "from-[#5e6ad2]/35 to-[#0e7490]/30",
-            "from-[#dd2a7b]/25 to-[#8134af]/30",
+            "bg-[#C94A29]/50",
+            "bg-[#66625B]/30",
+            "bg-white/15",
+            "bg-white/10",
+            "bg-[#C94A29]/35",
+            "bg-[#66625B]/25",
           ].map((g) => (
-            <span key={g} className={cn("aspect-square bg-gradient-to-br", g)} />
+            <span key={g} className={cn("aspect-square", g)} />
           ))}
         </div>
       </div>
@@ -202,7 +201,7 @@ function SiteScreen() {
   return (
     <>
       <div className="flex items-center gap-2 px-3.5 pb-2 pt-3">
-        <span className="size-3.5 rounded-[0.3rem] bg-gradient-to-br from-[#5e6ad2] to-[#9333ea]" />
+        <span className="size-3.5 rounded-[0.3rem] bg-[#C94A29]" />
         <span className="text-[0.625rem] font-semibold tracking-wide text-white/80">EXAMPLE GYM</span>
         <span className="ml-auto flex gap-1">
           <span className="h-1 w-4 rounded-full bg-white/20" />
@@ -217,7 +216,7 @@ function SiteScreen() {
           Train somewhere that gets you started right.
         </p>
       </div>
-      <div className="mx-3 mb-3 rounded-xl border border-primary/30 bg-primary/[0.08] p-3">
+      <div className="mx-3 mb-3 rounded-md border border-primary/30 bg-primary/[0.08] p-3">
         <p className="text-[0.5625rem] font-medium uppercase tracking-[0.14em] text-primary">Your starting point</p>
         <p className="mt-1 text-[0.8125rem] font-medium text-white/92">Beginner program + orientation</p>
         <ul className="mt-2 space-y-1">
@@ -233,9 +232,9 @@ function SiteScreen() {
           Message the gym team
         </span>
       </div>
-      <div className="mx-3 mb-4 flex items-center justify-between rounded-lg border border-white/[0.06] px-3 py-2 text-[0.625rem] text-white/55">
+      <div className="mx-3 mb-4 flex items-center justify-between rounded-md border border-white/[0.06] px-3 py-2 text-[0.625rem] text-white/65">
         <span className="flex items-center gap-1">
-          <Star className="size-3 text-amber-300/80" /> Reviews
+          <Star className="size-3 text-muted-foreground" /> Reviews
         </span>
         <span className="flex items-center gap-1">
           <MapPin className="size-3" /> Location
@@ -266,26 +265,8 @@ export function HeroComposition({ enquiry }: { enquiry: string }) {
     <>
       {/* Desktop trail */}
       <InView aria-hidden className="relative hidden h-[620px] w-[540px] xl:block" threshold={0.1}>
-        <div className="pointer-events-none absolute right-6 top-24 -z-10 size-[26rem] rounded-full bg-[radial-gradient(circle,rgba(94,106,210,0.3),transparent_65%)] blur-2xl" />
 
-        <svg className="absolute inset-0 size-full overflow-visible" viewBox="0 0 540 620" fill="none">
-          <defs>
-            <linearGradient id="gym-hero-trail" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="rgb(255 255 255 / 0.18)" />
-              <stop offset="0.7" stopColor="rgb(130 143 255 / 0.7)" />
-              <stop offset="1" stopColor="rgb(37 211 102 / 0.8)" />
-            </linearGradient>
-          </defs>
-          <path
-            className="gym-draw"
-            pathLength={1}
-            style={{ ["--d" as string]: "250ms" }}
-            d="M40 78 C 40 100, 60 106, 60 124 M60 238 C 60 262, 30 268, 30 290 M200 380 C 240 380, 250 330, 290 320 M414 410 C 414 462, 350 470, 300 498"
-            stroke="url(#gym-hero-trail)"
-            strokeWidth="1.25"
-            strokeLinecap="round"
-          />
-        </svg>
+        <div aria-hidden className="absolute bottom-[18%] left-[7%] top-[12%] w-px bg-gradient-to-b from-white/15 via-primary/70 to-[#25d366]/70" />
 
         <div className="gym-rise absolute left-0 top-6 w-[248px]" style={{ ["--d" as string]: "0ms" }}>
           <SearchFragment />
@@ -298,8 +279,8 @@ export function HeroComposition({ enquiry }: { enquiry: string }) {
         </div>
 
         <div className="gym-rise absolute right-0 top-0" style={{ ["--d" as string]: "420ms" }}>
-          <p className="mb-2 flex items-center gap-2 pl-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/45">
-            <span className="text-primary">04</span>Your website
+          <p className="mb-2 pl-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
+            Your website
           </p>
           <PhoneShell className="w-[252px]">
             <SiteScreen />
@@ -307,10 +288,10 @@ export function HeroComposition({ enquiry }: { enquiry: string }) {
         </div>
 
         <div className="gym-pop absolute bottom-0 left-2 w-[300px]" style={{ ["--d" as string]: "700ms" }}>
-          <p className="mb-2 flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/45">
-            <span className="text-[#25d366]">05</span>What your team receives
+          <p className="mb-2 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
+            What your team receives
           </p>
-          <div className="flex flex-col rounded-2xl border border-white/10 bg-[#0b141a] p-3 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.95)]">
+          <div className="flex flex-col rounded-md border border-white/10 bg-[#0b141a] p-3">
             <Bubble from="member" className="max-w-full">
               {enquiry}
             </Bubble>
@@ -321,7 +302,7 @@ export function HeroComposition({ enquiry }: { enquiry: string }) {
       {/* Compact trail (below xl) */}
       <InView aria-hidden className="mx-auto w-full max-w-md xl:hidden" threshold={0.1}>
         <ol className="relative grid grid-cols-4 gap-2">
-          <span className="absolute left-[12.5%] right-[12.5%] top-[1.375rem] h-px bg-gradient-to-r from-white/15 via-primary/60 to-primary" />
+          <span className="absolute left-[12.5%] right-[12.5%] top-[1.375rem] h-px bg-white/15" />
           {[
             { icon: Search, label: "Search" },
             { icon: MapPin, label: "Maps" },
@@ -337,27 +318,27 @@ export function HeroComposition({ enquiry }: { enquiry: string }) {
                 className={cn(
                   "flex size-11 items-center justify-center rounded-full border",
                   step.active
-                    ? "border-primary bg-[#1a1d3a] text-primary shadow-[0_0_24px_-4px_rgba(130,143,255,0.7)]"
+                    ? "border-primary bg-[#18191B] text-primary"
                     : "border-white/15 bg-[#101216] text-white/70",
                 )}
               >
                 <step.icon className="size-[1.125rem]" />
               </span>
-              <span className={cn("text-xs", step.active ? "text-foreground" : "text-white/55")}>{step.label}</span>
+              <span className={cn("text-xs", step.active ? "text-foreground" : "text-white/65")}>{step.label}</span>
             </li>
           ))}
         </ol>
 
-        <div className="gym-rise mx-auto mt-5 w-[86%] rounded-2xl border border-primary/30 bg-primary/[0.08] p-4" style={{ ["--d" as string]: "460ms" }}>
+        <div className="gym-rise mx-auto mt-5 w-[86%] rounded-md border border-primary/30 bg-primary/[0.08] p-4" style={{ ["--d" as string]: "460ms" }}>
           <p className="text-[0.625rem] font-medium uppercase tracking-[0.14em] text-primary">Your starting point</p>
           <p className="mt-1 text-sm font-medium text-white/92">Beginner program + orientation</p>
         </div>
-        <span className="mx-auto block h-6 w-px bg-gradient-to-b from-primary/60 to-[#25d366]/70" />
+        <span className="mx-auto block h-6 w-px bg-primary/60" />
         <div className="gym-pop" style={{ ["--d" as string]: "600ms" }}>
-          <p className="mb-2 text-center font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/50">
+          <p className="mb-2 text-center font-mono text-[0.625rem] uppercase tracking-[0.18em] text-white/65">
             What your team receives
           </p>
-          <div className="flex flex-col rounded-2xl border border-white/10 bg-[#0b141a] p-3">
+          <div className="flex flex-col rounded-md border border-white/10 bg-[#0b141a] p-3">
             <Bubble from="member" className="max-w-full">
               {enquiry}
             </Bubble>

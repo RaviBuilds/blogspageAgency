@@ -81,8 +81,8 @@ export function GymSection({
 /** A quiet act marker that opens a new movement of the story. */
 export function ActLabel({ act, title, className }: { act: string; title: string; className?: string }) {
   return (
-    <p className={cn("mb-10 flex items-center gap-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-foreground/45", className)}>
-      <span className="text-primary/80">{act}</span>
+    <p className={cn("mb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] text-foreground/60", className)}>
+      <span className="text-primary">{act}</span>
       <span aria-hidden className="h-px w-8 bg-current opacity-50" />
       {title}
     </p>
@@ -90,7 +90,6 @@ export function ActLabel({ act, title, className }: { act: string; title: string
 }
 
 export function SectionHeader({
-  index,
   eyebrow,
   title,
   headingId,
@@ -101,7 +100,7 @@ export function SectionHeader({
   align = "stack",
   aside,
 }: {
-  index: string;
+  index?: string;
   eyebrow: string;
   title: string;
   headingId?: string;
@@ -133,8 +132,6 @@ export function SectionHeader({
     >
       <div>
         <div className={cn("flex flex-wrap items-center gap-x-4 gap-y-2", align === "center" && "justify-center")}>
-          <span className="font-mono text-xs tabular-nums text-primary">{index}</span>
-          <span aria-hidden className="h-px w-8 bg-current opacity-25" />
           <span className="text-xs font-medium uppercase tracking-[0.18em] text-foreground/70">{eyebrow}</span>
           {aside}
         </div>
@@ -160,7 +157,7 @@ export function SectionHeader({
 /** Small uppercase label used on diagrams. */
 export function Kicker({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className={cn("text-[0.6875rem] font-medium uppercase tracking-[0.16em] text-muted-foreground", className)}>
+    <span className={cn("text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground", className)}>
       {children}
     </span>
   );
@@ -171,7 +168,7 @@ const BADGE: Record<Status, string> = {
   recommended: "border-primary/50 bg-primary/15 text-primary",
   included: "border-white/15 bg-white/[0.06] text-foreground/80",
   demo: "border-[#25d366]/40 bg-[#25d366]/10 text-[#7ee2a8]",
-  "add-on": "border-amber-300/30 bg-amber-300/10 text-amber-200",
+  "add-on": "border-border bg-foreground/5 text-muted-foreground",
   concept: "border-dashed border-white/25 bg-transparent text-foreground/65",
 };
 
@@ -180,7 +177,7 @@ export function StatusBadge({ status, className }: { status: Status; className?:
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-[0.6875rem] font-medium uppercase tracking-[0.1em]",
+        "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium uppercase tracking-[0.1em]",
         BADGE[status],
         className,
       )}

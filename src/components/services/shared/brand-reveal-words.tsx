@@ -33,34 +33,14 @@
 import type { CSSProperties } from "react";
 
 /**
- * The approved light-surface sweep, as gradient stops.
- *
- * Mirrors `BRAND_TEXT_GRADIENT` in `brand-type.ts` but as a bare
- * `background-image` string, because each word needs its own
- * `background-size` / `background-position` slice of the same sweep and the
- * token is a complete style object.
+ * Brand phrase words render in the display serif italic, same color as the
+ * heading. No gradient, no clip.
  */
-const BRAND_PHRASE_STOPS =
-  "linear-gradient(90deg, #0891B2 0%, #4353C9 52%, #7C3AED 100%)";
-
-/**
- * The `index`-th of `total` phrase words, painted with the share of the sweep
- * it would have shown under a single whole-phrase gradient.
- *
- * `background-size` stretches the gradient across `total` word widths and
- * `background-position` slides each word its own step over it, so the
- * cyan → violet progression runs once across the phrase instead of restarting
- * on every word.
- */
-export function brandPhraseWordStyle(index: number, total: number): CSSProperties {
+export function brandPhraseWordStyle(): CSSProperties {
   return {
-    backgroundImage: BRAND_PHRASE_STOPS,
-    backgroundSize: `${total * 100}% 100%`,
-    backgroundPosition: `${total > 1 ? (index / (total - 1)) * 100 : 0}% 0`,
-    WebkitBackgroundClip: "text",
-    backgroundClip: "text",
-    color: "transparent",
-    WebkitTextFillColor: "transparent",
+    fontFamily: "var(--font-display)",
+    fontStyle: "italic",
+    fontWeight: 400,
   };
 }
 
@@ -96,7 +76,6 @@ export function BrandRevealWords({
 }) {
   const words = text.split(" ");
   const brandAt = brandFromWord === undefined ? -1 : brandFromWord;
-  const brandTotal = brandAt >= 0 ? words.length - brandAt : 0;
 
   return (
     <>
@@ -107,13 +86,13 @@ export function BrandRevealWords({
         return (
           <span
             key={`${i}-${word}`}
-            className={`hero-word inline-block${inPhrase ? " brand-word-on-paper" : ""}`}
+            className={`hero-word inline-block`}
             style={
               {
                 "--word-index": index,
                 "--word-step": step,
                 ...(index < LCP_IMMEDIATE_WORDS ? { animationDelay: "0ms" } : null),
-                ...(inPhrase ? brandPhraseWordStyle(i - brandAt, brandTotal) : null),
+                ...(inPhrase ? brandPhraseWordStyle() : null),
               } as CSSProperties
             }
           >

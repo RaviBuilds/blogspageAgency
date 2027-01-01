@@ -40,7 +40,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 
-import { EASE, SPRING } from "@/lib/motion";
+import { EASE_STUDIO, SPRING } from "@/lib/motion";
 import { PILLAR_TONE } from "@/lib/web-design-visual-system";
 
 import {
@@ -79,7 +79,7 @@ function DesignedSurface() {
       <div
         className="relative overflow-hidden px-5 pb-6 pt-5"
         style={{
-          background: `linear-gradient(135deg, ${alpha(BLUE, 0.1)} 0%, ${alpha(CYAN, 0.06)} 42%, transparent 78%)`,
+          background: "none",
         }}
       >
         <div className="flex gap-5">
@@ -107,7 +107,7 @@ function DesignedSurface() {
           </div>
 
           {/* Enquiry panel — the conversion mechanism, always in the first view. */}
-          <div className="flex flex-[2] flex-col gap-2 rounded-lg border border-border bg-card p-2.5 shadow-sm">
+          <div className="flex flex-[2] flex-col gap-2 rounded-md border border-border bg-card p-2.5 shadow-sm">
             <Line w="w-2/3" h="h-1.5" tone="strong" />
             {[0, 1, 2].map((i) => (
               <span
@@ -168,7 +168,7 @@ function MobileSurface() {
       <div
         className="mt-1 flex flex-col gap-1.5 rounded-md p-2"
         style={{
-          background: `linear-gradient(160deg, ${alpha(BLUE, 0.12)}, transparent)`,
+          background: "none",
         }}
       >
         <Line w="w-full" h="h-2" tone="ink" />
@@ -229,18 +229,8 @@ export function HeroComposition() {
         } as const);
 
   /** The float loop, offset per fragment so the two never move in lockstep. */
-  const float = (delay: number) =>
-    reduce
-      ? undefined
-      : {
-          y: [0, -7, 0],
-          transition: {
-            duration: 9,
-            delay,
-            repeat: Infinity,
-            ease: "easeInOut" as const,
-          },
-        };
+  // Ambient looping float removed: the studio system forbids looping ambient motion.
+  const float = (_delay: number) => undefined;
 
   return (
     <div aria-hidden className="relative">
@@ -249,7 +239,7 @@ export function HeroComposition() {
       <div
         className="pointer-events-none absolute -inset-x-16 -inset-y-20 -z-10"
         style={{
-          background: `radial-gradient(60% 55% at 72% 22%, ${alpha(BLUE, 0.16)}, transparent 70%), radial-gradient(48% 48% at 22% 78%, ${alpha(VIOLET, 0.12)}, transparent 72%)`,
+          background: "none",
         }}
       />
 
@@ -260,7 +250,7 @@ export function HeroComposition() {
         style={{ transformPerspective: 1400 }}
         className="origin-bottom"
       >
-        <BrowserFrame elevation="hero" className="rounded-2xl">
+        <BrowserFrame elevation="hero" className="rounded-md">
           <DesignedSurface />
         </BrowserFrame>
       </motion.div>
@@ -284,7 +274,7 @@ export function HeroComposition() {
         <motion.div animate={float(0)}>
           <FloatingFragment label="Brand tokens">
             <span className="mt-2 flex gap-1">
-              {[BLUE, VIOLET, CYAN, "#0E1524", "#EDF1F6"].map((tone) => (
+              {[BLUE, VIOLET, CYAN, "#18191B", "#EAE5DA"].map((tone) => (
                 <span
                   key={tone}
                   className="size-4 rounded-[0.25rem] ring-1 ring-black/5"
@@ -328,7 +318,7 @@ export function HeroComposition() {
                 initial={reduce ? false : { scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={
-                  reduce ? { duration: 0 } : { duration: 1.1, delay: 0.95, ease: EASE }
+                  reduce ? { duration: 0 } : { duration: 1.1, delay: 0.95, ease: EASE_STUDIO }
                 }
               />
             </span>

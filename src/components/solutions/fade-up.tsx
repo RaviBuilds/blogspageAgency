@@ -1,6 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+
+import { EASE_STUDIO } from "@/lib/motion";
 import type { ReactNode } from "react";
 
 type FadeUpProps = {
@@ -13,16 +15,18 @@ type FadeUpProps = {
 /**
  * Scroll-triggered fade-up.
  * Animates only `opacity` + `transform` (hardware-accelerated, no reflow),
- * on the blueprint's cubic-bezier(0.16, 1, 0.3, 1) easing curve.
+ * on the studio easing curve.
  */
 export function FadeUp({ children, delay = 0, className }: FadeUpProps) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
   return (
     <motion.div
       className={className}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
+      viewport={{ once: true, amount: 0.05 }}
+      transition={{ duration: 0.6, delay, ease: EASE_STUDIO }}
     >
       {children}
     </motion.div>

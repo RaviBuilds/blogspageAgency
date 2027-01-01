@@ -25,7 +25,7 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { useRef, type CSSProperties, type ReactNode } from "react";
 
 import { useMotionReady } from "@/components/home/progress-reveal";
-import { EASE } from "@/lib/motion";
+import { EASE_STUDIO } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { alpha } from "@/lib/web-development-visual-system";
 
@@ -68,7 +68,7 @@ export function SystemNode({
   return (
     <div
       className={cn(
-        "flex flex-col justify-center rounded-lg border",
+        "flex flex-col justify-center rounded-md border",
         size === "compact" ? "px-2.5 py-2" : "px-3.5 py-3",
         className,
       )}
@@ -92,7 +92,7 @@ export function SystemNode({
         {label}
       </span>
       {note ? (
-        <span className="mt-0.5 block text-[0.6875rem] leading-snug text-text-disabled">
+        <span className="mt-0.5 block text-[0.6875rem] leading-snug text-muted-foreground">
           {note}
         </span>
       ) : null}
@@ -158,13 +158,13 @@ export function FlowConnector({
         style={{ backgroundColor: alpha(accent, 0.4) }}
         initial={false}
         animate={vertical ? { scaleY: drawn ? 1 : 0 } : { scaleX: drawn ? 1 : 0 }}
-        transition={settled ? { duration: 0 } : { duration: 0.42, delay, ease: EASE }}
+        transition={settled ? { duration: 0 } : { duration: 0.42, delay, ease: EASE_STUDIO }}
       />
       <motion.span
         initial={false}
         animate={{ opacity: drawn ? 1 : 0 }}
         transition={
-          settled ? { duration: 0 } : { duration: 0.25, delay: delay + 0.3, ease: EASE }
+          settled ? { duration: 0 } : { duration: 0.25, delay: delay + 0.3, ease: EASE_STUDIO }
         }
       >
         {vertical ? (
@@ -202,7 +202,7 @@ export function RailDrop({
       style={{ backgroundColor: alpha(accent, 0.4) } as CSSProperties}
       initial={false}
       animate={{ scaleY: drawn ? 1 : 0 }}
-      transition={settled ? { duration: 0 } : { duration: 0.32, delay, ease: EASE }}
+      transition={settled ? { duration: 0 } : { duration: 0.32, delay, ease: EASE_STUDIO }}
     />
   );
 }
@@ -228,7 +228,7 @@ export function RailAcross({
       style={{ backgroundColor: alpha(accent, 0.4) }}
       initial={false}
       animate={{ scaleX: drawn ? 1 : 0 }}
-      transition={settled ? { duration: 0 } : { duration: 0.4, delay, ease: EASE }}
+      transition={settled ? { duration: 0 } : { duration: 0.4, delay, ease: EASE_STUDIO }}
     />
   );
 }

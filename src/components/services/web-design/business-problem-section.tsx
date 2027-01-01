@@ -75,7 +75,7 @@ export function BusinessProblemSection() {
                       aria-hidden
                       className="block text-5xl font-semibold leading-none tracking-tighter text-border-strong sm:text-6xl"
                     >
-                      {String(index + 1).padStart(2, "0")}
+                      •
                     </span>
 
                     <h3 className="mt-6 max-w-[24ch] text-2xl font-semibold leading-tight tracking-tighter text-foreground sm:text-[1.75rem]">

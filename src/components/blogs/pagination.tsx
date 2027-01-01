@@ -26,11 +26,11 @@ export function Pagination({ currentPage, totalPages, basePath }: PaginationProp
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
-    <nav aria-label="Pagination" className="mt-12 flex items-center justify-center gap-2">
+    <nav aria-label="Pagination" className="mt-12 flex flex-wrap items-center justify-center gap-2">
       {currentPage > 1 ? (
         <Link
           href={pageHref(basePath, currentPage - 1)}
-          className="rounded-md border border-border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+          className="inline-flex h-11 items-center rounded-[4px] border border-border px-4 font-mono text-xs uppercase tracking-[0.08em] text-ink-2 transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Previous
         </Link>
@@ -47,8 +47,8 @@ export function Pagination({ currentPage, totalPages, basePath }: PaginationProp
                 aria-current={isCurrent ? "page" : undefined}
                 className={
                   isCurrent
-                    ? "flex h-8 w-8 items-center justify-center rounded-md border border-primary bg-primary text-sm font-medium text-primary-foreground"
-                    : "flex h-8 w-8 items-center justify-center rounded-md border border-border text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+                    ? "flex h-11 w-11 items-center justify-center rounded-[4px] border border-foreground bg-foreground font-mono text-xs text-background"
+                    : "flex h-11 w-11 items-center justify-center rounded-[4px] border border-border font-mono text-xs text-ink-2 transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 }
               >
                 {page}
@@ -61,7 +61,7 @@ export function Pagination({ currentPage, totalPages, basePath }: PaginationProp
       {currentPage < totalPages ? (
         <Link
           href={pageHref(basePath, currentPage + 1)}
-          className="rounded-md border border-border px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
+          className="inline-flex h-11 items-center rounded-[4px] border border-border px-4 font-mono text-xs uppercase tracking-[0.08em] text-ink-2 transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Next
         </Link>

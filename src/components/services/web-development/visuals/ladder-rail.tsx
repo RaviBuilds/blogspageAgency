@@ -61,7 +61,7 @@ export function LadderRail({
                 style={{
                   height: `${height * 0.44}px`,
                   borderTopColor: alpha(accent, 0.65),
-                  background: `linear-gradient(180deg, ${alpha(accent, 0.16)}, ${alpha(accent, 0.02)})`,
+                  background: "none",
                 }}
               />
               {/* Five ~60px columns cannot hold five names on a phone, so below
@@ -88,7 +88,7 @@ export function LadderRail({
 
       <Link
         href={href}
-        className="group mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent-blue underline decoration-accent-blue/30 underline-offset-4 transition-colors hover:decoration-accent-blue"
+        className="group mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary"
       >
         {hrefLabel}
         <ArrowRight

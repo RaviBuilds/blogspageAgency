@@ -1,174 +1,126 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import { motion, useScroll, type Variants } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { PRESENCE_STORY } from "@/lib/homepage-data";
-import {
-  BRAND_TEXT_GRADIENT,
-  TYPE_LEAD,
-  TYPE_MICRO_LABEL,
-  TYPE_SECTION,
-} from "@/lib/brand-type";
-import { RHYTHM_MOVEMENT } from "@/lib/section-rhythm";
-import { RISE_DEFAULT, SPRING, STAGGER_COPY } from "@/lib/motion";
-import { useStaggerReveal } from "@/components/home/scroll-reveal";
-import { DigitalHomeVisual } from "./digital-home-visual";
+import { MaskedLine, Rise, Rule } from "@/components/home/studio-motion";
+import { EditorialMedia } from "@/components/ui/editorial-media";
+import { ZERO_STAGE_MEDIA } from "@/lib/studio-media";
 
-/* ─────────────────────────────────────────────────────────────────────────────
-   MOVEMENT 2b — The "starting from zero" story (Blueprint §10, R4)
+/* MOVEMENT 2b: the "starting from zero" story (Blueprint §10)
 
-   Why a website matters, in business language: the channels a business
-   already uses converge into the business, the website becomes its digital
-   home, and the website feeds enquiries now and content/commerce/SEO later.
+   Paper surface, 5/7 split. Left: the storefront composition plate on stone,
+   with the channels a business already uses as source tags. Right: the five
+   value points as a hairline-separated numbered list and one strong CTA.
+   The plate is decorative; the heading, lead and benefits carry the meaning as
+   real text. The hub, website and outputs vocabulary is kept as the plate's
+   caption. */
 
-   R4: the diagram is now the DIGITAL HOME visual — a custom DOM/SVG
-   composition (see `digital-home-visual.tsx`) where discovery signals
-   converge into the business, the website activates as the focal surface,
-   and outcomes appear from it. One calm one-shot timeline; complete at rest;
-   static final composition under reduced motion. The visual is `aria-hidden`
-   — the headline, lead and benefits carry the meaning as real text.
-   ───────────────────────────────────────────────────────────────────────────── */
-
-/**
- * R5.2 brand text treatment — the section heading's meaningful phrase
- * ("That's okay.") carries the same restrained cyan → blue → violet sweep as
- * the Hero and the R5 section heading ("Build from there."): same inline
- * background-clip mechanism and the same light-signal values, declared inline
- * because the locked `.text-gradient` island override still points the class
- * at the legacy near-white gradient. No data change — the phrase is sliced
- * from the existing `PRESENCE_STORY.heading` string, with a safe fallback.
- */
 const HEADING_ACCENT = "That's okay.";
-const HEADING_MAIN = PRESENCE_STORY.heading.endsWith(HEADING_ACCENT)
-  ? PRESENCE_STORY.heading.slice(
-      0,
-      PRESENCE_STORY.heading.length - HEADING_ACCENT.length,
-    )
-  : "";
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: STAGGER_COPY } },
-};
-
-/* `hidden` is instant: it arms after hydration (see `useStaggerReveal`), so a
-   timed hidden transition would animate *away* from the painted server
-   composition. Only `show` carries the spring. */
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: RISE_DEFAULT, transition: { duration: 0 } },
-  show: { opacity: 1, y: 0, transition: SPRING },
-};
+const HAS_ACCENT = PRESENCE_STORY.heading.endsWith(HEADING_ACCENT);
+const HEADING_MAIN = HAS_ACCENT
+  ? PRESENCE_STORY.heading.slice(0, PRESENCE_STORY.heading.length - HEADING_ACCENT.length)
+  : PRESENCE_STORY.heading;
 
 export function DigitalPresenceStory() {
-  /* SSR-safe reveal gates — the prerendered HTML carries the settled, readable
-     composition; the hidden state arms only after hydration. */
-  const header = useStaggerReveal();
-  const benefits = useStaggerReveal<HTMLUListElement>({ margin: "-80px" });
-  const cta = useStaggerReveal({ margin: "-60px" });
-
-  /* R12: one scroll-linked progress value drives the digital home visual —
-     fully reversible, matching `brand-story.tsx`'s `scrollYProgress`
-     architecture. Both offset endpoints track the wrapper's own start/end
-     edges so the sequence resolves over the visual's natural scroll
-     distance through the viewport. */
-  const visualRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: visualRef,
-    offset: ["start 0.85", "end 0.3"],
-  });
-
   return (
     <section
       id={PRESENCE_STORY.anchorId}
-      /* MOVEMENT: this opens the page's teaching block. BrandStory's two
-         chapters below both sit at CONTINUE and drop their top borders, so the
-         three sections read as one movement with three beats rather than three
-         separate lessons each announcing itself. */
-      className={`scroll-mt-24 border-t border-border-subtle bg-background-subtle ${RHYTHM_MOVEMENT}`}
+      className="relative scroll-mt-24 bg-background"
     >
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        {/*
-          Heading left, lead right, on one baseline.
+      <Rule className="bg-foreground/20" />
 
-          The teaching movement opens here, and it used to open with the page's
-          default stacked block (label → h2 → lead in a single `max-w-2xl`
-          column). Splitting the heading and the lead across the field gives this
-          movement its own opening gesture, distinct from the numbered chapter
-          marks in `brand-story.tsx` below it and from the eyebrow-led split
-          headers on the Services and Work anchors.
-
-          `lg:items-baseline` deliberately aligns the lead's first line to the
-          heading's last, so the two columns read as one line of the composition
-          rather than as two blocks that happen to be side by side.
-        */}
-        <motion.div variants={container} {...header}>
-          <div className="lg:grid lg:grid-cols-12 lg:items-baseline lg:gap-10">
-            <div className="lg:col-span-7">
-              {/* Not a scanning anchor — muted micro label, see bento-grid. */}
-              <motion.p variants={fadeUp} className={TYPE_MICRO_LABEL}>
-                {PRESENCE_STORY.eyebrow}
-              </motion.p>
-              <motion.h2 variants={fadeUp} className={`mt-4 ${TYPE_SECTION}`}>
-                {HEADING_MAIN || PRESENCE_STORY.heading}
-                {HEADING_MAIN && (
-                  <span style={BRAND_TEXT_GRADIENT}>{HEADING_ACCENT}</span>
-                )}
-              </motion.h2>
-            </div>
-            <motion.p
-              variants={fadeUp}
-              className={`mt-6 lg:col-span-5 lg:col-start-8 lg:mt-0 ${TYPE_LEAD}`}
-            >
-              {PRESENCE_STORY.lead}
-            </motion.p>
+      <div className="mx-auto max-w-7xl px-6 py-24 lg:px-8 lg:py-36">
+        <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:gap-x-8">
+          <div className="lg:col-span-8">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              {PRESENCE_STORY.eyebrow}
+            </p>
+            <h2 className="mt-6 text-[clamp(2.5rem,5.2vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+              <MaskedLine>
+                {HEADING_MAIN}
+                {HAS_ACCENT ? <em>{HEADING_ACCENT}</em> : null}
+              </MaskedLine>
+            </h2>
           </div>
-        </motion.div>
-
-        {/* Connection diagram — decorative; copy above/below carries meaning */}
-        <div ref={visualRef}>
-          <DigitalHomeVisual progress={scrollYProgress} />
+          <Rise className="lg:col-span-4 lg:self-end" delay={0.1}>
+            <p className="body-copy text-muted-foreground">{PRESENCE_STORY.lead}</p>
+          </Rise>
         </div>
 
-        {/* Benefits — real text, business language (Blueprint §10) */}
-        <motion.ul
-          variants={container}
-          {...benefits}
-          className="mx-auto mt-14 grid max-w-3xl gap-3 sm:grid-cols-2"
-        >
-          {PRESENCE_STORY.benefits.map((benefit) => (
-            <motion.li
-              key={benefit}
-              variants={fadeUp}
-              className="flex items-start gap-3 rounded-xl border border-border bg-card p-4 text-sm leading-relaxed text-foreground"
-            >
-              <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-              {benefit}
-            </motion.li>
-          ))}
-        </motion.ul>
+        <div className="mt-16 grid grid-cols-1 gap-y-14 lg:mt-24 lg:grid-cols-12 lg:gap-x-12">
+          {/* Plate: storefront composition framed on stone. */}
+          <Rise className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <div className="relative overflow-hidden rounded-[4px] bg-stone p-3 ring-1 ring-inset ring-foreground/10">
+                <EditorialMedia
+                  asset={ZERO_STAGE_MEDIA}
+                  alt="Warm creative studio in architectural daylight"
+                  className="aspect-[4/3] rounded-[2px]"
+                  mediaClassName="transition-transform duration-1000 hover:scale-[1.04] motion-reduce:transform-none"
+                />
+                <div className="absolute inset-x-7 bottom-7 rounded-[3px] border border-white/25 bg-[#0F1011]/82 p-4 text-white backdrop-blur-md">
+                  <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-white/55">
+                    One owned digital flagship
+                  </p>
+                  <p className="mt-2 font-display text-2xl italic">{PRESENCE_STORY.siteNode}</p>
+                </div>
+              </div>
+              <p className="mt-4 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">
+                {PRESENCE_STORY.hub} · {PRESENCE_STORY.siteNode} · {PRESENCE_STORY.outputs.join(" · ")}
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {PRESENCE_STORY.channels.map((channel) => (
+                  <li
+                    key={channel}
+                    className="rounded-full border border-border-strong px-3 py-1 font-mono text-xs uppercase tracking-[0.1em] text-foreground"
+                  >
+                    {channel}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Rise>
 
-        <motion.div
-          variants={fadeUp}
-          {...cta}
-          className="mt-10 flex justify-center"
-        >
-          <Link
-            href={PRESENCE_STORY.cta.href}
-            onClick={() =>
-              trackEvent("contact_cta_click", {
-                cta_location: "online-presence",
-                cta_label: "start-with-your-website",
-                destination: PRESENCE_STORY.cta.href,
-              })
-            }
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-6 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
-          >
-            {PRESENCE_STORY.cta.label}
-            <ArrowRight className="size-4" />
-          </Link>
-        </motion.div>
+          {/* Value points: numbered editorial list. */}
+          <div className="lg:col-span-7">
+            <ol>
+              {PRESENCE_STORY.benefits.map((benefit, i) => (
+                <li key={benefit}>
+                  <Rule delay={i * 0.06} />
+                  <Rise delay={i * 0.06}>
+                    <div className="py-7 sm:py-9">
+                      <p className="max-w-2xl text-xl font-medium leading-snug tracking-[-0.015em] text-foreground sm:text-2xl">
+                        {benefit}
+                      </p>
+                    </div>
+                  </Rise>
+                </li>
+              ))}
+            </ol>
+            <Rule />
+
+            <div className="mt-12">
+              <Link
+                href={PRESENCE_STORY.cta.href}
+                onClick={() =>
+                  trackEvent("contact_cta_click", {
+                    cta_location: "online-presence",
+                    cta_label: "start-with-your-website",
+                    destination: PRESENCE_STORY.cta.href,
+                  })
+                }
+                className="focus-ring btn-roll inline-flex min-h-12 items-center gap-3 rounded-full bg-ink px-7 text-sm font-semibold text-linen transition-colors duration-300 hover:bg-vermilion"
+              >
+                <span className="btn-roll-label" data-label={PRESENCE_STORY.cta.label}>
+                  <span>{PRESENCE_STORY.cta.label}</span>
+                </span>
+                <ArrowRight aria-hidden className="btn-roll-arrow size-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

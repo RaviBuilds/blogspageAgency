@@ -31,25 +31,25 @@ import { FadeUp } from "@/components/solutions/fade-up";
 import { NeodentCaseStudy } from "@/components/solutions/neodent-case-study";
 import type { FaqPair } from "@/lib/structured-data";
 import type { LatestPost } from "@/sanity/lib/queries";
+import { EASE_STUDIO } from "@/lib/motion";
 
 /* -------------------------------------------------------------------------- */
 /*  Motion primitives — design system §5                                      */
 /* -------------------------------------------------------------------------- */
 
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, delay, ease: EASE },
+    transition: { duration: 0.6, delay, ease: EASE_STUDIO },
   }),
 };
 
 const reveal: Variants = {
   hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_STUDIO } },
 };
 
 const staggerParent: Variants = {
@@ -59,7 +59,7 @@ const staggerParent: Variants = {
 
 const staggerChild: Variants = {
   hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_STUDIO } },
 };
 
 
@@ -247,7 +247,7 @@ function FaqItem({ item, defaultOpen = false }: { item: FaqPair; defaultOpen?: b
       </button>
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: EASE }} className="overflow-hidden">
+          <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.2, ease: EASE_STUDIO }} className="overflow-hidden">
             <p className="pb-5 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
           </motion.div>
         )}
@@ -276,8 +276,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
     <div className="relative overflow-hidden">
       {/* SECTION 1: HERO */}
       <section className="relative isolate overflow-hidden">
-        <div className="gradient-mesh pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--background)_72%)]" />
+        <div className=" pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px]" />
         <div className="mx-auto max-w-6xl px-6 pb-20 pt-20 lg:px-8 lg:pb-28 lg:pt-28">
           <div className="max-w-3xl">
             <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0} className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-muted px-4 py-1.5 text-xs text-muted-foreground">
@@ -292,7 +291,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
               A premium digital presence that builds trust, ranks on Google, and books appointments around the clock. Built for dental clinics in {cityLabel}.
             </motion.p>
             <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={0.18} className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Button size="lg" className="glow-border h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]" asChild>
+              <Button size="lg" className="h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]" asChild>
                 <Link href="/#contact?niche=dental-medical&city=hyderabad">Book a Free Clinic Audit<ArrowRight className="size-4" /></Link>
               </Button>
               <Button size="lg" variant="outline" className="h-11 px-6" asChild>
@@ -311,10 +310,10 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
             <h2 id={headingIds["From single-chair clinics to multi-specialty dental hospitals."]} className="mt-3 text-3xl font-semibold tracking-tight">From single-chair clinics to multi-specialty dental hospitals.</h2>
             <p className="mt-4 max-w-3xl text-muted-foreground">The same system scales from a dentist&apos;s first website to a hospital&apos;s full digital presence. What changes is the architecture: how many treatment pages, how many doctors, how many locations, and how much of the front desk runs itself.</p>
           </FadeUp>
-          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-12 grid gap-4 lg:grid-cols-3">
+          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} className="mt-12 grid gap-4 lg:grid-cols-3">
             {WHO_THIS_IS_FOR.map((card) => { const Icon = card.icon; return (
-              <motion.div key={card.title} variants={staggerChild} className="flex flex-col rounded-xl border border-border bg-card p-6">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-primary/10"><Icon className="size-5 text-primary" /></span>
+              <motion.div key={card.title} variants={staggerChild} className="flex flex-col rounded-md border border-border bg-card p-6">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border bg-primary/10"><Icon className="size-5 text-primary" /></span>
                 <h3 className="mt-4 text-lg font-medium">{card.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{card.body}</p>
                 <p className="mt-4 text-xs text-muted-foreground/70">{card.startingPoint}</p>
@@ -333,7 +332,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
             <p className="mt-4 text-muted-foreground">Every day, patients within 5 kilometres of your clinic search for a dentist. They find whoever shows up first — and right now, that isn&apos;t you.</p>
           </FadeUp>
           <div className="grid gap-4">
-            {PAIN_POINTS.map((point, i) => (<FadeUp key={point} delay={i * 0.08}><div className="flex gap-3 rounded-xl border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground"><TrendingDown className="mt-0.5 size-4 shrink-0 text-primary" /><span>{point}</span></div></FadeUp>))}
+            {PAIN_POINTS.map((point, i) => (<FadeUp key={point} delay={i * 0.08}><div className="flex gap-3 rounded-md border border-border bg-card p-5 text-sm leading-relaxed text-muted-foreground"><TrendingDown className="mt-0.5 size-4 shrink-0 text-primary" /><span>{point}</span></div></FadeUp>))}
           </div>
         </div>
       </section>
@@ -345,22 +344,19 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
             <p className="text-sm font-medium text-primary">The Transformation</p>
             <h2 id={headingIds["From invisible to fully booked."]} className="mt-3 text-3xl font-semibold tracking-tight">From invisible to fully booked.</h2>
           </FadeUp>
-          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} className="mt-12 grid gap-5 lg:grid-cols-2">
-            <motion.div variants={staggerChild} className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 backdrop-blur-md">
-              <div className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-red-500/10 blur-3xl" />
+          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} className="mt-12 grid gap-5 lg:grid-cols-2">
+            <motion.div variants={staggerChild} className="relative overflow-hidden rounded-md border border-border bg-card p-8">
               <div className="relative">
-                <div className="flex size-11 items-center justify-center rounded-xl border border-red-500/20 bg-red-500/10"><XCircle className="size-5 text-red-400" /></div>
+                <div className="flex size-11 items-center justify-center rounded-md border border-red-500/20 bg-red-500/10"><XCircle className="size-5 text-red-400" /></div>
                 <h3 className="mt-5 text-xl font-semibold">Without a digital presence</h3>
                 <ul className="mt-5 space-y-3">{TRANSFORMATION_WITHOUT.map((item) => (<li key={item} className="flex gap-3 text-sm text-muted-foreground"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-red-400" />{item}</li>))}</ul>
               </div>
             </motion.div>
-            <motion.div variants={staggerChild} className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 backdrop-blur-md">
-              <div className="pointer-events-none absolute -right-24 -top-24 size-64 rounded-full bg-indigo-500/20 blur-3xl" />
-              <div className="pointer-events-none absolute -bottom-24 -left-24 size-56 rounded-full bg-emerald-500/10 blur-3xl" />
+            <motion.div variants={staggerChild} className="relative overflow-hidden rounded-md border border-border bg-card p-8">
               <div className="relative">
-                <div className="flex size-11 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-400/10"><CheckCircle2 className="size-5 text-emerald-300" /></div>
+                <div className="flex size-11 items-center justify-center rounded-md border border-border bg-foreground/5"><CheckCircle2 className="size-5 text-muted-foreground" /></div>
                 <h3 className="mt-5 text-xl font-semibold">With Blogspage</h3>
-                <ul className="mt-5 space-y-3">{TRANSFORMATION_WITH.map((item) => (<li key={item} className="flex gap-3 text-sm text-foreground"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-300" />{item}</li>))}</ul>
+                <ul className="mt-5 space-y-3">{TRANSFORMATION_WITH.map((item) => (<li key={item} className="flex gap-3 text-sm text-foreground"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-muted-foreground" />{item}</li>))}</ul>
               </div>
             </motion.div>
           </motion.div>
@@ -378,10 +374,10 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
             <h2 id={headingIds["Everything a premium dental clinic needs online."]} className="mt-3 text-3xl font-semibold tracking-tight">Everything a premium dental clinic needs online.</h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">A complete digital presence built for one purpose: turning local searchers into booked appointments.</p>
           </FadeUp>
-          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {BENEFITS.map((b) => { const Icon = b.icon; return (
-              <motion.div key={b.title} variants={staggerChild} className="flex flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-border-strong hover:bg-accent">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-primary/10"><Icon className="size-5 text-primary" /></span>
+              <motion.div key={b.title} variants={staggerChild} className="flex flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-border-strong hover:bg-accent">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-md border border-border bg-primary/10"><Icon className="size-5 text-primary" /></span>
                 <h3 className="mt-4 text-lg font-medium">{b.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.description}</p>
               </motion.div>
@@ -396,16 +392,16 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
           <FadeUp><div className="max-w-2xl"><p className="text-sm font-medium text-primary">Preview</p><h2 id={headingIds["The interface your patients and team actually use."]} className="mt-3 text-3xl font-semibold tracking-tight">The interface your patients and team actually use.</h2></div></FadeUp>
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             <FadeUp>
-              <article className="overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-border-strong">
+              <article className="overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-border-strong">
                 <div className="border-b border-border-subtle bg-popover px-4 py-3"><div className="flex gap-1.5"><span className="size-2.5 rounded-full bg-border" /><span className="size-2.5 rounded-full bg-border" /><span className="size-2.5 rounded-full bg-border" /></div></div>
-                <div className="relative aspect-[16/10] bg-[linear-gradient(135deg,var(--popover),var(--background))]" aria-hidden><div className="absolute inset-0 p-5"><div className="h-3 w-1/4 rounded-full bg-muted" /><div className="mt-4 grid grid-cols-7 gap-1">{Array.from({ length: 14 }).map((_, i) => (<div key={i} className={`h-6 rounded border border-border-subtle ${i === 4 || i === 9 ? "bg-primary/20" : "bg-muted"}`} />))}</div><div className="mt-4 h-8 w-1/3 rounded-lg border border-primary/30 bg-primary/10" /></div></div>
+                <div className="relative aspect-[16/10] bg-muted" aria-hidden><div className="absolute inset-0 p-5"><div className="h-3 w-1/4 rounded-full bg-muted" /><div className="mt-4 grid grid-cols-7 gap-1">{Array.from({ length: 14 }).map((_, i) => (<div key={i} className={`h-6 rounded border border-border-subtle ${i === 4 || i === 9 ? "bg-primary/20" : "bg-muted"}`} />))}</div><div className="mt-4 h-8 w-1/3 rounded-md border border-primary/30 bg-primary/10" /></div></div>
                 <div className="p-6"><h3 className="text-lg font-medium">Patient booking flow</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">What your patients see: a clean, fast, trustworthy booking experience that works on any device.</p></div>
               </article>
             </FadeUp>
             <FadeUp delay={0.08}>
-              <article className="overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-border-strong">
+              <article className="overflow-hidden rounded-md border border-border bg-card transition-colors hover:border-border-strong">
                 <div className="border-b border-border-subtle bg-popover px-4 py-3"><div className="flex gap-1.5"><span className="size-2.5 rounded-full bg-border" /><span className="size-2.5 rounded-full bg-border" /><span className="size-2.5 rounded-full bg-border" /></div></div>
-                <div className="relative aspect-[16/10] bg-[linear-gradient(135deg,var(--popover),var(--background))]" aria-hidden><div className="absolute inset-0 p-5"><div className="h-3 w-1/3 rounded-full bg-muted" /><div className="mt-4 grid grid-cols-3 gap-3"><div className="h-16 rounded-lg border border-border-subtle bg-muted" /><div className="h-16 rounded-lg border border-border-subtle bg-muted" /><div className="h-16 rounded-lg border border-border-subtle bg-primary/15" /></div><div className="mt-3 h-20 rounded-lg border border-border-subtle bg-background-subtle" /></div></div>
+                <div className="relative aspect-[16/10] bg-muted" aria-hidden><div className="absolute inset-0 p-5"><div className="h-3 w-1/3 rounded-full bg-muted" /><div className="mt-4 grid grid-cols-3 gap-3"><div className="h-16 rounded-md border border-border-subtle bg-muted" /><div className="h-16 rounded-md border border-border-subtle bg-muted" /><div className="h-16 rounded-md border border-border-subtle bg-primary/15" /></div><div className="mt-3 h-20 rounded-md border border-border-subtle bg-background-subtle" /></div></div>
                 <div className="p-6"><h3 className="text-lg font-medium">Clinic command centre</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Your team&apos;s view: appointments, patient sources, review alerts, and revenue tracking in one place.</p></div>
               </article>
             </FadeUp>
@@ -446,13 +442,13 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
           </FadeUp>
           <div className="mt-12 grid gap-4 md:grid-cols-2">
             <FadeUp>
-              <div className="h-full rounded-xl border border-border bg-card p-6">
+              <div className="h-full rounded-md border border-border bg-card p-6">
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">On the website</p>
                 <ul className="mt-3 grid gap-2">{SEO_FOUNDATIONS.website.map((item) => (<li key={item} className="flex gap-2.5 text-sm text-muted-foreground"><Check className="mt-0.5 size-3.5 shrink-0 text-primary" /><span>{item}</span></li>))}</ul>
               </div>
             </FadeUp>
             <FadeUp delay={0.08}>
-              <div className="h-full rounded-xl border border-border bg-card p-6">
+              <div className="h-full rounded-md border border-border bg-card p-6">
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-primary">Around the website</p>
                 <ul className="mt-3 grid gap-2">{SEO_FOUNDATIONS.discovery.map((item) => (<li key={item} className="flex gap-2.5 text-sm text-muted-foreground"><Check className="mt-0.5 size-3.5 shrink-0 text-primary" /><span>{item}</span></li>))}</ul>
               </div>
@@ -472,9 +468,9 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
             <h2 id={headingIds["Packages that fit your clinic and your budget."]} className="mt-3 text-3xl font-semibold tracking-tight">Packages that fit your clinic and your budget.</h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">Four packages, from a premium storytelling landing page to a fully automated AI practice. Here are the three clinics most often start with.</p>
           </FadeUp>
-          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} className="mt-12 grid items-start gap-4 lg:grid-cols-3">
+          <motion.div variants={staggerParent} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }} className="mt-12 grid items-start gap-4 lg:grid-cols-3">
             {PACKAGE_TEASERS.map((pkg) => (
-              <motion.div key={pkg.name} variants={staggerChild} className={`flex h-full flex-col rounded-xl border p-6 transition-colors ${pkg.popular ? "border-primary/40 bg-primary/[0.04]" : "border-border bg-card hover:border-border-strong"}`}>
+              <motion.div key={pkg.name} variants={staggerChild} className={`flex h-full flex-col rounded-md border p-6 transition-colors ${pkg.popular ? "border-primary/40 bg-primary/[0.04]" : "border-border bg-card hover:border-border-strong"}`}>
                 {pkg.popular && (<span className="mb-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary"><Sparkles className="size-3" />Most popular</span>)}
                 <h3 className="text-lg font-medium tracking-tight">{pkg.name}</h3>
                 <p className="mt-3 text-3xl font-semibold tracking-tight">{pkg.price}</p>
@@ -485,7 +481,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
           </motion.div>
           <FadeUp delay={0.12}>
             <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-              <Button size="lg" className="glow-border h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]" asChild>
+              <Button size="lg" className="h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]" asChild>
                 <Link href={PACKAGES_HREF}>View All Packages &amp; Pricing<ArrowRight className="size-4" /></Link>
               </Button>
               <BookingCta fallbackHref="/#contact?niche=dental-medical&city=hyderabad" size="lg" variant="outline" className="h-11 px-6" frameTitle="Schedule a consultation">Schedule Consultation</BookingCta>
@@ -509,7 +505,7 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
       {faq.length > 0 && (
         <section className="border-t border-border-subtle py-20 lg:py-24">
           <div className="mx-auto max-w-3xl px-6 lg:px-8">
-            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}>
+            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }}>
               <h2 id={headingIds["Questions dental clinics ask before starting."]} className="text-3xl font-semibold tracking-tight">Questions dental clinics ask before starting.</h2>
               <div className="mt-8">{faq.map((item, i) => (<FaqItem key={i} item={item} defaultOpen={i === 0} />))}</div>
             </motion.div>
@@ -521,10 +517,10 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
       {relatedPosts.length > 0 && (
         <section className="border-t border-border-subtle py-20 lg:py-24">
           <div className="mx-auto max-w-6xl px-6 lg:px-8">
-            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }}>
+            <motion.div variants={reveal} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.05 }}>
               <h2 id={headingIds["Related reading"]} className="text-3xl font-semibold tracking-tight">Related reading</h2>
               <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {relatedPosts.map((post) => (<li key={post._id}><Link href={`/blogs/${post.slug}`} className="group flex h-full flex-col rounded-xl border border-border bg-card p-5 transition-colors hover:border-border-strong"><p className="text-xs text-muted-foreground">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : null}</p><h3 className="mt-2 font-medium tracking-tight transition-colors group-hover:text-primary">{post.title}</h3></Link></li>))}
+                {relatedPosts.map((post) => (<li key={post._id}><Link href={`/blogs/${post.slug}`} className="group flex h-full flex-col rounded-md border border-border bg-card p-5 transition-colors hover:border-border-strong"><p className="text-xs text-muted-foreground">{post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : null}</p><h3 className="mt-2 font-medium tracking-tight transition-colors group-hover:text-primary">{post.title}</h3></Link></li>))}
               </ul>
             </motion.div>
           </div>
@@ -535,13 +531,12 @@ export function DentalSolutionLanding({ cityLabel, faq = [], headingIds, related
       <section className="border-t border-border-subtle py-20 lg:py-24">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <FadeUp>
-            <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-10 text-center lg:p-14">
-              <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-primary/20 blur-3xl" />
+            <div className="relative overflow-hidden rounded-md border border-border bg-card p-10 text-center lg:p-14">
               <div className="relative mx-auto max-w-2xl">
                 <h2 id={headingIds["Ready to become the most visible dental clinic in Hyderabad?"]} className="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">Ready to become the most visible dental clinic in {cityLabel}?</h2>
                 <p className="mt-4 text-muted-foreground">Your future patients should be able to book an appointment in under one minute. A 15-minute call to understand your clinic, your goals, and whether we&apos;re the right fit. No pitch decks. No pressure. Just clarity.</p>
                 <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                  <BookingCta fallbackHref="/#contact?niche=dental-medical&city=hyderabad" size="lg" className="glow-border h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]" frameTitle="Book a free clinic audit">Book a Free Clinic Audit<ArrowRight className="size-4" /></BookingCta>
+                  <BookingCta fallbackHref="/#contact?niche=dental-medical&city=hyderabad" size="lg" className="h-11 bg-primary px-6 text-primary-foreground transition-transform hover:bg-primary/90 active:scale-[0.98]" frameTitle="Book a free clinic audit">Book a Free Clinic Audit<ArrowRight className="size-4" /></BookingCta>
                   <Button size="lg" variant="outline" className="h-11 px-6" asChild><Link href={PACKAGES_HREF}>View Website Packages</Link></Button>
                 </div>
                 <p className="mt-6 text-xs text-muted-foreground/60">Free consultation · Package-based delivery · Full ownership · No lock-in</p>

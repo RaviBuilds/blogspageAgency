@@ -51,7 +51,7 @@ export function ProcessSpine({ className }: { className?: string }) {
         className="block h-full w-full origin-top"
         style={{
           background:
-            "linear-gradient(180deg, #4353C9 0%, #4353C9 55%, #0E7490 100%)",
+            "#C94A29",
           ...(armed ? { scaleY } : null),
         }}
       />

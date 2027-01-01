@@ -68,7 +68,7 @@ export function CapabilityLadderSection() {
                       {/* NODE. Carries the rung number as real text, so the
                           sequence survives without the spine. */}
                       <span
-                        className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border bg-card text-sm font-semibold tracking-tight shadow-[0_6px_16px_-10px_rgb(14_21_36/0.5)]"
+                        className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border bg-card text-sm font-semibold tracking-tight"
                         style={{
                           borderColor: alpha(accent, 0.35),
                           color: accent,
@@ -80,7 +80,7 @@ export function CapabilityLadderSection() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
                           <div className="min-w-0">
-                            <span className={`${TYPE_MICRO} block text-text-disabled`}>
+                            <span className={`${TYPE_MICRO} block text-muted-foreground`}>
                               {rung.level}
                             </span>
                             <h3 className="mt-2.5 text-2xl font-semibold leading-tight tracking-tighter text-foreground sm:text-3xl text-balance">

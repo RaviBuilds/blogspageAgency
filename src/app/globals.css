@@ -1,13 +1,24 @@
 @import "tailwindcss";
-@config "../../tailwind.config.ts";
+@config "../../tailwind.config.mts";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans-next), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-next), ui-serif, Georgia, serif;
+  --font-serif: var(--font-display-next), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono-next), ui-monospace, SFMono-Regular, monospace;
+  --color-paper: var(--paper);
+  --color-stone: var(--stone);
+  --color-linen: var(--linen);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-vermilion: var(--vermilion);
+  --color-vermilion-hover: var(--vermilion-hover);
+  --color-sage: var(--sage);
+  --color-hairline: var(--hairline);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -66,274 +77,411 @@
   --color-surface-dark-foreground: var(--surface-dark-foreground);
 }
 
-/*
- * Blogspage AI color system — Phase 1 token foundation (approved authority).
- *
- * LIGHT DEFAULT. `:root` now carries the approved light palette; the approved
- * dark palette lives on `.dark`, which — with the global `html.dark` default
- * removed from the root layout — is no longer a site-wide theme but the
- * scoping hook for dark islands (the homepage Hero is the first one; see the
- * `.hero-island` block near the end of this file).
- *
- * Every value below is verbatim from the approved authority. Nothing is
- * derived from the previous palette, Linear, or Tailwind defaults, and no
- * colors beyond the approved set were introduced.
- */
 :root {
-  --radius: 0.5rem;
+  --radius: 0.25rem;
 
-  /* --- Approved light palette -------------------------------------------- */
-  --background: #F7F8FA;
-  --background-subtle: #EDF1F6;
-  --card: #FFFFFF;
-  --card-foreground: #0E1524;
-  --popover: #FFFFFF;
-  --popover-foreground: #0E1524;
-  --foreground: #0E1524;
-  --muted-foreground: #475467;
-  --text-subtle: #5D6B7E;
-  --text-disabled: #98A2B3;
-  --border: #DDE3EC;
-  --border-subtle: #E4E9F0;
-  --border-strong: #C6CFDC;
-  --input: #B9C3D3;
-  --primary: #4353C9;
-  --primary-foreground: #FFFFFF;
-  --secondary: #EDF1F6;
-  --secondary-foreground: #0E1524;
-  --muted: #EDF1F6;
-  --accent: #EDF1F6;
-  --accent-foreground: #0E1524;
-  --ring: #4353C9;
-  --accent-blue: #4353C9;
-  --accent-cyan: #0E7490;
-  --accent-violet: #7C3AED;
-  --success: #047857;
-  --destructive: #D92D20;
+  /* --- Warm Gallery Studio palette (locked) ------------------------------ */
+  --paper: #F5F2EB;
+  --stone: #EAE5DA;
+  --linen: #FCFBF8;
+  --ink: #111110;
+  --ink-2: #3F3D39;
+  --muted-ink: #66625B;
+  --vermilion: #C94A29;
+  --vermilion-hover: #A83B1F;
+  --sage: #2F5D50;
+  --hairline: rgba(17, 17, 16, 0.12);
 
-  /* --- Approved dark product surface constants ----------------------------
-     Theme-independent by design: they describe the dark product surfaces
-     later phases will paint, so they are declared once, here, and never
-     flip with the scope. */
-  --surface-dark: #0B0E14;
-  --surface-dark-raised: #141822;
-  --surface-dark-border: #252C3B;
-  --surface-dark-foreground: #EEF1F6;
+  /* --- Semantic tokens (names kept, values remapped) --------------------- */
+  --background: #F5F2EB;
+  --background-subtle: #EAE5DA;
+  --card: #FCFBF8;
+  --card-foreground: #111110;
+  --popover: #FCFBF8;
+  --popover-foreground: #111110;
+  --foreground: #111110;
+  --muted-foreground: #66625B;
+  --text-subtle: #66625B;
+  --text-disabled: #8A857B;
+  --border: rgba(17, 17, 16, 0.12);
+  --border-subtle: rgba(17, 17, 16, 0.08);
+  --border-strong: rgba(17, 17, 16, 0.24);
+  --input: rgba(17, 17, 16, 0.24);
+  --primary: #C94A29;
+  --primary-foreground: #FCFBF8;
+  /* Small accent text. Vermilion is 4.18:1 on paper, so text-primary resolves to the hover tone (5.67:1). */
+  --primary-text: #A83B1F;
+  --secondary: #EAE5DA;
+  --secondary-foreground: #111110;
+  --muted: #EAE5DA;
+  --accent: #EAE5DA;
+  --accent-foreground: #111110;
+  --ring: #C94A29;
+  /* Legacy "signal" names now resolve to the vermilion / ink-neutral set so
+     old usages stop rendering blue, cyan or violet. */
+  --accent-blue: #C94A29;
+  --accent-cyan: #3F3D39;
+  --accent-violet: #66625B;
+  --success: #2F5D50;
+  --destructive: #A83B1F;
 
-  /* --- Preserved shadcn architecture tokens --------------------------------
-     NOT part of the approved color authority. Retained verbatim from the
-     previous sheet, in both scopes, only so the existing `@theme inline`
-     mappings above stay resolvable (nothing in the app consumes them — no
-     chart or sidebar UI exists). Flagged for review: a later phase either
-     re-approves these or drops them together with their mappings. */
-  --chart-1: #5e6ad2;
-  --chart-2: #828fff;
-  --chart-3: #7a7fad;
-  --chart-4: #27a644;
-  --chart-5: #f59e0b;
-  --sidebar: #0f1011;
-  --sidebar-foreground: #f7f8f8;
-  --sidebar-primary: #5e6ad2;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #18191a;
-  --sidebar-accent-foreground: #f7f8f8;
-  --sidebar-border: #23252a;
-  --sidebar-ring: #5e6ad2;
+  /* Dark surface constants, theme-independent. */
+  --surface-dark: #0F1011;
+  --surface-dark-raised: #18191B;
+  --surface-dark-border: rgba(243, 239, 230, 0.14);
+  --surface-dark-foreground: #F3EFE6;
+
+  /* Motion + layout helpers */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Preserved shadcn architecture tokens (no chart or sidebar UI exists). */
+  --chart-1: #C94A29;
+  --chart-2: #3F3D39;
+  --chart-3: #66625B;
+  --chart-4: #2F5D50;
+  --chart-5: #A83B1F;
+  --sidebar: #0F1011;
+  --sidebar-foreground: #F3EFE6;
+  --sidebar-primary: #C94A29;
+  --sidebar-primary-foreground: #FCFBF8;
+  --sidebar-accent: #18191B;
+  --sidebar-accent-foreground: #F3EFE6;
+  --sidebar-border: rgba(243, 239, 230, 0.14);
+  --sidebar-ring: #C94A29;
 }
 
 /*
- * Approved dark island palette. With `html.dark` gone, this block only
- * activates inside an explicit dark island — a `.dark` element whose subtree
- * inherits these values. The `@custom-variant dark` above is
- * descendant-scoped (`&:is(.dark *)`), so `dark:` utility variants keep
- * resolving inside islands exactly as they did under the global default.
+ * Dark island palette. `.dark` is not a site-wide theme; it scopes dark
+ * subtrees (homepage hero, footer, chat drawer). The `dark` custom variant is
+ * descendant-scoped, so `dark:` utilities resolve inside islands.
  */
 .dark {
-  /* Inherited-foreground fix (Phase 5 QA): body declares its color at the
-     light root, and inherited *computed* colors cannot be re-resolved by
-     island token overrides. Declaring color here makes every .dark island
-     subtree inherit the dark foreground (h1/h2/h3 without explicit text
-     utilities included). Per-element text-* utilities still override. */
+  /* Body declares its colour at the light root; inherited computed colours do
+     not re-resolve, so islands declare their own. */
   color: var(--foreground);
-  --background: #0B0E14;
-  --background-subtle: #10141C;
-  --card: #141822;
-  --card-foreground: #EEF1F6;
-  --popover: #191E2A;
-  --popover-foreground: #EEF1F6;
-  --foreground: #EEF1F6;
-  --muted-foreground: #98A2B8;
-  --text-subtle: #7D879C;
-  --text-disabled: #565F73;
-  --border: #252C3B;
-  --border-subtle: #1C2230;
-  --border-strong: #333B4D;
-  --input: #333B4D;
-  --primary: #828FFF;
-  --primary-foreground: #0B0E14;
-  --secondary: #141822;
-  --secondary-foreground: #EEF1F6;
-  --muted: #10141C;
-  --accent: #141822;
-  --accent-foreground: #EEF1F6;
-  --ring: #828FFF;
-  --accent-blue: #828FFF;
-  --accent-cyan: #67E8F9;
-  --accent-violet: #A78BFA;
-  --success: #34D399;
-  --destructive: #F87171;
+  --hairline: rgba(243, 239, 230, 0.14);
+  --background: #0F1011;
+  --background-subtle: #18191B;
+  --card: #18191B;
+  --card-foreground: #F3EFE6;
+  --popover: #18191B;
+  --popover-foreground: #F3EFE6;
+  --foreground: #F3EFE6;
+  --muted-foreground: #A39E93;
+  --text-subtle: #A39E93;
+  --text-disabled: #6E6A61;
+  --border: rgba(243, 239, 230, 0.14);
+  --border-subtle: rgba(243, 239, 230, 0.08);
+  --border-strong: rgba(243, 239, 230, 0.28);
+  --input: rgba(243, 239, 230, 0.24);
+  --primary: #C94A29;
+  --primary-foreground: #FCFBF8;
+  /* On the dark canvas vermilion is 4.08:1, hover 3.0:1, so small accent text uses alabaster. */
+  --primary-text: #F3EFE6;
+  --secondary: #18191B;
+  --secondary-foreground: #F3EFE6;
+  --muted: #18191B;
+  --accent: #18191B;
+  --accent-foreground: #F3EFE6;
+  --ring: #C94A29;
+  --accent-blue: #C94A29;
+  --accent-cyan: #A39E93;
+  --accent-violet: #A39E93;
+  --success: #2F5D50;
+  --destructive: #C94A29;
 
-  /* Preserved verbatim — see the :root note above. */
-  --chart-1: #5e6ad2;
-  --chart-2: #828fff;
-  --chart-3: #7a7fad;
-  --chart-4: #27a644;
-  --chart-5: #f59e0b;
-  --sidebar: #0f1011;
-  --sidebar-foreground: #f7f8f8;
-  --sidebar-primary: #5e6ad2;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #18191a;
-  --sidebar-accent-foreground: #f7f8f8;
-  --sidebar-border: #23252a;
-  --sidebar-ring: #5e6ad2;
+  --chart-1: #C94A29;
+  --chart-2: #F3EFE6;
+  --chart-3: #A39E93;
+  --chart-4: #2F5D50;
+  --chart-5: #A83B1F;
+  --sidebar: #0F1011;
+  --sidebar-foreground: #F3EFE6;
+  --sidebar-primary: #C94A29;
+  --sidebar-primary-foreground: #FCFBF8;
+  --sidebar-accent: #18191B;
+  --sidebar-accent-foreground: #F3EFE6;
+  --sidebar-border: rgba(243, 239, 230, 0.14);
+  --sidebar-ring: #C94A29;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: auto;
+  }
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1rem;
+    line-height: 1.62;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  h1 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(3.25rem, 6.2vw, 6.25rem);
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+  h2 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(2.25rem, 4vw, 3.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  h1 em,
+  h2 em,
+  h3 em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: #C94A29;
+    color: #FCFBF8;
   }
 }
 
 @layer utilities {
-  /* Byte-identical to the pre-migration sheet. `.glass`, `.gradient-mesh`
-     and `.glow-border` are consumed by locked (Hero) and unlocked components
-     alike, are fully hardcoded, and reference no tokens — leaving them
-     untouched guarantees the Hero cannot move. Their approved-token rebuild
-     belongs to a later phase. */
+  /* Legacy `.glass`, `.gradient-mesh`, `.glow-border` consumers keep
+     resolving, but are flattened: no blur, no gradients, no glow. */
   .glass {
-    @apply border border-white/[0.08] bg-white/[0.03] backdrop-blur-xl;
+    @apply border border-border bg-card;
   }
 
   .gradient-mesh {
-    background:
-      radial-gradient(
-        ellipse 80% 50% at 50% -20%,
-        rgb(94 106 210 / 38%),
-        transparent
-      ),
-      radial-gradient(
-        ellipse 60% 40% at 82% 45%,
-        rgb(130 143 255 / 16%),
-        transparent
-      ),
-      radial-gradient(
-        ellipse 55% 35% at 15% 80%,
-        rgb(122 127 173 / 16%),
-        transparent
-      );
-  }
-
-  /*
-   * The one utility Phase 1 re-expresses, because it is the one the locked
-   * Hero consumes. Approved signal gradients, per scope: the light default
-   * gets the approved LIGHT gradient; anything inside a `.dark` island gets
-   * the approved DARK gradient.
-   */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      90deg,
-      #0891B2 0%,
-      #4353C9 48%,
-      #7C3AED 100%
-    );
-  }
-
-  .dark .text-gradient {
-    background-image: linear-gradient(
-      90deg,
-      #67E8F9 0%,
-      #828FFF 50%,
-      #A78BFA 100%
-    );
+    background: none;
   }
 
   .glow-border {
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.08),
-      0 0 44px -14px rgb(94 106 210 / 0.6);
+    box-shadow: none;
+    border: 1px solid var(--border);
+  }
+
+  /* Contrast-safe accent text: see --primary-text. Same specificity as the
+     generated utility and declared later, so hover: variants still win. */
+  .text-primary {
+    color: var(--primary-text);
+  }
+
+  /* Legacy gradient text is now a flat vermilion fill. The class name stays
+     so consumers resolve; the clip mechanism and its @supports fallbacks
+     below keep working. */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(90deg, #C94A29 0%, #C94A29 100%);
+  }
+
+  /* Display type */
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+  .display-xl {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.25rem, 6.2vw, 6.25rem);
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  .display-lg {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.25rem, 4vw, 3.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  /* Serif italic emphasis inside a display heading. Colour stays inherited. */
+  .serif-em {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .body-copy {
+    font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    line-height: 1.62;
+    max-width: 60ch;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Mono index label, e.g. "01 / Services" */
+  .mono-index {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted-foreground);
+  }
+
+  /* Hairlines */
+  .hairline-t { border-top: 1px solid var(--border); }
+  .hairline-b { border-bottom: 1px solid var(--border); }
+
+  /* Hairline draws from the left when the element gains .is-drawn (or on
+     hover for `.hairline-draw-hover`). Settled state is the default for
+     reduced motion. */
+  .hairline-draw {
+    position: relative;
+  }
+  .hairline-draw::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--border-strong);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.7s var(--ease-out);
+  }
+  .hairline-draw.is-drawn::after,
+  .hairline-draw-hover:hover::after,
+  .hairline-draw-hover:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  /* Underline that draws in on hover / focus (nav and footer links). */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.45s var(--ease-out);
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible,
+  .link-draw[aria-current="page"] {
+    background-size: 100% 1px;
+  }
+
+  /* Button label roll + arrow slide. */
+  .btn-roll {
+    overflow: hidden;
+  }
+  .btn-roll-label {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+  .btn-roll-label > span {
+    display: block;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .btn-roll-label::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    white-space: nowrap;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .btn-roll:hover .btn-roll-label > span,
+  .btn-roll:focus-visible .btn-roll-label > span {
+    transform: translateY(-100%);
+  }
+  .btn-roll:hover .btn-roll-label::after,
+  .btn-roll:focus-visible .btn-roll-label::after {
+    transform: translateY(-100%);
+  }
+  .btn-roll-arrow {
+    transition: transform 0.5s var(--ease-out);
+  }
+  .btn-roll:hover .btn-roll-arrow,
+  .btn-roll:focus-visible .btn-roll-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Film grain: static CSS texture, no image request or animation. */
+  .film-grain {
+    position: relative;
+  }
+  .film-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image:
+      radial-gradient(circle at 18% 22%, currentColor 0 0.55px, transparent 0.7px),
+      radial-gradient(circle at 72% 64%, currentColor 0 0.45px, transparent 0.65px),
+      radial-gradient(circle at 44% 86%, currentColor 0 0.5px, transparent 0.7px);
+    background-size: 7px 9px, 11px 13px, 13px 8px;
+  }
+  .dark.film-grain::before,
+  .dark .film-grain::before {
+    mix-blend-mode: screen;
+    opacity: 0.05;
+  }
+
+  /* Shared focus ring */
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hairline-draw::after,
+  .link-draw,
+  .btn-roll-label > span,
+  .btn-roll-label::after,
+  .btn-roll-arrow {
+    transition: none;
+  }
+  .btn-roll:hover .btn-roll-label > span,
+  .btn-roll:focus-visible .btn-roll-label > span,
+  .btn-roll:hover .btn-roll-label::after,
+  .btn-roll:focus-visible .btn-roll-label::after {
+    transform: none;
   }
 }
 
 /*
- * Hero island — minimum legacy scope (Phase 1 Hero isolation).
- *
- * The homepage Hero is LOCKED: its rendered pixels must not move. It is the
- * one composition-level wrapper in `(site)/page.tsx` carrying
- * `dark hero-island`, and everything inside it resolves against the
- * pre-migration values below instead of the approved dark island palette.
- *
- * The inventory is exact — this is not a copied legacy theme. Auditing every
- * class in `hero.tsx`, `hero-ambient.tsx`, and the self-contained
- * `hero-system` module, the subtree resolves exactly these global custom
- * properties:
- *
- * - `--background`         section surface (`bg-background`)
- * - `--foreground`         inherited H1 colour, proof strip's
- *                          `hover:text-foreground`
- * - `--muted-foreground`   eyebrow, copy, labels, proof strip
- * - `--primary`            the Sparkles icon (`text-primary`)
- * - `--accent-foreground`  outline CTA hover text
- *                          (`hover:text-accent-foreground`)
- * - `--input`              outline CTA border and resting/hover fill
- *                          (`dark:border-input`, `dark:bg-input/30`,
- *                          `dark:hover:bg-input/50` — all of which outrank
- *                          the button's hardcoded white alphas under `.dark`)
- * - `--border`             fallback colour of the base `* { border-border }`
- *                          rule for bordered descendants
- * - `--ring`               CTA focus rings (`focus-visible:ring-ring/50`)
- *
- * `--accent` is deliberately absent: under `.dark`, the CTA's
- * `dark:hover:bg-input/50` outranks `hover:bg-accent`, so nothing in the
- * island resolves it. Everything else the Hero paints is hardcoded (the
- * white CTA, white-alpha pills, the `#09090b` overlay, the violet blobs) or
- * module-scoped (`hero-system`'s `--sys-*` palette), and therefore untouched
- * by any of this.
- *
- * These rules sit OUTSIDE any `@layer` on purpose: the `:root`/`.dark` token
- * blocks are unlayered too, and unlayered declarations outrank layered ones
- * in the cascade regardless of specificity — declaring the legacy scope
- * unlayered is what makes it win on the island wrapper itself. Between
- * unlayered rules, `.dark .hero-island` (0,2,0) beats `.dark` (0,1,0).
+ * Hero island: the homepage Hero wrapper in `(site)/page.tsx` carries
+ * `dark hero-island`. Everything inside resolves the properties below, which
+ * are pinned to the dark canvas palette (#0F1011 / #F3EFE6 / #A39E93) so the
+ * hero stays dark regardless of any ancestor scope. The rules are unlayered
+ * on purpose: unlayered declarations outrank layered ones, and
+ * `.dark.hero-island` (0,2,0, same element) and `.dark .hero-island` (descendant) beat `.dark` (0,1,0).
  */
+.dark.hero-island,
 .dark .hero-island {
-  --background: #010102;
-  --foreground: #f7f8f8;
-  --muted-foreground: #8a8f98;
-  --primary: #5e6ad2;
-  --accent-foreground: #f7f8f8;
-  --input: #34343a;
-  --border: #23252a;
-  --ring: #5e6ad2;
+  --background: #0F1011;
+  --foreground: #F3EFE6;
+  --muted-foreground: #A39E93;
+  --primary: #C94A29;
+  --accent-foreground: #F3EFE6;
+  --input: rgba(243, 239, 230, 0.24);
+  --border: rgba(243, 239, 230, 0.14);
+  --ring: #C94A29;
 }
 
-/*
- * The Hero's last headline line consumes `.text-gradient`. The locked
- * gradient is the pre-migration one; this island-scoped rule is unlayered
- * (and more specific than the layered `.dark .text-gradient`), so it pins
- * the line against both approved signal gradients.
- */
+/* Hero text-gradient pins to a flat paper tone on the dark canvas. */
+.dark.hero-island .text-gradient,
 .dark .hero-island .text-gradient {
-  background-image: linear-gradient(
-    135deg,
-    #f7f8f8 0%,
-    #b8bef0 46%,
-    #5e6ad2 100%
-  );
+  background-image: linear-gradient(90deg, #F3EFE6 0%, #F3EFE6 100%);
 }
 
 /*
@@ -402,8 +550,8 @@
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
   .hero-brand-word {
     background-image: none !important;
-    color: #828fff !important;
-    -webkit-text-fill-color: #828fff !important;
+    color: #F3EFE6 !important;
+    -webkit-text-fill-color: #F3EFE6 !important;
   }
 }
 
@@ -427,8 +575,8 @@
 @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
   .brand-word-on-paper {
     background-image: none !important;
-    color: #4353c9 !important;
-    -webkit-text-fill-color: #4353c9 !important;
+    color: #C94A29 !important;
+    -webkit-text-fill-color: #C94A29 !important;
   }
 }
 
@@ -496,32 +644,26 @@ html[data-preloader="skip"] [data-preloader-overlay] {
 /* --- Surfaces ----------------------------------------------------------- */
 
 .gym-surface-system {
-  background-color: #0b0e14;
-  background-image: radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-  background-position: center;
+  background-color: #0f1011;
+  border-block: 1px solid rgb(243 239 230 / 0.14);
 }
 
 .gym-surface-blueprint {
-  background-color: #070a10;
+  background-color: #0f1011;
   background-image:
-    linear-gradient(rgb(130 143 255 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(130 143 255 / 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(243 239 230 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(243 239 230 / 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   background-position: center top;
 }
 
 .gym-surface-stage {
-  background:
-    radial-gradient(ellipse 70% 55% at 50% 0%, rgb(94 106 210 / 0.22), transparent 70%),
-    linear-gradient(180deg, #0a0c16 0%, #07080d 100%);
-  border-block: 1px solid rgb(130 143 255 / 0.14);
+  background-color: #18191b;
+  border-block: 1px solid rgb(243 239 230 / 0.14);
 }
 
 .gym-surface-whatsapp {
-  background:
-    radial-gradient(ellipse 50% 40% at 85% 20%, rgb(37 211 102 / 0.07), transparent 70%),
-    #0a1115;
+  background-color: #0f1011;
 }
 
 /* Paper: the site's own light palette, used for the calm trust chapter. The
@@ -529,18 +671,19 @@ html[data-preloader="skip"] [data-preloader-overlay] {
    (0,2,0 beats `.dark`). Values are the approved :root palette. */
 .dark .gym-paper {
   color: var(--foreground);
-  background-color: #f7f8fa;
-  --background: #f7f8fa;
-  --foreground: #0e1524;
-  --card: #ffffff;
-  --card-foreground: #0e1524;
-  --muted-foreground: #475467;
-  --text-subtle: #5d6b7e;
-  --border: #dde3ec;
-  --border-strong: #c6cfdc;
-  --primary: #4353c9;
-  --primary-foreground: #ffffff;
-  --ring: #4353c9;
+  background-color: #f5f2eb;
+  --background: #f5f2eb;
+  --foreground: #111110;
+  --card: #fcfbf8;
+  --card-foreground: #111110;
+  --muted-foreground: #66625b;
+  --text-subtle: #66625b;
+  --border: rgba(17, 17, 16, 0.12);
+  --border-strong: rgba(17, 17, 16, 0.24);
+  --primary: #c94a29;
+  --primary-foreground: #fcfbf8;
+  --primary-text: #a83b1f;
+  --ring: #c94a29;
 }
 
 /* --- One-shot motion ---------------------------------------------------- */
@@ -640,4 +783,30 @@ html[data-preloader="skip"] [data-preloader-overlay] {
   [data-gym-motion] * { animation: none !important; }
   .gym-typing span, .gym-flash { animation: none !important; }
   .gym-fade { transition: none !important; }
+}
+
+/* Living eight-cell hero: transform and opacity only for compositor-safe motion. */
+@keyframes hero-film-drift {
+  0%, 100% { transform: scale(1.08) translate3d(0, 0, 0); }
+  50% { transform: scale(1.14) translate3d(-1.8%, -1.2%, 0); }
+}
+@keyframes hero-cell-sweep {
+  0%, 34% { transform: translate3d(-130%, 0, 0); opacity: 0; }
+  45% { opacity: 0.75; }
+  62%, 100% { transform: translate3d(130%, 0, 0); opacity: 0; }
+}
+.hero-film-plane {
+  animation: hero-film-drift 14s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+.hero-cell-sweep {
+  animation: hero-cell-sweep 12s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
+}
+.editorial-media > img,
+.editorial-media > video { filter: sepia(.08) saturate(.82) contrast(1.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-film-plane,
+  .hero-cell-sweep { animation: none !important; }
 }
