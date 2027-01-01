@@ -1,7 +1,123 @@
 import type { ReactNode } from "react";
-import { HeroSystemVisual } from "@/components/home/hero-system";
 import { HERO, HERO_JOURNEY } from "@/lib/homepage-data";
 import styles from "./hero-stage.module.css";
+
+function WebsiteNode() {
+  return (
+    <div className={`${styles.systemNode} ${styles.websiteNode}`}>
+      <div className={styles.nodeHeader}>
+        <span>Website</span>
+        <i />
+      </div>
+      <div className={styles.siteChrome}>
+        <span>
+          <i /> yourbusiness.com
+        </span>
+        <span>Home&nbsp;&nbsp; Work&nbsp;&nbsp; Contact</span>
+      </div>
+      <div className={styles.siteBody}>
+        <strong>Your business, online.</strong>
+        <span />
+        <span />
+        <b className={styles.siteCta}>Enquire</b>
+      </div>
+      <div className={styles.nodeStages}>
+        <span>Find</span>
+        <span>Trust</span>
+        <span>Contact</span>
+      </div>
+    </div>
+  );
+}
+
+function DarkNode({
+  className,
+  title,
+  stages,
+  tone,
+}: {
+  className: string;
+  title: string;
+  stages: readonly [string, string, string];
+  tone: "blue" | "violet";
+}) {
+  return (
+    <div
+      className={`${styles.systemNode} ${styles.darkNode} ${className}`}
+      data-tone={tone}
+    >
+      <div className={styles.nodeHeader}>
+        <span>{title}</span>
+        <i />
+      </div>
+      <div className={styles.nodeStages}>
+        {stages.map((stage) => (
+          <span key={stage}>{stage}</span>
+        ))}
+      </div>
+      <div className={styles.telemetry} aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+    </div>
+  );
+}
+
+function AgencySystemVisual({ mobile = false }: { mobile?: boolean }) {
+  return (
+    <div
+      className={styles.systemScene}
+      data-mobile={mobile ? "true" : undefined}
+    >
+      <div className={`${styles.connection} ${styles.connectionOne}`} />
+      <div className={`${styles.connection} ${styles.connectionTwo}`} />
+      <div className={`${styles.connection} ${styles.connectionThree}`} />
+      <div className={`${styles.connection} ${styles.connectionFour}`} />
+      <span className={styles.signalPacket} />
+
+      <WebsiteNode />
+      <DarkNode
+        className={styles.businessNode}
+        title="Your business"
+        stages={["Offer", "Serve", "Grow"]}
+        tone="blue"
+      />
+      <DarkNode
+        className={styles.customersNode}
+        title="Customers"
+        stages={["Enquiry", "Booking", "History"]}
+        tone="blue"
+      />
+
+      {!mobile ? (
+        <>
+          <DarkNode
+            className={styles.aiNode}
+            title="AI assistant"
+            stages={["Reads", "Drafts", "Sorts"]}
+            tone="violet"
+          />
+          <DarkNode
+            className={styles.automationNode}
+            title="Automation"
+            stages={["Trigger", "Action", "Done"]}
+            tone="violet"
+          />
+          <DarkNode
+            className={styles.softwareNode}
+            title="Business software"
+            stages={["Queue", "Status", "Live"]}
+            tone="blue"
+          />
+        </>
+      ) : null}
+    </div>
+  );
+}
 
 function StudioFrame({ mobile = false }: { mobile?: boolean }) {
   return (
@@ -25,17 +141,16 @@ function StudioFrame({ mobile = false }: { mobile?: boolean }) {
       </div>
 
       <div className={styles.visualCanvas}>
-        <HeroSystemVisual variant={mobile ? "mobile" : "desktop"} />
+        <AgencySystemVisual mobile={mobile} />
       </div>
     </div>
   );
 }
 
 /**
- * Digital-agency hero stage. The copy remains server-rendered and the right
- * side visual reuses the existing live business-system topology. Decorative
- * atmosphere is pure CSS, while reduced-motion handling stays owned by the
- * system visual itself.
+ * Digital-agency hero stage. The copy remains server-rendered and the visual
+ * is a CSS/HTML business system: a website connected to customer, software,
+ * AI, and automation surfaces. Reduced motion keeps the assembled diagram.
  */
 export function HeroStageShell({ children }: { children: ReactNode }) {
   return (
